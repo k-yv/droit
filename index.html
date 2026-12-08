@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Libertés fondamentales en schémas</title>
+<meta name="claude:search" content="Fiches de révision en schémas pour un cours de droit des libertés fondamentales de licence 3. Chaque notion du cours est présentée sous forme de schéma : frises, pyramides des normes, organigrammes, tableaux comparatifs, avec les arrêts et décisions clés. Ressemble à un cahier de fiches bristol surligné, en rouge, noir et jaune.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: clear, dense, calm
+   IDEA a red law code annotated with highlighter: fiches bristol de révision
+   PICTURE the course as one route with 4 stations (Titres I–IV), then a schema per notion
+   COLOUR white ground, ink black, code red #b3121f, highlighter yellow, one blue for the international level
+   TYPE Source Serif 4 titles + Inter text
+   LAYOUT laptop: cards in 2 columns where they fit; phone: one column, boxes stacked, arrows vertical */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#151515,#ececec);--mute:light-dark(#5b5b5b,#a9a9a9);--red:light-dark(#b3121f,#ff6b6b);--redbg:light-dark(#fbe9ea,#3a1517);--hl:light-dark(#fff1a1,#4d4300);--blue:light-dark(#1f4e8c,#8db4ff);--bluebg:light-dark(#e8eff9,#16243a);--line:light-dark(#d9d6d2,#363636);--card:light-dark(#fff,#1b1b1b);--soft:light-dark(#f5f3f0,#1a1a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.1;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4.4vw,40px)}h3{font-size:20px;margin-bottom:12px}
+p{margin:.4em 0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:68ch;margin:8px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+.card.full{grid-column:1/-1}
+.box{border:1.5px solid var(--ink);border-radius:5px;padding:9px 12px;background:var(--card)}
+.box b{display:block}
+.r{border-color:var(--red)}.rf{background:var(--redbg);border-color:var(--red)}
+.y{background:var(--hl);border-color:transparent}
+.bl{border-color:var(--blue)}.blf{background:var(--bluebg);border-color:var(--blue)}
+.g2,.g3,.g4{display:grid;gap:10px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.flow{display:flex;flex-direction:column;align-items:stretch}
+.dn{text-align:center;color:var(--red);font-weight:700;line-height:1;padding:4px 0}
+.ar{display:inline-block;font-size:13.5px;font-weight:600;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 2px 2px 0;white-space:nowrap}
+mark{background:var(--hl);color:inherit;padding:0 2px}
+.note{font-size:14.5px;color:var(--mute)}
+.trap{background:var(--hl);border-radius:6px;padding:10px 12px;margin-top:12px;font-size:15px}
+.trap b:first-child{color:var(--red)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:stretch}
+.vs>.ne{align-self:center;font:700 22px "Source Serif 4",serif;color:var(--red)}
+ul.t{margin:.3em 0;padding-left:1.1em}ul.t li{margin:.15em 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-weight:700;background:var(--soft)}
+@media (max-width:600px){table{font-size:13.5px}th,td{padding:6px 4px}.vs{grid-template-columns:1fr}.vs>.ne{text-align:center}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--red);color:#fff}
+.top h1{font-size:clamp(34px,6vw,56px);max-width:16ch}
+.top .sub{opacity:.92;max-width:60ch;margin:12px 0 26px}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.st{position:relative;padding:0 12px 0 0}
+.st a{color:inherit;text-decoration:none;display:block}
+.st .dot{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;font:700 18px "Source Serif 4",serif;position:relative;z-index:1}
+.st::before{content:"";position:absolute;top:21px;left:44px;right:0;height:3px;background:#fff;opacity:.6}
+.st:last-child::before{display:none}
+.st h4{font:700 19px "Source Serif 4",serif;margin:12px 0 4px}
+.st p{font-size:14.5px;opacity:.92;margin:0}
+.st .q{display:inline-block;margin-top:8px;background:#fff1a1;color:#151515;font-size:13.5px;font-weight:600;padding:1px 6px;border-radius:3px}
+@media (max-width:760px){.route{grid-template-columns:1fr}.st{padding:0 0 22px 60px}.st .dot{position:absolute;left:0;top:0}.st::before{left:20px;top:44px;bottom:0;right:auto;width:3px;height:auto}.st h4{margin-top:8px}}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:8px 10px;border-radius:5px}
+.nav a:hover,.nav a:focus-visible{background:var(--hl);outline:none}
+</style>
+<header class="top band">
+ <div class="wrap">
+  <h1>Libertés fondamentales, le cours en schémas</h1>
+  <p class="sub">Tout le cours ramené à des schémas : qui protège quoi, contre qui, avec quels textes et quels arrêts. Examen : écrit 1h30, questions de compréhension sur un texte court + questions à réponse courte ou vrai/faux.</p>
+  <div class="route">
+   <div class="st"><a href="#histoire"><div class="dot">I</div><h4>Construire</h4><p>De la DDHC aux libertés fondamentales : constitutionnalisation et internationalisation.</p><span class="q">D'où viennent les DLF ?</span></a></div>
+   <div class="st"><a href="#notion"><div class="dot">II</div><h4>Définir</h4><p>Ce qui est « fondamental », les classifications, les titulaires et les débiteurs.</p><span class="q">Qu'est-ce qu'un DLF ?</span></a></div>
+   <div class="st"><a href="#normes"><div class="dot">III</div><h4>Mettre en œuvre</h4><p>Loi, règlement, régimes répressif ou préventif, régimes de crise.</p><span class="q">Comment on les encadre ?</span></a></div>
+   <div class="st"><a href="#nonjur"><div class="dot">IV</div><h4>Protéger</h4><p>Objection, alerte, désobéissance ; JA, JJ, Conseil constitutionnel, CEDH.</p><span class="q">Qui les défend ?</span></a></div>
+  </div>
+ </div>
+</header>
+<nav class="nav" aria-label="Sections">
+ <a href="#edd">État de droit</a><a href="#histoire">Histoire</a><a href="#fonda">1971 et bloc</a><a href="#inter">International</a><a href="#notion">Fondamentalité</a><a href="#classes">Classifications</a><a href="#manif">Manifestation</a><a href="#acteurs">Titulaires</a><a href="#normes">Loi et règlement</a><a href="#regimes">Régimes</a><a href="#crise">Crise</a><a href="#nonjur">Hors juge</a><a href="#juges">Juges</a><a href="#cedh">CEDH</a><a href="#pieges">Pièges</a>
+</nav>
+
+<section class="band" id="edd"><div class="wrap">
+ <h2>Prolégomènes : l'État de droit ne suffit pas s'il est seulement formel</h2>
+ <p class="lead">Le cours repose sur une idée : Vichy a montré qu'un État qui respecte la légalité peut quand même écraser les droits. D'où le passage à l'État de droit substantiel.</p>
+ <div class="grid">
+  <div class="card">
+   <h3>État de droit ≠ État de police</h3>
+   <div class="vs">
+    <div class="box rf"><b>État de droit</b>Le politique est <mark>soumis</mark> au droit (rule of law).</div>
+    <div class="ne">≠</div>
+    <div class="box"><b>État de police</b>Le politique n'est pas tenu par le droit, peut le changer ou ne pas l'appliquer.</div>
+   </div>
+   <p style="margin-top:14px"><b>3 principes structurels</b></p>
+   <div class="g3">
+    <div class="box">Séparation des pouvoirs <span class="note">(« le pouvoir arrête le pouvoir », Montesquieu)</span></div>
+    <div class="box">Prééminence du droit <span class="note">(légalité)</span></div>
+    <div class="box">Indépendance de la justice</div>
+   </div>
+   <p style="margin-top:12px"><b>+ des valeurs (axiologie)</b> : démocratie, liberté, droits humains. Base : <span class="ar">art. 16 DDHC</span> <span class="ar">al. 1 Préambule 1946</span></p>
+  </div>
+  <div class="card">
+   <h3>Formel → substantiel : la leçon de Vichy</h3>
+   <div class="flow">
+    <div class="box"><b>3e République = « État légal »</b>Âge d'or des libertés publiques, mais la loi est toute-puissante (légicentrisme).</div>
+    <div class="dn">↓</div>
+    <div class="box r"><b>10 juillet 1940 : pleins pouvoirs à Pétain</b>Les juges continuent de fonctionner. Le CE applique la loi « quel que soit son contenu » : <mark>légalisme</mark>. <span class="ar">CE 1944 Rosengart</span></div>
+    <div class="dn">↓</div>
+    <div class="box"><b>Ordonnance du 9 août 1944</b>Actes de Vichy « nuls », mais nullité à constater (art. 2) → certains textes survivent (Ordre des médecins…). <span class="ar">CE 1952 Giraud</span> : pas de réparation.</div>
+    <div class="dn">↓</div>
+    <div class="box rf"><b>Reconnaissance de la responsabilité de l'État</b><span class="ar">CE 2002 Papon</span> <span class="ar">CE 2009 Hoffman-Glemane</span></div>
+   </div>
+   <div class="trap"><b>Deux enseignements :</b> (1) la légalité ne suffit pas à protéger les droits ; (2) la loi ne peut pas être toute-puissante → protection <mark>contre</mark> la loi (libertés fondamentales) et non plus seulement <mark>par</mark> la loi (libertés publiques).</div>
+  </div>
+  <div class="card full">
+   <h3>Un modèle menacé : du populisme à l'illibéralisme</h3>
+   <div class="g3" style="align-items:stretch">
+    <div class="box"><b>Populisme</b>Invoquer la volonté du peuple (élections) pour faire passer le politique avant la règle de droit.</div>
+    <div class="box r"><b>Illibéralisme</b>Élections libres <i>sans</i> séparation des pouvoirs, prééminence du droit ni indépendance de la justice (Rosanvallon). La majorité soumet les minorités.</div>
+    <div class="box"><b>3 formes</b><ul class="t"><li>revendiqué (Hongrie)</li><li>assumé (États-Unis)</li><li>« rampant » : glissements successifs, y compris en France</li></ul></div>
+   </div>
+   <p style="margin-top:12px" class="note">Exemples du cours : expulsion d'un Ouzbek malgré la CEDH et le CE (2023) ; loi immigration 2024 ; critiques du « gouvernement des juges » ; alertes de Fabius puis Ferrand (2 sept. 2026) ; lois « Philippine » (27 juill. 2026) et RIPOST (18 août 2026).</p>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--red)}
+.tl li{position:relative;padding:0 0 14px 16px}
+.tl li::before{content:"";position:absolute;left:-8px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--red)}
+.tl .d{font:700 17px "Source Serif 4",serif;white-space:nowrap;margin-right:6px}
+.tl li.k::before{background:var(--red)}
+</style>
+<section class="band" id="histoire" style="background:var(--soft)"><div class="wrap">
+ <h2>Titre I, ch. 1 : des droits de l'homme aux libertés publiques</h2>
+ <p class="lead">Les droits naissent contre l'absolutisme, puis la 3e République les fait entrer dans la loi. Leur faiblesse : ils dépendent entièrement du législateur.</p>
+ <div class="grid">
+  <div class="card">
+   <h3>La frise à connaître</h3>
+   <ul class="tl">
+    <li><span class="d">1215–1689</span>Magna Carta, Petition of Rights, Habeas Corpus, Bill of Rights : droits des <i>sujets britanniques</i>, pratiques, pas universels.</li>
+    <li><span class="d">1776</span>Déclaration d'indépendance américaine : droit naturel, universelle, mais valeur politique. <span class="ar">Marbury v. Madison 1803</span></li>
+    <li class="k"><span class="d">1789</span>DDHC : préambule + 17 articles, droits de 1re génération.</li>
+    <li><span class="d">1881–1905</span>Grandes lois de la 3e République : presse 1881, association 1901, Églises 1905.</li>
+    <li><span class="d">1946</span>Préambule : PFRLR + principes « particulièrement nécessaires à notre temps ».</li>
+    <li><span class="d">1958</span>Création du Conseil constitutionnel (« chien de garde de l'exécutif »).</li>
+    <li class="k"><span class="d">1971</span>Liberté d'association : naissance du bloc de constitutionnalité.</li>
+    <li><span class="d">1974</span>Ratification de la CESDH ; saisine par 60 parlementaires.</li>
+    <li><span class="d">1981</span>Pactes de New York ratifiés ; recours individuel CEDH accepté.</li>
+    <li><span class="d">2005</span>Charte de l'environnement.</li>
+    <li class="k"><span class="d">2008</span>QPC (art. 61-1) : contrôle a posteriori.</li>
+   </ul>
+  </div>
+  <div class="card">
+   <h3>La DDHC : 4 droits naturels + l'égalité</h3>
+   <div class="box rf"><b>Art. 2 : droits naturels et imprescriptibles</b></div>
+   <div class="g2" style="margin-top:8px">
+    <div class="box"><b>Liberté</b><span class="ar">art. 4</span> tout ce qui ne nuit pas à autrui ; bornes fixées par la loi. Déclinaisons : <span class="ar">art. 10</span> <span class="ar">art. 11</span></div>
+    <div class="box"><b>Propriété</b><span class="ar">art. 17</span> inviolable et sacrée ; privation si nécessité publique + juste et préalable indemnité.</div>
+    <div class="box"><b>Sûreté</b><span class="ar">art. 7</span> pas d'arrestation hors des cas prévus par la loi.</div>
+    <div class="box"><b>Résistance à l'oppression</b>Jamais définie : une « évidence ».</div>
+   </div>
+   <div class="box y" style="margin-top:8px"><b>Égalité (art. 1er) : pas un droit naturel</b>Déclinaisons : art. 6 (loi, justice, emplois publics), art. 13 (impôt).</div>
+   <p style="margin-top:14px"><b>Quelle valeur juridique ? Le débat</b></p>
+   <div class="vs">
+    <div class="box"><b>Pas du droit (majoritaire 3e Rép.)</b>Esmein, Carré de Malberg : « déclaration de principes ». Bentham : droits naturels = droits « virtuels ».</div>
+    <div class="ne">≠</div>
+    <div class="box r"><b>Supra-constitutionnelle (minoritaire)</b>Duguit (s'adresse à l'État), Hauriou.</div>
+   </div>
+   <p class="note" style="margin-top:8px">La DDHC n'est citée comme droit qu'avec <span class="ar">CE 1960 Société Eky</span>.</p>
+  </div>
+  <div class="card full">
+   <h3>Libertés publiques (3e Rép.) : protégées par la loi, mais pas contre elle</h3>
+   <div class="g3">
+    <div class="box"><b>Légicentrisme</b>Loi infaillible et universelle. Pas de juge constitutionnel. <span class="ar">Cass. 1833 Paulin</span> <span class="ar">CE 1936 Arrighi</span> : loi-écran.</div>
+    <div class="box"><b>Contre l'exécutif : ça marche</b>Construction du JA : loi 24 mai 1872, <span class="ar">CE 1889 Cadot</span> (REP), contrôle des mesures de police <span class="ar">CE 1933 Benjamin</span>, PGD <span class="ar">CE 1945 Aramu</span>.</div>
+    <div class="box r"><b>Contre le législateur : rien</b>Il crée les libertés et peut les défaire. Libertés surtout civiles et politiques, peu sociales. → Vichy.</div>
+   </div>
+   <div class="trap"><b>Formule clé :</b> libertés publiques = protégées <mark>par</mark> la loi contre l'exécutif. Libertés fondamentales = protégées aussi <mark>contre</mark> la loi (valeur supra-législative).</div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.pyr{display:flex;flex-direction:column;align-items:center;gap:6px}
+.pyr .lv{text-align:center;padding:9px 10px;border-radius:5px;font-size:15px}
+.casepath{counter-reset:s}
+</style>
+<section class="band" id="fonda"><div class="wrap">
+ <h2>Titre I, ch. 2 : la constitutionnalisation (1971)</h2>
+ <p class="lead">La fondamentalisation a deux mouvements parallèles : la constitutionnalisation (le Conseil constitutionnel contrôle le fond de la loi) et l'internationalisation (voir plus bas).</p>
+ <div class="grid">
+  <div class="card">
+   <h3>L'affaire de 1971, étape par étape</h3>
+   <div class="flow">
+    <div class="box">1970 : « Amis de la cause du peuple » (Simone de Beauvoir) se déclarent en préfecture.</div>
+    <div class="dn">↓</div>
+    <div class="box">Le préfet refuse le récépissé (reconstitution d'un mouvement dissous ?).</div>
+    <div class="dn">↓</div>
+    <div class="box">Le TA de Paris annule, sur la base de <span class="ar">CE 1956 Amicale des Annamites</span> (liberté d'association = PFRLR).</div>
+    <div class="dn">↓</div>
+    <div class="box r">Riposte : loi Marcellin du 30 juin 1971 → autorisation préalable.</div>
+    <div class="dn">↓</div>
+    <div class="box">Le président du Sénat, Alain Poher, saisit le Conseil constitutionnel.</div>
+    <div class="dn">↓</div>
+    <div class="box rf"><b>CC, 16 juillet 1971, Liberté d'association</b>« Vu la Constitution et notamment son Préambule » → la liberté d'association est un PFRLR → pas d'autorisation préalable → censure.</div>
+   </div>
+   <div class="trap"><b>Apports :</b> 1er contrôle au fond de la loi ; le Préambule (et les textes auxquels il renvoie) entre dans le bloc de constitutionnalité ; le CC devient gardien des libertés. Critique : « gouvernement des juges ».</div>
+  </div>
+  <div class="card">
+   <h3>Le bloc de constitutionnalité, en arbre</h3>
+   <div class="box rf" style="text-align:center"><b>Constitution de 1958</b>Texte (pauvre en droits) + Préambule</div>
+   <div class="dn">↓ le Préambule renvoie à</div>
+   <div class="g3">
+    <div class="box"><b>DDHC 1789</b>1re génération. <span class="ar">CC 1973 Taxation d'office</span></div>
+    <div class="box"><b>Préambule 1946</b>PFRLR + PPNNT (2e génération). <span class="ar">CC 1975 IVG</span></div>
+    <div class="box"><b>Charte env. 2004</b>3e génération. <span class="ar">CC 2008 OGM</span></div>
+   </div>
+   <div class="dn">+</div>
+   <div class="box"><b>Principes jurisprudentiels (PVC)</b>Le CC les déduit des textes (ex. vie privée tirée de l'art. 4 DDHC en 1977).</div>
+   <p style="margin-top:14px"><b>Dans le texte même :</b> art. 1 (égalité, laïcité), 3 (vote), 4 (partis), 34 (réserve de loi), 53-1 (asile), 61 et 61-1 (contrôle), 64, 66 (juge judiciaire gardien de la liberté individuelle), 66-1 (peine de mort), 71-1 (Défenseur des droits).</p>
+  </div>
+  <div class="card">
+   <h3>Les PFRLR : 5 critères, 11 principes</h3>
+   <p><b>Critères (CC 1988, loi d'amnistie)</b></p>
+   <div class="flow">
+    <div class="box">1. Consacré par une <b>loi</b></div><div class="dn">+</div>
+    <div class="box">2. Loi <b>républicaine</b></div><div class="dn">+</div>
+    <div class="box">3. Adoptée <b>avant 1946</b></div><div class="dn">+</div>
+    <div class="box">4. Appliqué de façon <b>constante</b> (sans les « éclipses » de Vichy)</div><div class="dn">+</div>
+    <div class="box">5. Domaine <b>essentiel</b> de la vie de la Nation (général)</div>
+   </div>
+   <p style="margin-top:12px"><b>Les 11</b> : association (1971) · droits de la défense (1976) · liberté individuelle (1977) · enseignement (1977) · conscience (1977) · indépendance de la juridiction administrative (1980) · compétence propre du JA (1987) · indépendance des universitaires (1984) · juge judiciaire gardien de la propriété immobilière (1989) · justice pénale des mineurs (2002) · droit local d'Alsace-Moselle (2011).</p>
+  </div>
+  <div class="card">
+   <h3>Les 9 principes à valeur constitutionnelle (PVC)</h3>
+   <div class="scroll"><table>
+    <thead><tr><th>Principe</th><th>Décision</th></tr></thead>
+    <tbody>
+     <tr><td>Respect de la vie privée</td><td>1977 Fouille des véhicules</td></tr>
+     <tr><td>Continuité du service public</td><td>1979</td></tr>
+     <tr><td>Liberté d'entreprendre</td><td>1982 Nationalisations</td></tr>
+     <tr><td>Non-rétroactivité de la loi répressive</td><td>1989</td></tr>
+     <tr><td>Protection de la santé publique</td><td>1991 Loi Évin</td></tr>
+     <tr><td>Mariage et vie familiale normale</td><td>1993 Maîtrise de l'immigration</td></tr>
+     <tr><td><mark>Dignité de la personne humaine</mark></td><td>1994 Bioéthique</td></tr>
+     <tr><td>Liberté contractuelle</td><td>1994</td></tr>
+     <tr><td><mark>Fraternité</mark> (aider autrui sans condition de séjour)</td><td>QPC 2018 Cédric H.</td></tr>
+    </tbody>
+   </table></div>
+   <div class="trap"><b>Piège :</b> PVC ≠ OVC (objectif de valeur constitutionnelle). Le droit au logement est un OVC : il ne peut pas fonder une QPC.</div>
+  </div>
+  <div class="card full">
+   <h3>Les générations de droits</h3>
+   <div class="g4" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))">
+    <div class="box rf"><b>1re : civils et politiques</b>Protéger contre l'État. DDHC, PFRLR, PIDCP, CESDH.</div>
+    <div class="box"><b>2e : économiques et sociaux</b>« L'homme situé ». Préambule 1946 (al. 3 à 18), PIDESC, Charte sociale européenne.</div>
+    <div class="box"><b>3e : solidarité</b>Environnement, bioéthique, données personnelles. Charte de l'environnement.</div>
+    <div class="box"><b>4e : personnes vulnérables</b>Enfants, personnes âgées, handicap. Charte des droits fondamentaux de l'UE.</div>
+   </div>
+   <p style="margin-top:14px"><b>Dans la 2e génération, deux types de droits</b></p>
+   <div class="vs">
+    <div class="box"><b>Droits-libertés</b>Protègent contre les ingérences de l'État. Ex. liberté syndicale, droit de grève <span class="ar">CE 1950 Dehaene</span>.</div>
+    <div class="ne">≠</div>
+    <div class="box r"><b>Droits-créances</b>Exigent une action de l'État (service public). Ex. droit à l'emploi, à la santé. <mark>Pas d'effet direct</mark> devant le juge ordinaire. <span class="ar">Soc. 21 sept. 2017</span></div>
+   </div>
+  </div>
+  <div class="card full">
+   <h3>La Charte de l'environnement : de la faiblesse à l'affermissement</h3>
+   <div class="g3">
+    <div class="box"><b>1 droit</b>Vivre dans un environnement équilibré et respectueux de la santé (art. 1).</div>
+    <div class="box"><b>Devoirs</b>Préserver (art. 2), réparer les dommages causés (art. 4).</div>
+    <div class="box"><b>Principes</b>Prévention (3), précaution (5), conciliation (6), information et participation (7).</div>
+   </div>
+   <ul class="tl" style="margin-top:14px">
+    <li><span class="d">2005 / 2008</span>Valeur constitutionnelle de toute la Charte (CC 2005, OGM 2008). <span class="ar">CE 2008 Cne d'Annecy</span> : 1re annulation d'un décret.</li>
+    <li><span class="d">Limites</span>CC : hors art. 1 à 4 et 7, surtout des objectifs. CE : pas d'effet direct des dispositions imprécises, loi-écran.</li>
+    <li class="k"><span class="d">2020</span>Droit de l'art. 1 protégé comme droit constitutionnel (confirmé en 2025, loi Duplomb).</li>
+    <li class="k"><span class="d">2022</span>Liberté fondamentale du référé-liberté <span class="ar">CE 20 sept. 2022</span> (intérêt personnel requis) ; générations futures <span class="ar">CC 12 août 2022</span>.</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="inter" style="background:var(--bluebg)"><div class="wrap">
+ <h2>L'internationalisation : trois étages, à ne pas confondre</h2>
+ <p class="lead">Après 1945, les droits deviennent opposables aux États eux-mêmes. Trois niveaux : ONU (monde), Conseil de l'Europe (46 États), Union européenne (27).</p>
+ <div class="grid">
+  <div class="card full">
+   <h3>Qui fait quoi ?</h3>
+   <div class="g3">
+    <div class="box bl"><b>ONU</b><ul class="t"><li><b>DUDH 1948</b> : résolution de l'AG, rédigée par René Cassin ; 1re et 2e génération ; <mark>aucune valeur juridique</mark> <span class="ar">Soc. 1998</span></li><li><b>Pactes de New York 1966</b> (en vigueur 1976, ratifiés par la France en 1981) : PIDCP et PIDESC</li><li>Contrôle par des <b>comités d'experts</b> sur rapports : pas des juges</li><li>Conventions catégorielles : torture 1984, CIDE 1989…</li></ul></div>
+    <div class="box blf"><b>Conseil de l'Europe</b><ul class="t"><li>Traité de Londres 1949, 46 États (Russie partie en 2022)</li><li><b>CESDH</b> : Rome, 4 nov. 1950 ; ratifiée par la France en 1974 ; droits civils et politiques seulement</li><li>Protégée par une vraie juridiction : la <b>CEDH</b></li><li>Charte sociale européenne (comité, pas juge), conventions Oviedo, Istanbul…</li></ul></div>
+    <div class="box bl"><b>Union européenne</b><ul class="t"><li>Droits fondamentaux = <b>PGD</b> <span class="ar">CJCE 1970 Internationale Handelsgesellschaft</span> <span class="ar">Nold 1974</span> (après Solange I)</li><li><b>Charte des droits fondamentaux</b> (Nice 2000) : même valeur que les traités depuis Lisbonne (art. 6 TUE) ; seulement dans le champ du droit de l'UE</li><li>Adhésion à la CESDH bloquée : <span class="ar">CJUE avis 2/13</span></li></ul></div>
+   </div>
+   <div class="trap"><b>Piège classique :</b> Conseil de l'Europe ≠ Union européenne. La CESDH et la CEDH (Strasbourg) relèvent du Conseil de l'Europe ; la CJUE (Luxembourg) de l'UE.</div>
+  </div>
+  <div class="card">
+   <h3>Place dans la hiérarchie des normes</h3>
+   <div class="pyr">
+    <div class="lv rf" style="width:44%"><b>Constitution</b><br>+ bloc de constitutionnalité</div>
+    <div class="lv blf" style="width:66%"><b>Traités ratifiés</b> (art. 55) : CESDH, Pactes, CDFUE, PGD de l'UE</div>
+    <div class="lv" style="width:84%;border:1.5px solid var(--ink)"><b>Loi</b></div>
+    <div class="lv" style="width:100%;border:1.5px solid var(--line)">Règlements, actes administratifs</div>
+   </div>
+   <p class="note" style="margin-top:10px">Contrôle de conventionnalité des lois par les juges ordinaires : <span class="ar">Cass. 1975 Jacques Vabre</span> <span class="ar">CE 1989 Nicolo</span>. CESDH : <span class="ar">CE 1990 CNAFC</span>.</p>
+  </div>
+  <div class="card">
+   <h3>Deux particularités du droit international des droits de l'homme</h3>
+   <div class="flow">
+    <div class="box blf"><b>1. Effet direct (self-executing)</b>Acquis pour les droits civils et politiques. Refusé pour les droits-créances du PIDESC : <span class="ar">CE 1999 Rouquette et Lipietz</span> <span class="ar">CE 2005 Handiphobie</span>.</div>
+    <div class="dn">+</div>
+    <div class="box blf"><b>2. Pas de réserve de réciprocité (art. 55)</b>Un État ne peut pas s'en libérer parce qu'un autre viole le traité : droit « objectif ». <span class="ar">CEDH 1978 Irlande c. RU</span> <span class="ar">CC 1998 CPI</span></div>
+   </div>
+   <p style="margin-top:12px"><b>PIDCP</b> : 7 droits indérogeables (vie, torture, esclavage, prison pour dette, non-rétroactivité pénale, personnalité juridique, pensée-conscience-religion). 2e protocole (peine de mort) ratifié en 2007 après révision constitutionnelle → art. 66-1.</p>
+   <p><b>PIDESC</b> : obligations de moyens, « progressivement » (art. 2).</p>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.syl{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 10px;font-size:15px}
+.syl dt{font-weight:700;color:var(--red)}.syl dd{margin:0}
+</style>
+<section class="band" id="notion"><div class="wrap">
+ <h2>Titre II, ch. 1 : qu'est-ce qui est « fondamental » ?</h2>
+ <p class="lead">Aucune liste ni définition en droit positif. Définition sommaire : droits et libertés essentiels à l'État de droit, qui ont une valeur prééminente (supra-législative). La difficulté vient de l'adjectif « fondamental ».</p>
+ <div class="grid">
+  <div class="card">
+   <h3>Liberté, droit subjectif, simple faculté</h3>
+   <div class="flow">
+    <div class="box"><b>Faculté</b>Pouvoir de choix qui existe hors du droit, non protégé (ex. le suicide).</div>
+    <div class="dn">↓ reconnue et protégée par la règle de droit</div>
+    <div class="box rf"><b>Liberté (au sens juridique)</b>Sphère d'autonomie protégée comme un « bouclier » → obligations de ne pas faire pour les tiers : « libertés-barrières » (Rivero).</div>
+    <div class="dn">↓ débouche toujours sur</div>
+    <div class="box"><b>Droits subjectifs</b>Prérogatives conférées par le droit objectif. Tous ne viennent pas d'une liberté (ex. droit à la santé).</div>
+   </div>
+   <div class="g2" style="margin-top:10px">
+    <div class="box"><b>Droits substantiels</b>Dignité, interdiction de la torture…</div>
+    <div class="box"><b>Droits processuels</b>Droit au recours, au juge, droits de la défense.</div>
+   </div>
+  </div>
+  <div class="card">
+   <h3>Effets verticaux et horizontaux</h3>
+   <div class="g2">
+    <div class="box rf"><b>Vertical</b>Individu ↔ État : protection contre la puissance publique.</div>
+    <div class="box"><b>Horizontal</b>Individu ↔ individu : protection dans les relations privées.</div>
+   </div>
+   <p style="margin-top:12px">D'où leur portée <b>erga omnes</b> et leur caractère <b>transversal</b> : ils irriguent toutes les branches du droit.</p>
+   <div class="trap"><b>Exemple de divergence :</b> le droit au logement est une liberté fondamentale pour le législateur (1989) et la Cour de cassation (2003), mais un OVC pour le CC et pas une liberté fondamentale du référé-liberté pour le CE (sauf détresse d'une personne sans abri).</div>
+  </div>
+  <div class="card full">
+   <h3>Les 3 approches de la fondamentalité</h3>
+   <div class="g3">
+    <div class="box"><b>Formelle (Favoreu)</b><dl class="syl"><dt>Critère</dt><dd>La place dans la hiérarchie : est fondamental ce qui a valeur supra-législative.</dd><dt>Pour</dt><dd>Sépare droit et morale ; délimitation claire. Domine chez les juristes.</dd><dt>Contre</dt><dd>Pas toujours suivie par le juge ; « perte du sens explicatif » (Picard) : la libre administration des collectivités devient fondamentale.</dd></dl></div>
+    <div class="box"><b>Matérielle (jusnaturaliste)</b><dl class="syl"><dt>Critère</dt><dd>Fondamental = essentiel = ce qui protège l'être humain et sa dignité.</dd><dt>Pour</dt><dd>Approche humaniste.</dd><dt>Contre</dt><dd>Ne colle pas au droit positif ; contenu incertain, perméable à la morale et à la religion.</dd></dl></div>
+    <div class="box rf"><b>Fonctionnelle (Picard)</b><dl class="syl"><dt>Critère</dt><dd>Fondamental = ce qui prévaut effectivement, car protège les valeurs-socles de la société (intérêts individuels + sociaux).</dd><dt>Pour</dt><dd>Dominante en doctrine ; explique inaliénabilité, imprescriptibilité, opposabilité erga omnes, prééminence.</dd><dt>Contre</dt><dd>Mélange DLF et ordre public → logique sécuritaire.</dd></dl></div>
+   </div>
+   <p class="note" style="margin-top:10px">Illustration de la double dimension (droit de la personne + composante de l'ordre public) : <span class="ar">CE 1995 Morsang-sur-Orge</span> <span class="ar">CE 2017 Cne de Calais</span> <span class="ar">CE 2020 Jeunes médecins</span>.</p>
+  </div>
+  <div class="card full">
+   <h3>La dignité : deux conceptions qui s'affrontent</h3>
+   <div class="vs">
+    <div class="box"><b>Autonomiste</b>(Descartes, Locke) La dignité vient de la raison et du libre arbitre → respecter la dignité, c'est respecter la liberté : chacun fait ses choix.</div>
+    <div class="ne">≠</div>
+    <div class="box r"><b>Ontologique</b>(Kant) La dignité tient à la nature humaine → elle peut s'opposer à la volonté de la personne : interdiction de traiter l'humain comme une chose (réification).</div>
+   </div>
+   <p style="margin-top:12px">Les deux coexistent et justifient des solutions opposées (GPA, euthanasie, prostitution). Le CE adopte l'ontologique dans <span class="ar">CE 1995 Morsang-sur-Orge</span> et <span class="ar">CE 15 juill. 2026 Z Machine</span> (atteinte même avec consentement), mais pas dans <span class="ar">CE 2017 Les Effronté-e-s</span> (silhouettes de Dannemarie).</p>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.mx{display:grid;grid-template-columns:7em repeat(2,minmax(0,1fr));gap:6px}
+.mx .h{font-weight:700;font-size:14px;align-self:end;padding:4px}
+.mx .c{border-radius:5px;padding:10px;font-size:15px}
+@media (max-width:480px){.mx{grid-template-columns:5.2em repeat(2,minmax(0,1fr))}.mx .c{font-size:13.5px;padding:8px}}
+</style>
+<section class="band" id="classes" style="background:var(--soft)"><div class="wrap">
+ <h2>Titre II, ch. 2 : les classifications</h2>
+ <p class="lead">Deux familles : matérielles (selon le contenu, sans effet juridique réel) et statutaires (selon le rôle de l'État ou le degré de protection, avec des effets sur le régime).</p>
+ <div class="grid">
+  <div class="card">
+   <h3>Individuelles ou collectives ? Deux critères</h3>
+   <div class="g2">
+    <div class="box"><b>Critère du titulaire</b>Collective = appartient à un groupe. Problème : le droit français ne reconnaît pas les groupes (la famille, les Bretons…).</div>
+    <div class="box rf"><b>Critère de l'exercice (Morange)</b>Seul (propriété, aller et venir) ou à plusieurs (grève, manifestation, syndicat). C'est celui des juges.</div>
+   </div>
+   <div class="trap"><b>Piège majeur :</b> « <mark>les</mark> libertés individuelles » (exercées seul) ≠ « <mark>la</mark> liberté individuelle » de l'art. 66 C (ne pas être enfermé arbitrairement). Et une liberté collective a une face individuelle négative (ne pas s'associer).</div>
+   <p style="margin-top:14px"><b>Corps, esprit, relations</b></p>
+   <div class="g3">
+    <div class="box">Physiques : intégrité, torture</div>
+    <div class="box">Intellectuelles : pensée, expression, religion</div>
+    <div class="box">Relationnelles : association, réunion</div>
+   </div>
+  </div>
+  <div class="card">
+   <h3>Jellinek : selon le rôle de l'État</h3>
+   <div class="flow">
+    <div class="box rf"><b>Statut négatif → l'État s'abstient</b>Libertés-barrières, droits-libertés.</div>
+    <div class="box" style="margin-top:8px"><b>Statut positif → l'État agit</b>Droits-créances (services publics).</div>
+    <div class="box" style="margin-top:8px"><b>Statut actif → je participe</b>Droit de vote, autodétermination.</div>
+   </div>
+   <p style="margin-top:12px"><b>Pourquoi elle est contestée</b></p>
+   <ul class="t">
+    <li>La CEDH ajoute des <b>obligations positives</b> aux droits de statut négatif (droit à la vie : ne pas tuer + protéger).</li>
+    <li>Les <b>droits-garanties</b> (recours effectif, égalité) ne rentrent dans aucune case.</li>
+    <li>Elle ignore l'effet <b>horizontal</b>.</li>
+   </ul>
+  </div>
+  <div class="card full">
+   <h3>Degré de protection en droit international : la grille à 4 cases</h3>
+   <div class="scroll"><div class="mx">
+    <div></div><div class="h">Indérogeable (même en crise)</div><div class="h">Dérogeable (art. 15 CESDH)</div>
+    <div class="h">Absolu (aucune restriction)</div>
+    <div class="c rf"><b>Intangible</b> : torture et traitements inhumains (art. 3), esclavage (art. 4 §1)</div>
+    <div class="c" style="background:var(--soft)">Pas d'exemple</div>
+    <div class="h">Relatif (restrictions prévues)</div>
+    <div class="c y"><b>Droit à la vie</b> (art. 2) : force absolument nécessaire, actes licites de guerre</div>
+    <div class="c box"><b>Vie privée</b> (art. 8) : ingérence prévue par la loi et nécessaire</div>
+   </div></div>
+   <p style="margin-top:12px">Indérogeables CESDH (art. 15 §2) : art. 2, 3, 4 §1, 7 (+ non bis in idem, protocole 7).</p>
+   <p style="margin-top:14px"><b>En droit constitutionnel, pas de grille équivalente</b></p>
+   <div class="g2">
+    <div class="box"><b>Théorie doctrinale</b>Libertés de 1er rang (« effet cliquet » : pas de régression) / de 2nd rang (régression possible si pas vidées de leur substance). Jamais vraiment adoptée par le CC.</div>
+    <div class="box rf"><b>Réalité du contrôle du CC</b>Principe : contrôle restreint de « disproportion manifeste » (il « ne dispose pas d'un pouvoir d'appréciation semblable à celui du Parlement »). Exception : vrai triple test (nécessité, adaptation, proportionnalité) pour la liberté individuelle, l'expression, la vie privée.</div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="manif"><div class="wrap">
+ <h2>Chapitre dérogatoire : la liberté de manifester, protégée mais menacée</h2>
+ <p class="lead">Dérivée de la liberté d'expression (art. 11 DDHC, CC 18 janv. 1995) et de l'art. 11 CESDH. Attachée à la personne : ni âge, ni nationalité, ni situation administrative. Seul le juge pénal peut interdire individuellement de manifester (CC 2019, loi anti-casseurs).</p>
+ <div class="grid">
+  <div class="card">
+   <h3>Le parcours d'une manifestation</h3>
+   <div class="flow">
+    <div class="box"><b>Déclaration préalable</b> en mairie ou préfecture : organisateurs, date, but, itinéraire → récépissé (art. L. 211-1 CSI, décret-loi 1935). Exception : sorties conformes aux usages locaux.</div>
+    <div class="dn">↓</div>
+    <div class="box"><b>L'autorité évalue le risque de trouble à l'ordre public</b></div>
+    <div class="dn">↓ si risque concret</div>
+    <div class="box r"><b>Interdiction totale ou partielle</b> (rues, horaires), seulement si <mark>nécessaire, adaptée, proportionnée</mark>, en dernier recours <span class="ar">CE 4 déc. 2023 LDH</span>. Pas d'interdiction de principe : chaque préfet apprécie <span class="ar">CE 2023 Comité Action Palestine</span>.</div>
+    <div class="dn">↓ si rassemblement susceptible de troubler l'ordre public</div>
+    <div class="box rf"><b>Attroupement</b> (art. 431-3 CP) → dispersion par la force après <b>2 sommations</b>, ou sans sommation si violences contre les forces de l'ordre (art. L. 211-9 CSI). Force toujours nécessaire et proportionnée.</div>
+   </div>
+   <div class="trap"><b>Sanctions :</b> participer à une manifestation non déclarée n'est pas une infraction (<span class="ar">CE 2021 CGT-FO</span>) ; participer à une manifestation interdite, oui (R. 644-4 CP) ; l'organisateur d'une manifestation non déclarée ou interdite : 6 mois et 7 500 € (431-9 CP).</div>
+  </div>
+  <div class="card">
+   <h3>Pourquoi elle est menacée</h3>
+   <div class="g2">
+    <div class="box"><b>Causes</b>Intolérance aux revendications (« silenciation ») + violences en marge → « brutalisation » du maintien de l'ordre.</div>
+    <div class="box"><b>Régime innommé d'autorisation</b>Négociations préalables imposées <span class="ar">CE 2014 NPA</span>, tolérées par la CEDH (2026, Gilets jaunes c. France).</div>
+    <div class="box"><b>Volet répressif</b>Infractions-obstacles, interpellations préventives (art. 222-14-2 CP).</div>
+    <div class="box"><b>Volet préventif</b>Drones (<span class="ar">TA Rennes 2025</span> : suspendu), arrêtés anti-casserolades, interdictions de séjour, MICAS, publication tardive des arrêtés.</div>
+   </div>
+   <p style="margin-top:12px"><b>Maintien de l'ordre</b> : SNMO, puis SNVU devenu GOVU (« violences urbaines » : pas de sommation) <span class="ar">CE 17 sept. 2025 SNJ-CGT</span>. Responsabilité de l'État : faute lourde, sauf engins exceptionnellement dangereux <span class="ar">CE 31 mai 2024</span>.</p>
+   <p><b>Contre-pouvoirs</b> : droit de filmer la police (art. 15 DDHC), numéro RIO <span class="ar">CE 11 oct. 2023 LDH</span> (puis nouvelle injonction en 2026), observateurs indépendants <span class="ar">CE 29 déc. 2023</span>.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="acteurs" style="background:var(--soft)"><div class="wrap">
+ <h2>Titre II, ch. 3 : qui est titulaire, qui est débiteur ?</h2>
+ <p class="lead">Règle de base : pour être titulaire de droits fondamentaux, il faut la personnalité juridique. Pour en être débiteur : l'État d'abord, puis tout le monde.</p>
+ <div class="grid">
+  <div class="card">
+   <h3>Titulaires : en cercles</h3>
+   <div class="flow">
+    <div class="box rf"><b>Personnes humaines</b>Personnalité juridique dès la naissance, jusqu'à la mort. L'enfant à naître n'est pas une personne : <span class="ar">Cass. ass. plén. 2001</span> <span class="ar">CEDH 2004 Vo c. France</span> (marge d'appréciation). Permet IVG, AMP, recherche sur l'embryon.</div>
+    <div class="dn">↓ par extension</div>
+    <div class="box"><b>Personnes morales de droit privé</b>Pas les libertés corporelles. Trois cas : pour elles-mêmes (domicile <span class="ar">CEDH 2002 Colas</span>) ; pour autrui selon leur objet (syndicat <span class="ar">CE 2005 CFTC</span>) ; pour autrui selon leurs obligations (<span class="ar">CE 2011 PariSeine</span>).</div>
+    <div class="dn">↓ débat</div>
+    <div class="box"><b>Personnes publiques</b>En France, oui (propriété <span class="ar">CC 1986 Privatisations</span>, libre administration <span class="ar">CE 2001 Venelles</span>). En droit européen, non : seulement débitrices (art. 34 CESDH).</div>
+    <div class="dn">↓ exclus (pas de personnalité)</div>
+    <div class="box" style="border-style:dashed">Animaux (biens « doués de sensibilité », loi 2015), nature (proposition sur la Seine, 2025), IA.</div>
+   </div>
+   <div class="trap"><b>Titularité ≠ exercice :</b> tous ont le droit de vote ou de circuler, mais l'exercice peut dépendre de la citoyenneté ou de la nationalité, sous contrôle du principe d'égalité.</div>
+  </div>
+  <div class="card">
+   <h3>Débiteurs</h3>
+   <div class="box blf"><b>En droit international : l'État, tout l'État, seulement l'État</b>Même pour des faits de particuliers, si l'État n'a pas pris les mesures utiles (obligation de moyens) : <span class="ar">Campbell et Cosans 1982</span> <span class="ar">Siliadin c. France 2005</span> <span class="ar">Kontrova 2007</span>.</div>
+   <p style="margin-top:12px"><b>En droit interne</b></p>
+   <div class="g2">
+    <div class="box r"><b>Législateur</b>Art. 34 : compétence obligatoire. Sanction de l'incompétence négative (<span class="ar">QPC 2024 Mohamed K.</span>). Responsabilité de l'État législateur <span class="ar">CE 2019 Paris-Clichy</span>. Mais pas de recours en carence.</div>
+    <div class="box"><b>Autorités administratives</b>Interdiction des atteintes non justifiées (<span class="ar">TA Nice 2023</span> librairie) + obligation d'agir : la carence peut fonder un référé-liberté <span class="ar">CE 2017 Calais</span>.</div>
+    <div class="box"><b>Personnes privées</b>Obligations négatives (art. 4 DDHC) + de plus en plus d'obligations positives fixées par la loi (emploi handicap, sécurité, art. 434-3 CP).</div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="normes"><div class="wrap">
+ <h2>Titre III, ch. 1 : la loi encadre, le règlement applique</h2>
+ <p class="lead">Mettre en œuvre une liberté, c'est la protéger des dangers et éviter qu'elle dégénère en abus. Seule la loi peut fixer le régime d'une liberté.</p>
+ <div class="grid">
+  <div class="card">
+   <h3>La loi : monopole, mais sous contrôle</h3>
+   <div class="flow">
+    <div class="box rf"><b>Art. 34 C : réserve de loi</b>Seul le législateur fixe les régimes de liberté, et il doit le faire complètement.</div>
+    <div class="dn">↓ conséquences</div>
+    <div class="g2">
+     <div class="box">Le règlement ne peut pas définir un régime <span class="ar">CE 1951 Daudignac</span> <span class="ar">CE 2021 CGT-FO</span></div>
+     <div class="box">Loi incomplète = <b>incompétence négative</b> → censure</div>
+    </div>
+    <div class="dn">↓ seule délégation possible</div>
+    <div class="box"><b>Ordonnances (art. 38)</b> : après expiration de l'habilitation, valeur législative et contrôle par QPC <span class="ar">CC 2020 Force 5</span>.</div>
+    <div class="dn">↓ mais</div>
+    <div class="box r"><b>Compétence subordonnée</b>À la Constitution (contrôle CC ; responsabilité <span class="ar">CE 2019 Paris-Clichy</span>) et aux traités (conventionnalité ; <span class="ar">CE 2007 Gardedieu</span>).</div>
+   </div>
+   <div class="trap"><b>À retenir :</b> la loi met en œuvre les DLF mais ne peut plus les mettre en cause. Elle est aussi une source « secondaire » (ex. droit de refuser des soins, devenu liberté fondamentale).</div>
+  </div>
+  <div class="card">
+   <h3>Le règlement : qui, et pour quoi</h3>
+   <div class="scroll"><table>
+    <thead><tr><th>Niveau</th><th>Autorité</th><th>Pouvoir</th></tr></thead>
+    <tbody>
+     <tr><td>National</td><td>Premier ministre (art. 21)</td><td>Applique les lois (obligation) ; police générale <span class="ar">CE 1919 Labonne</span> ; confinement 2020</td></tr>
+     <tr><td>Déconcentré</td><td>Préfet</td><td>Police générale + polices spéciales, au nom de l'État</td></tr>
+     <tr><td>Décentralisé</td><td>Maire</td><td>Police générale + spéciales, au nom de la commune</td></tr>
+    </tbody>
+   </table></div>
+   <p style="margin-top:12px"><b>Règles communes de la police</b></p>
+   <ul class="t">
+    <li>Mesures ponctuelles, en réaction à un trouble, abrogées quand il disparaît.</li>
+    <li>Triple test : nécessaire, adaptée, proportionnée <span class="ar">CE 1933 Benjamin</span> <span class="ar">CE 2011</span>.</li>
+    <li>Carence ou refus d'agir = illégal et fautif (<span class="ar">CE 1993 sang contaminé</span>).</li>
+    <li>Responsabilité pour faute simple, lourde si activité difficile.</li>
+    <li>Exception : la dignité justifie une mesure même sans circonstance locale <span class="ar">Morsang-sur-Orge</span>.</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-radius:6px;overflow:hidden;border:1.5px solid var(--ink)}
+.spec>div{padding:12px}
+.spec>div+div{border-left:1.5px solid var(--ink)}
+.bar{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--hl),var(--red));margin:10px 0 4px}
+.barl{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mute)}
+@media (max-width:600px){.spec{grid-template-columns:1fr}.spec>div+div{border-left:0;border-top:1.5px solid var(--ink)}}
+</style>
+<section class="band" id="regimes" style="background:var(--soft)"><div class="wrap">
+ <h2>Titre III, ch. 2 : concrétiser et encadrer en temps ordinaire</h2>
+ <p class="lead">Deux faces : l'État doit faire vivre les libertés (obligations positives) et les borner (régimes de police).</p>
+ <div class="grid">
+  <div class="card full">
+   <h3>Du plus libéral au plus restrictif</h3>
+   <div class="spec">
+    <div><b>Répressif</b> <span class="note">(principe)</span><p>La liberté est la règle, l'interdiction l'exception. La loi fixe des bornes (infractions, ex. loi 1881) ; on sanctionne après. Police si nécessité concrète d'ordre public.</p><span class="ar">CE 1917 Baldy</span> <span class="ar">Benjamin 1933</span> <span class="ar">Lutetia 1959</span></div>
+    <div><b>Déclaratif</b> <span class="note">(intermédiaire)</span><p>On informe l'administration, pas besoin d'accord. Elle n'intervient que si la déclaration révèle un risque.</p><span class="ar">Manifestations</span> <span class="ar">Associations (1901)</span></div>
+    <div style="background:var(--redbg)"><b>Autorisation préalable</b> <span class="note">(exception)</span><p>L'interdiction est la règle ; il faut une autorisation, sans droit acquis. Seul le législateur peut l'instaurer.</p><span class="ar">Permis de conduire</span></div>
+   </div>
+   <div class="bar"></div><div class="barl"><span>Plus de liberté</span><span>Plus de contrôle</span></div>
+  </div>
+  <div class="card">
+   <h3>Les conditions de toute restriction</h3>
+   <div class="flow">
+    <div class="box"><b>1. Un but légitime</b>Droits d'autrui, actions nuisibles à la société (art. 4 et 5 DDHC), ordre public.</div>
+    <div class="dn">+</div>
+    <div class="box"><b>2. Nécessaire dans une société démocratique</b>Besoin social impérieux, proportionné <span class="ar">CEDH 1986 Gillow</span>. En France : souvent contrôle de l'erreur manifeste seulement.</div>
+    <div class="dn">+</div>
+    <div class="box"><b>3. Respect de l'égalité</b>Différence de traitement possible si situations différentes ou intérêt général, en rapport avec l'objet, non disproportionnée, non discriminatoire.</div>
+   </div>
+   <p style="margin-top:12px"><b>L'ordre public grossit</b> : sécurité, tranquillité, salubrité (Hauriou, ordre matériel) → moralité (Lutetia) → <mark>dignité</mark> (Morsang 1995) → prévention d'infractions même sans trouble matériel <span class="ar">CE 2014 Dieudonné</span> → Z Machine 2026. Risque : logique sécuritaire.</p>
+  </div>
+  <div class="card">
+   <h3>Les obligations positives de l'État</h3>
+   <div class="g3">
+    <div class="box rf"><b>Respecter</b>S'abstenir d'atteintes injustifiées</div>
+    <div class="box rf"><b>Protéger</b>Contre les atteintes des tiers</div>
+    <div class="box rf"><b>Promouvoir</b>Favoriser le plein exercice</div>
+   </div>
+   <p style="margin-top:12px">Source : <span class="ar">CEDH 1979 Airey c. Irlande</span> : droits « concrets et effectifs », pas « théoriques ou illusoires ».</p>
+   <p><b>Règle des 3P</b> pour les violations entre particuliers : <mark>prévenir, protéger, punir</mark> <span class="ar">X et Y c. Pays-Bas 1985</span> <span class="ar">Siliadin 2005</span>. Effets : obligation d'enquête, inflation pénale.</p>
+   <p><b>En France</b> : difficile à imposer au législateur (pas de recours en carence). Pèse surtout sur l'administration : responsabilité pour carence, REP + injonction (loi 1995, <span class="ar">CE 2023 RIO</span>), référé-liberté contre la carence (<span class="ar">PariSeine 2011</span>, <span class="ar">OIP 2012</span>, <span class="ar">Calais 2017</span>).</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="crise"><div class="wrap">
+ <h2>Les régimes de crise : un voile sur la liberté, mais pour combien de temps ?</h2>
+ <p class="lead">Deux outils : la théorie jurisprudentielle des circonstances exceptionnelles (contrôle seulement après coup) et des régimes écrits, plus prévisibles.</p>
+ <div class="grid">
+  <div class="card full">
+   <h3>Comparatif des régimes</h3>
+   <div class="scroll"><table class="stack">
+    <thead><tr><th>Régime</th><th>Base</th><th>Déclenchement</th><th>Prorogation</th><th>Contrôle</th></tr></thead>
+    <tbody>
+     <tr><td><b>Circonstances exceptionnelles</b></td><td>Jurisprudence (Dame Dol et Laurent)</td><td>Situation imprévisible</td><td>Aucune règle</td><td>Juge, a posteriori</td></tr>
+     <tr><td><b>État de siège</b></td><td>Art. 36 C + Code de la défense</td><td>Décret en conseil des ministres : guerre ou insurrection</td><td>Parlement après 12 jours</td><td>Considéré obsolète</td></tr>
+     <tr><td><b>Art. 16</b></td><td>Constitution</td><td>Président seul : menace grave et immédiate + fonctionnement des pouvoirs interrompu</td><td>Aucune durée ; saisine du CC à 30 j, d'office à 60 j (2008)</td><td>Acte de gouvernement <span class="ar">Rubin de Servens 1962</span></td></tr>
+     <tr><td><b>État d'urgence</b></td><td>Loi du 3 avril 1955</td><td>Décret en CM : péril imminent ou calamité publique</td><td>Loi après 12 jours</td><td>CE contrôle le décret <span class="ar">CE Rolin</span></td></tr>
+     <tr><td><b>Urgence sanitaire</b></td><td>Loi 23 mars 2020 (abrogée)</td><td>Catastrophe sanitaire</td><td>Loi après 30 jours</td><td>JA, CC</td></tr>
+     <tr><td><b>Alerte de sécurité nationale</b></td><td>LPM du 16 août 2026</td><td>Crise entre paix et guerre</td><td>Loi après 2 mois</td><td>Pas un régime de maintien de l'ordre</td></tr>
+    </tbody>
+   </table></div>
+  </div>
+  <div class="card">
+   <h3>Art. 15 CESDH : déroger sans tout permettre</h3>
+   <div class="flow">
+    <div class="box blf"><b>Conditions</b>Guerre ou danger public menaçant la vie de la nation <span class="ar">CEDH 1961 Lawless</span> ; mesures provisoires et nécessaires.</div>
+    <div class="dn">+</div>
+    <div class="box">Notification au Secrétaire général (la France ne l'a pas fait en 2020).</div>
+    <div class="dn">mais jamais</div>
+    <div class="box rf">Les droits indérogeables : art. 2, 3, 4 §1, 7.</div>
+   </div>
+  </div>
+  <div class="card">
+   <h3>La normalisation de l'exception</h3>
+   <div class="flow">
+    <div class="box"><b>Désacralisation</b>On crée ou modifie un régime facilement (état d'urgence sanitaire créé en 3 jours).</div>
+    <div class="dn">↓</div>
+    <div class="box"><b>Banalisation</b>Le public s'habitue ; il est difficile d'en sortir (état d'urgence 2015-2017).</div>
+    <div class="dn">↓</div>
+    <div class="box rf"><b>Incorporation</b>Loi SILT 30 oct. 2017 : pouvoirs d'exception dans le droit commun (MICAS, périmètres).</div>
+   </div>
+   <p class="note" style="margin-top:10px">Cumul possible : exception + circonstances exceptionnelles <span class="ar">CE 2021 passe sanitaire</span> <span class="ar">CE 2025 TikTok Nouvelle-Calédonie</span>.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="nonjur" style="background:var(--soft)"><div class="wrap">
+ <h2>Titre IV, ch. 1 : se protéger sans juge</h2>
+ <p class="lead">Base : art. 16 DDHC et art. 13 CESDH (droit à un recours effectif, réparateur et préventif). Ce droit ne passe pas que par le juge.</p>
+ <div class="grid">
+  <div class="card full">
+   <h3>Trois mécanismes individuels, à bien distinguer</h3>
+   <div class="g3">
+    <div class="box"><b>Objection</b><p>Fondement : convictions personnelles (liberté de conscience).</p><p>Il faut une <mark>loi</mark> qui la prévoit (clause de conscience) : service militaire, IVG, aide à mourir, journalistes.</p><p class="note">Obligatoire pour le service militaire <span class="ar">CEDH 2011 Bayatyan</span> ; pas pour les maires et le mariage pour tous <span class="ar">QPC 2013</span>.</p></div>
+    <div class="box"><b>Alerte</b><p>Attirer l'attention des autorités sur une atteinte d'intérêt général.</p><p>Pétition parlementaire, signalement, Défenseur des droits, médias.</p><p class="note">Statut de lanceur d'alerte : loi Sapin II, 9 déc. 2016 (même pour les agents publics) ; <span class="ar">CE 16 oct. 2026</span>.</p></div>
+    <div class="box rf"><b>Désobéissance</b><p>Fondement : raisons <mark>objectives</mark>, danger grave pour un intérêt essentiel.</p><p>Pour soi : droit de retrait ; ordre contraire à la dignité <span class="ar">CE 2011 Letona Biteri</span>.</p><p>Pour autrui : ordre <b>manifestement illégal ET compromettant gravement un intérêt public</b> (art. L. 121-10 CGFP) ; baïonnettes intelligentes (122-4 CP, Nuremberg, Papon).</p></div>
+   </div>
+   <div class="trap"><b>Piège :</b> objection (convictions, besoin d'une loi) ≠ désobéissance (motif objectif, ordre manifestement illégal). Le désobéissant à tort engage sa responsabilité ; celui qui exécute un ordre manifestement illégal aussi.</div>
+  </div>
+  <div class="card">
+   <h3>Résistance à l'oppression : un droit incertain</h3>
+   <div class="vs">
+    <div class="box"><b>Duguit</b>Oppression dès que l'art. 16 DDHC est méconnu : tout État peut devenir oppressif.</div>
+    <div class="ne">≠</div>
+    <div class="box"><b>Rousseau</b>Une vraie démocratie ne peut pas opprimer (art. 7 DDHC : obéir à la loi).</div>
+   </div>
+   <p style="margin-top:12px"><b>3 formes</b> : passive (désobéissance civile : Thoreau, Rawls), défensive (violence en réponse), agressive (insurrection). Toutes sont des infractions (rébellion, art. 433-6 CP).</p>
+   <p class="note">L'état de nécessité est refusé : <span class="ar">Crim. 1996 anti-IVG</span> <span class="ar">Crim. 2007 faucheurs OGM</span>.</p>
+  </div>
+  <div class="card">
+   <h3>Le tournant : l'« excuse de désobéissance civile »</h3>
+   <div class="flow">
+    <div class="box"><b>Crim. 2020 Femen, 2021 décrocheurs, 2022 antipub</b>La liberté d'expression peut justifier de réduire la peine : contrôle de proportionnalité in concreto.</div>
+    <div class="dn">↓</div>
+    <div class="box">Validé par la CEDH (Ludes c. France).</div>
+    <div class="dn">↓</div>
+    <div class="box rf"><b>Crim. 14 janv. 2026 Dernière Rénovation</b>Relaxe pour un blocage de l'A6 : contexte, lien avec la cause, gravité, perturbations.</div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.cond{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:600px){.cond{grid-template-columns:1fr}}
+</style>
+<section class="band" id="juges"><div class="wrap">
+ <h2>Titre IV, ch. 2 : les juges nationaux</h2>
+ <p class="lead">Contre l'administration : en principe le juge administratif, le juge judiciaire par exception. Contre la loi : le Conseil constitutionnel et, pour les traités, les juges ordinaires.</p>
+ <div class="grid">
+  <div class="card full">
+   <h3>Le référé-liberté (art. L. 521-2 CJA), en un schéma</h3>
+   <p class="note">Né de la loi du 30 juin 2000 (en vigueur au 1er janvier 2001), après la loi du 8 février 1995 sur les injonctions. Le juge doit statuer en 48 heures.</p>
+   <div class="cond">
+    <div class="box rf"><b>1. Une liberté fondamentale</b>Au sens du CJA, définie au cas par cas : environ 40. Moins que les droits constitutionnels (pas les droits-créances), plus sur le terrain CESDH. Ex. refuser des soins (2002), environnement (2022), recours effectif (2026).</div>
+    <div class="box rf"><b>2. Une atteinte grave et manifestement illégale</b>Par l'administration : décision, action matérielle ou carence.</div>
+    <div class="box rf"><b>3. L'urgence</b>Rejet si la mesure a épuisé ses effets (d'où la publication tardive de certains arrêtés).</div>
+   </div>
+   <div class="dn">↓ le juge</div>
+   <div class="vs">
+    <div class="box"><b>Peut</b><ul class="t"><li>Suspendre une décision (arrêtés anti-burkini, interdictions de manifester)</li><li>Enjoindre de faire ou ne pas faire (<span class="ar">Calais 2017</span>, <span class="ar">OIP 2012</span>)</li><li>Faire cesser une voie de fait <span class="ar">CE 2013 Chirongui</span></li></ul></div>
+    <div class="ne">≠</div>
+    <div class="box r"><b>Ne peut pas</b><ul class="t"><li>Annuler ou réformer</li><li>Réparer un préjudice</li><li>Ordonner des mesures structurelles ou au-delà des moyens</li><li>Fixer une politique publique <span class="ar">CE 2023 Amnesty</span></li><li>Contrôler la loi</li></ul></div>
+   </div>
+   <div class="trap"><b>Limite pratique :</b> l'inexécution des décisions (Nice 2023, Darmanin 2023, RIO, prisons : <span class="ar">CE 21 oct. 2025 OIP</span>, responsabilité de l'État pour lenteur).</div>
+  </div>
+  <div class="card">
+   <h3>La voie de fait : un champ réduit</h3>
+   <div class="flow">
+    <div class="box"><b>Définition (<span class="ar">TC 1935 Action française</span>)</b>L'administration sort du droit : décision insusceptible de se rattacher à un pouvoir, ou exécution forcée irrégulière.</div>
+    <div class="dn">↓ depuis</div>
+    <div class="box rf"><b><span class="ar">TC 2013 Bergoend</span> (ERDF Annecy)</b>Seulement si atteinte à la <mark>liberté individuelle</mark> (art. 66) ou <mark>extinction</mark> du droit de propriété.</div>
+    <div class="dn">↓ compétences</div>
+    <div class="g2">
+     <div class="box"><b>Faire cesser</b>Juge judiciaire OU juge du référé-liberté</div>
+     <div class="box"><b>Réparer</b>Juge judiciaire seul</div>
+    </div>
+   </div>
+   <p class="note" style="margin-top:8px">R. Chapus : la « folle du logis ».</p>
+  </div>
+  <div class="card">
+   <h3>Liberté individuelle : juge judiciaire</h3>
+   <div class="vs">
+    <div class="box"><b>Avant 1999 : sens large</b>Sûreté + aller et venir + vie privée + domicile…</div>
+    <div class="ne">→</div>
+    <div class="box rf"><b>Depuis CC 16 juin 1999</b>Seulement ne pas être détenu arbitrairement : <mark>privation</mark> de liberté (enfermement total ou d'au moins 12 h par jour). Le reste = liberté personnelle (art. 4 DDHC).</div>
+   </div>
+   <div class="scroll" style="margin-top:12px"><table>
+    <thead><tr><th>Juge administratif</th><th>Juge judiciaire</th></tr></thead>
+    <tbody><tr><td>Cellule de dégrisement ; maintien en zone d'attente (avant prolongation)</td><td>Vérification d'identité (78-1 CPP) ; soins psychiatriques sous contrainte (2013) ; rétention des étrangers (2016) ; isolement et quarantaine (2020)</td></tr></tbody>
+   </table></div>
+   <p class="note" style="margin-top:8px">Le juge judiciaire doit « prendre le relais » pour toute prolongation. Depuis 2023, le JLD ne traite plus que les mesures judiciaires.</p>
+  </div>
+  <div class="card full">
+   <h3>Contrôler la loi : deux voies</h3>
+   <div class="g2">
+    <div class="box rf"><b>Conseil constitutionnel</b><p>A priori (art. 61) : saisine par Président, PM, présidents des assemblées, 60 députés ou sénateurs (1974). A posteriori : QPC (art. 61-1, 2008), filtrée, soulevée par une partie.</p><p>Jurisprudence audacieuse (1971, Force 5), prudente (erreur manifeste, réserves d'interprétation), neutre (mariage pour tous 2013).</p></div>
+    <div class="box"><b>Angles morts</b><ul class="t"><li>Objet : pas les lois référendaires (<span class="ar">CC 6 nov. 1962</span>) ni constitutionnelles, ni les actes de gouvernement</li><li>Saisine : pas d'auto-saisine ; la QPC n'est pas d'ordre public</li><li>Nature : la QPC ne vise que les droits et libertés ; pas de recours en carence</li></ul></div>
+    <div class="box bl"><b>Juges ordinaires : conventionnalité</b><p>Par voie d'exception seulement. In abstracto (le texte) ou in concreto (ses effets, <span class="ar">CE 2016 Gonzalez Gomez</span>). La loi est écartée dans l'affaire mais reste en vigueur ; simple compatibilité.</p></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="cedh" style="background:var(--bluebg)"><div class="wrap">
+ <h2>La Cour européenne des droits de l'homme</h2>
+ <p class="lead">Juridiction internationale la plus aboutie. Ses pouvoirs sont limités sur le papier mais interprétés très largement.</p>
+ <div class="grid">
+  <div class="card">
+   <h3>Saisir la Cour</h3>
+   <div class="flow">
+    <div class="box"><b>Recours étatique (art. 33)</b>Un État contre un autre. Rare.</div>
+    <div class="box blf" style="margin-top:8px"><b>Recours individuel (art. 34)</b>Personne physique, personne morale de droit privé, ONG (pas les personnes publiques). Obligatoire depuis le protocole 11 (1998) ; France : 1981.</div>
+    <div class="dn">↓ conditions</div>
+    <div class="box"><b>Épuiser les voies de recours internes</b> (subsidiarité) puis saisir dans les <b>4 mois</b>.</div>
+    <div class="dn">↓ si risque irréparable</div>
+    <div class="box"><b>Mesures provisoires (art. 39 du règlement)</b> <span class="ar">Soering 1989</span> <span class="ar">Lambert 2014</span></div>
+   </div>
+  </div>
+  <div class="card">
+   <h3>Pouvoirs : sur le papier / en réalité</h3>
+   <div class="vs">
+    <div class="box"><b>En théorie</b><ul class="t"><li>Contentieux subjectif : constater une violation, accorder une satisfaction équitable</li><li>Pas d'annulation ni d'injonction</li><li>Effet relatif (inter partes)</li></ul></div>
+    <div class="ne">→</div>
+    <div class="box blf"><b>En pratique</b><ul class="t"><li>Obligation de mettre le droit en conformité (art. 1) <span class="ar">Maestri 2004</span> <span class="ar">CE 2014 Vernes</span></li><li>Changement de circonstances pour une QPC (Crim. 2014)</li><li>Effet de fait erga omnes : rappel des précédents <span class="ar">Modinos 1993</span> ; respecter les arrêts sans attendre (Cass. 2011)</li><li>Mise en conformité par le juge (Crim. 2020 après <span class="ar">JMB c. France</span>)</li></ul></div>
+   </div>
+  </div>
+  <div class="card full">
+   <h3>Ce que la jurisprudence de la Cour construit</h3>
+   <div class="g3">
+    <div class="box"><b>Instrument vivant</b> (1978) : droits par ricochet tirés de l'art. 8 (consentement aux soins, identité, choix de sa mort <span class="ar">Haas 2011</span>), requalifications (<span class="ar">Selmouni 1999</span> : torture), revirements (<span class="ar">Rees 1986</span> → <span class="ar">Goodwin 2002</span>).</div>
+    <div class="box blf"><b>Ordre public européen</b> : la CESDH, « instrument constitutionnel » <span class="ar">Loizidou 1995</span>. Diffusion et harmonisation, sans abandon de souveraineté.</div>
+    <div class="box"><b>Marge nationale d'appréciation</b> quand il n'y a pas de consensus : modératrice (<span class="ar">Vo 2004</span>, <span class="ar">A, B et C c. Irlande 2010</span>) ou « ballon d'essai » créateur (Haas 2011).</div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="pieges"><div class="wrap">
+ <h2>Les pièges du vrai/faux</h2>
+ <p class="lead">Les confusions qui coûtent des points. Pense aussi à définir chaque notion que tu utilises, même si la question ne le demande pas.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Ne pas confondre</th><th>Avec</th><th>La différence</th></tr></thead>
+  <tbody>
+   <tr><td>Libertés publiques</td><td>Libertés fondamentales</td><td>Par la loi / aussi contre la loi</td></tr>
+   <tr><td>« Les » libertés individuelles</td><td>« La » liberté individuelle</td><td>Exercées seul / ne pas être détenu (art. 66)</td></tr>
+   <tr><td>PVC</td><td>OVC</td><td>Principe invocable / objectif (droit au logement)</td></tr>
+   <tr><td>Conseil de l'Europe, CEDH</td><td>Union européenne, CJUE</td><td>Strasbourg, 46 États / Luxembourg, 27 États</td></tr>
+   <tr><td>CESDH</td><td>CEDH</td><td>La convention / la cour</td></tr>
+   <tr><td>DUDH</td><td>Pactes de 1966</td><td>Sans valeur juridique / traités contraignants</td></tr>
+   <tr><td>Droit relatif</td><td>Droit dérogeable</td><td>Restrictions en temps normal / suspension en crise</td></tr>
+   <tr><td>Droits-libertés</td><td>Droits-créances</td><td>L'État s'abstient / l'État agit (pas d'effet direct)</td></tr>
+   <tr><td>Objection</td><td>Désobéissance</td><td>Convictions + loi / motif objectif, ordre manifestement illégal</td></tr>
+   <tr><td>Manifestation</td><td>Attroupement</td><td>Liberté déclarée / rassemblement dispersable par la force</td></tr>
+   <tr><td>Déclaration préalable</td><td>Autorisation préalable</td><td>Informer / demander la permission (loi seulement)</td></tr>
+   <tr><td>Décret d'état d'urgence</td><td>Décision art. 16</td><td>Contrôlé par le CE / acte de gouvernement</td></tr>
+   <tr><td>Juge du référé-liberté</td><td>Juge du fond</td><td>Suspend, enjoint / annule, répare</td></tr>
+  </tbody>
+ </table></div>
+ <p class="note" style="margin-top:18px">Fait à partir des notes de cours fournies. Deux points y ont été corrigés : les droits listés pour la CESDH (vie, torture, esclavage, art. 7, non bis in idem) sont <b>indérogeables</b>, et l'arrêt CNAFC du CE date de 1990.</p>
+</div></section>
+
+<script>
+{new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}
+</script>
+<style>
+@media (max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;color:var(--red)}}
+</style>
+</body>
+</html>
