@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Mes cours de droit : libertés fondamentales (L3), fiches, schémas et quiz vrai/faux.">
+<meta name="description" content="Mes cours de droit : libertés fondamentales (L3), tout le cours avec jurisprudences, articles, schémas et quiz vrai/faux.">
 <title>Mes cours – Droit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -104,7 +104,7 @@ html.sombre .doc .ico{background:color-mix(in srgb,var(--c) 30%,#1b1e29)}
 .cours p{margin:0 0 14px;text-wrap:pretty}
 .cours ul{margin:0 0 16px;padding-left:22px}
 .cours li{margin-bottom:6px}
-.ar{font-family:var(--mono);font-size:13px;font-weight:500;padding:1px 7px;border-radius:7px;background:#ecf3fa;color:#174d7c;white-space:nowrap}
+.ar{font-family:var(--mono);font-size:13px;font-weight:500;padding:1px 7px;border-radius:7px;background:#ecf3fa;color:#174d7c;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 html.sombre .ar{background:#173a4d;color:#bfe3f7}
 mark{background:#fff3a3;color:inherit;padding:1px 3px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 html.sombre mark{background:#5c5112;color:#fff6c4}
@@ -114,8 +114,10 @@ html.sombre mark{background:#5c5112;color:#fff6c4}
 .toc button:hover{color:var(--ink)}
 .toc button.actif{color:var(--ink);font-weight:700;border-left-color:var(--ink)}
 .lecture>.cours{grid-column:1;grid-row:1}
+.lecture>*,.duo>*,.minis>*,.grille>*{min-width:0}
+.cours{overflow-wrap:break-word}
 @media(max-width:1000px){
-  .lecture{display:flex;flex-direction:column}
+  .lecture{display:flex;flex-direction:column;align-items:stretch}
   .toc{order:-1;position:sticky;top:var(--hh);z-index:3;max-height:none;border:0;padding:8px 0;margin:0 calc(-1 * var(--bord)) 18px;background:var(--bg);overflow:visible}
   html:not(.sombre) .toc{background:rgba(244,236,216,.95)}
   .toc-t{display:none}
@@ -247,270 +249,827 @@ const A = s => `<span class="ar">${s}</span>`;
 const COULEURS = [["#ffe0eb","#ff9dbf"],["#ffe9d4","#ffbb80"],["#fff5bf","#ffdf47"],["#d8eefb","#8ccdf3"]];
 
 const PAGES = [
-{id:"edd", n:"Prolégomènes", titre:"L'État de droit, un modèle menacé", resume:"État de droit formel ou substantiel, la leçon de Vichy, populisme et illibéralisme.", html:`
-<h2>État de droit ou État de police</h2>
-<div class="duo"><div class="duo-c duo-g"><div class="duo-t">État de droit</div><ul><li>Le politique est <mark>soumis</mark> au droit (rule of law).</li><li>3 principes : séparation des pouvoirs, prééminence du droit, indépendance de la justice.</li><li>+ des valeurs : démocratie, liberté, droits humains (${A("art. 16 DDHC")}, ${A("al. 1 Préambule 1946")}).</li></ul></div><div class="duo-vs">≠</div><div class="duo-c duo-d"><div class="duo-t">État de police</div><ul><li>Le politique n'est pas tenu par le droit.</li><li>Il peut changer les règles, ou ne pas les appliquer.</li></ul></div></div>
-<p>Le droit des libertés fondamentales est une matière jeune : cours créé en 1954 sous le nom de « libertés publiques », renommé en 1997.</p>
-<h2>La leçon de Vichy</h2>
-<ol class="chaine">
-<li><b>3e République : l'« État légal »</b><span>Âge d'or des libertés publiques, mais la loi est toute-puissante (légicentrisme).</span></li>
-<li><b>10 juillet 1940 : pleins pouvoirs à Pétain</b><span>Les juges continuent de fonctionner. Le CE applique la loi quel que soit son contenu : c'est le légalisme. ${A("CE 1944 Rosengart")}</span></li>
-<li><b>Ordonnance du 9 août 1944</b><span>Les actes de Vichy sont nuls, mais la nullité doit être constatée : certains textes survivent (Ordre des médecins). ${A("CE 1952 Giraud")} : aucune réparation.</span></li>
-<li><b>La responsabilité de l'État est reconnue</b><span>${A("CE 2002 Papon")} ${A("CE 2009 Hoffman-Glemane")}</span></li>
-</ol>
-<div class="enc enc-retenir"><div class="enc-titre">À retenir</div><p>La légalité ne suffit pas à protéger les droits. On passe de l'État de droit <mark>formel</mark> à l'État de droit <mark>substantiel</mark>, et d'une protection <b>par</b> la loi (libertés publiques) à une protection <b>contre</b> la loi (libertés fondamentales).</p></div>
-<h2>Un modèle menacé</h2>
+/* ================= PROLÉGOMÈNES ================= */
+{id:"edd", g:"Prolégomènes", n:"Section 1", titre:"L'État de droit", resume:"Ses principes structurels, ses valeurs, et ce que Vichy a appris aux juristes.", html:`
+<div class="enc enc-rappel"><div class="enc-titre">Pourquoi ce cours ?</div><p>Le droit des libertés fondamentales (DLF) est une matière jeune : le cours est créé en 1954 sous le nom de « libertés publiques », surtout pour les publicistes, puis renommé « droits et libertés fondamentaux » en 1997. Il a une double vocation : consolider le modèle d'État de droit construit par les démocraties occidentales après la Seconde Guerre mondiale, et assurer le respect des droits humains dans une société démocratique.</p><p><b>Définition :</b> le DLF est l'ensemble des règles juridiques qui protègent et garantissent les droits fondamentaux des personnes (expression, circulation, vie privée, intégrité physique…).</p></div>
+<h2>Définir l'État de droit</h2>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">État de droit (EdD)</div><ul><li>La volonté du souverain (le politique) est <mark>subordonnée</mark> à la prééminence du droit : c'est la « rule of law ».</li><li>Le droit domine la volonté politique.</li></ul></div><div class="duo-vs">≠</div><div class="duo-c duo-d"><div class="duo-t">État de police</div><ul><li>Le politique n'est pas tenu par la règle de droit.</li><li>Il peut modifier le droit, voire ne pas l'appliquer.</li></ul></div></div>
+<h2>A) Les principes structurels de l'État de droit</h2>
+<p>Le modèle repose sur trois principes constitutifs, que l'on retrouve dans le bloc de constitutionnalité :</p>
 <div class="minis">
-<div class="mini"><b>Populisme</b><p>Invoquer la volonté du peuple (élections) pour faire passer le politique avant la règle de droit.</p></div>
-<div class="mini"><b>Illibéralisme</b><p>Élections libres, mais sans séparation des pouvoirs, prééminence du droit ni indépendance de la justice (Rosanvallon).</p></div>
-<div class="mini"><b>3 formes</b><p>Revendiqué (Hongrie), assumé (États-Unis), « rampant » : des glissements successifs, y compris en France.</p></div>
+<div class="mini"><b>Séparation des pouvoirs</b><p>« Pour qu'on ne puisse pas abuser du pouvoir, il faut que, par la disposition des choses, le pouvoir arrête le pouvoir » (Montesquieu).</p></div>
+<div class="mini"><b>Prééminence du droit</b><p>Le respect de la légalité par toutes les autorités.</p></div>
+<div class="mini"><b>Indépendance de la justice</b><p>Des juges capables de faire respecter le droit, y compris au pouvoir.</p></div>
 </div>
-<p>Exemples du cours : expulsion d'un ressortissant ouzbek malgré la CEDH et le CE (2023), loi immigration (2024), critiques du « gouvernement des juges », alertes de Fabius puis de Ferrand (2 septembre 2026), lois « Philippine » (27 juillet 2026) et RIPOST (18 août 2026).</p>
+<p>Dominique Rousseau : « Dans un État de droit, il y a droit. Si on enlève droit, il reste État. Un monstre froid, disait Nietzsche. »</p>
+<h2>B) L'axiologie de l'État de droit</h2>
+<p><b>Axiologie</b> (du grec <i>axios</i>, valeur) : étude des valeurs qui animent et structurent le droit. Ce sont ces valeurs qui légitiment la prééminence du droit.</p>
+<p>Un État de droit purement formel est indispensable mais <mark>pas suffisant</mark> : un État qui ne repose pas sur des valeurs-socles glisse facilement vers l'autoritarisme. L'État de droit s'oppose donc au <b>légalisme</b>.</p>
+<div class="enc"><div class="enc-titre">Légalisme</div><p>Attitude consistant à faire prévaloir le droit positif (la lettre de la loi) sur toute autre considération, sans s'interroger sur la norme portée par la règle. Le légalisme instrumentalise le droit au profit du pouvoir. Or le droit est toujours politique : chaque règle porte une norme et repose sur des principes.</p></div>
+<p>${A("art. 16 DDHC")} : « Toute société dans laquelle la garantie des droits n'est pas assurée, ni la séparation des pouvoirs déterminée, n'a point de Constitution. »</p>
+<p>L'idée que l'État de droit doit reposer sur des valeurs (démocratie, liberté, droits humains) naît en Europe après la Seconde Guerre mondiale (Léon Duguit en était le précurseur). Elle est inscrite à l'${A("al. 1 Préambule 1946")} : « Au lendemain de la victoire remportée par les peuples libres sur les régimes qui ont tenté d'asservir et de dégrader la personne humaine, le peuple français proclame à nouveau que tout être humain […] possède des droits inaliénables et sacrés. » On la retrouve dans le préambule de la CESDH.</p>
+<h2>Pourquoi au milieu du XXe siècle ? L'exemple de Vichy</h2>
+<p>C'est une réaction aux régimes totalitaires, mais aussi à l'attitude d'États non totalitaires, comme la France, qui ont favorisé la barbarie sous couvert de démocratie, de légalisme et donc de droit.</p>
+<ol class="chaine">
+<li><b>La 3e République, un système qui semble protecteur</b><span>Régime parlementaire, âge d'or des libertés publiques (réunion, presse, conscience). Le juge administratif s'affirme (${A("CE 1889 Cadot")}), les futurs PGD se construisent (liberté du commerce et de l'industrie : ${A("CE 1901 Casanova")}). Mais l'État est « légal » : la loi est prééminente (${A("CE 1907 Cie des chemins de fer de l'Est")}, ${A("CE 1936 Jamart")}) et protégée par la loi-écran (${A("CE 1936 Arrighi")}).</span></li>
+<li><b>10 juillet 1940 : loi constitutionnelle des pleins pouvoirs</b><span>Pétain concentre tous les pouvoirs, y compris le législatif, par des « actes constitutionnels ». Il n'élabore jamais de nouvelle constitution. Le gouvernement de Vichy organise la collaboration avec le régime nazi, alors que les juridictions continuent de fonctionner.</span></li>
+<li><b>Ordonnance du 9 août 1944</b><span>Rétablissement de la légalité républicaine : les actes de Vichy sont déclarés de nul effet. Conséquence : ${A("CE 1952 Époux Giraud")}, le CE refuse d'indemniser les victimes des persécutions antisémites, car la réglementation en cause est censée n'avoir jamais existé.</span></li>
+<li><b>La reconnaissance tardive de la responsabilité de l'État</b><span>Jacques Chirac reconnaît la responsabilité de la France. ${A("CE 2002 Papon")} : l'ordonnance de 1944 ne crée pas un régime d'irresponsabilité ; la responsabilité de l'État est engagée par la faute de service. ${A("CE 2009 Hoffman-Glemane")} : responsabilité pleinement engagée pour les arrestations, internements et convois vers les camps de transit qui, sans contrainte directe de l'occupant, ont permis la déportation.</span></li>
+</ol>
+<h3>Une invalidation seulement partielle du droit de Vichy</h3>
+<p>L'art. 2 de l'ordonnance exige que la nullité soit « expressément constatée ». Certains textes ont donc survécu : la loi du 7 octobre 1940 créant l'Ordre des médecins, la loi du 26 mai 1941 sur l'exercice illégal de la médecine, et la loi du 6 août 1942 fixant une majorité sexuelle différente selon l'orientation sexuelle (13 ans / 21 ans), appliquée jusqu'en 1982. Le CC l'avait même jugée conforme (${A("CC 19 déc. 1980")}), avant que ${A("CEDH 1981 Dudgeon c. RU")} ne condamne les lois pénales réprimant l'homosexualité, ce qui conduit à son abrogation en 1982.</p>
+<p>Les décisions des juridictions de l'époque sont aussi validées (art. 8), dont de grands arrêts : ${A("Cass. 1942 Teyssier")} (consentement éclairé du patient), ${A("CE 1942 Monpeurt")} (acte administratif d'un organisme privé chargé d'un service public), ${A("CE 1943 Bouguen")} (actes de l'Ordre des médecins).</p>
+<h3>Un contrôle légaliste et positiviste</h3>
+<p>Pendant toute la période, le CE contrôle bien l'administration : le principe de légalité est respecté. Mais il applique la loi quel que soit son contenu. Jean-Marc Sauvé (2016) : « Le CE n'a pas su s'affranchir de la rigueur du syllogisme juridique et de la lettre comme de l'intention du législateur sous le régime de Vichy. » Dans le contentieux du « statut des Juifs » (lois du 3 octobre 1940 et du 2 juin 1941), le CE fait même une interprétation souple de la loi qui étend les biens confisqués et les professions interdites, et qualifie juridiquement la « judéité ». ${A("CE 1944 Rosengart")} : un contrôle purement objectif de l'acte, qui ne protège en rien les droits.</p>
+<div class="enc enc-retenir"><div class="enc-titre">Les deux enseignements de Vichy</div><p><b>1. Le principe de légalité ne suffit pas</b> à protéger les droits et libertés. L'État de droit formel (l'État soumis au droit) ne protège pas les droits subjectifs : « l'État de droit ne peut pas être l'État de n'importe quel droit ». On passe à l'<mark>État de droit substantiel</mark> (J. Chevallier).</p><p><b>2. L'État de droit ne peut pas reposer sur la toute-puissance de la loi.</b> D'où la remise en cause du légicentrisme et le développement de sources supra-législatives : on passe d'une protection <mark>par</mark> la loi (libertés publiques) à une protection <mark>contre</mark> la loi (libertés fondamentales).</p></div>
+<h2>La construction du modèle contemporain</h2>
+<p>Ce modèle se construit après 1945 : ${A("DUDH 1948")}, ${A("CESDH 1950")}, Constitutions française (1946), italienne (1947) et allemande (1949). Tous inventent des systèmes de contrôle de la loi.</p>
+<p>Cela explique la « déferlante humaniste » des années 2000, après la constitutionnalisation du principe de sauvegarde de la dignité humaine (${A("CC 1994 Bioéthique")}) : renforcement des droits des administrés, des gardés à vue, des malades, création du juge des libertés et de la détention (JLD). Le simple respect formel de la légalité ne suffit plus : la loi elle-même doit respecter des normes supérieures.</p>
 `},
-{id:"t1", n:"Titre I", titre:"La construction des droits et libertés", resume:"DDHC, libertés publiques, décision de 1971, bloc de constitutionnalité, internationalisation.", html:`
-<h2>La frise à connaître</h2>
-<div class="tableau"><table><thead><tr><th>Date</th><th>Ce qui se passe</th></tr></thead><tbody>
-<tr><td>1215–1689</td><td>Textes britanniques (Magna Carta, Habeas Corpus, Bill of Rights) : droits des sujets, pas universels.</td></tr>
-<tr><td>1776</td><td>Déclaration d'indépendance américaine : droit naturel, portée universelle. ${A("Marbury v. Madison 1803")}</td></tr>
-<tr><td>1789</td><td>DDHC : préambule + 17 articles, droits de 1re génération.</td></tr>
-<tr><td>1881–1905</td><td>Grandes lois : presse (1881), association (1901), séparation des Églises et de l'État (1905).</td></tr>
-<tr><td>1946</td><td>Préambule : PFRLR + principes « particulièrement nécessaires à notre temps ».</td></tr>
-<tr><td>1958</td><td>Création du Conseil constitutionnel (« chien de garde de l'exécutif »).</td></tr>
-<tr><td>1971</td><td>Décision Liberté d'association : naissance du bloc de constitutionnalité.</td></tr>
-<tr><td>1974</td><td>Ratification de la CESDH ; saisine du CC ouverte à 60 parlementaires.</td></tr>
-<tr><td>2008</td><td>QPC (art. 61-1) : contrôle a posteriori.</td></tr>
-</tbody></table></div>
-<h2>La DDHC</h2>
+{id:"menace", g:"Prolégomènes", n:"Section 2", titre:"Un modèle menacé", resume:"Retour du légicentrisme, populisme, illibéralisme, alertes de 2026.", html:`
+<h2>Le retour du légicentrisme</h2>
+<p>Le 28 septembre 2024, le ministre de l'Intérieur Bruno Retailleau déclare que « l'État de droit n'est pas intangible, ni sacré ». Ses propositions visent à renforcer la loi face au droit international et au droit constitutionnel, par exemple en permettant de surmonter une décision du Conseil constitutionnel par référendum.</p>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">Ce que dit l'État de droit</div><ul><li>Le droit constitutionnel et le droit international priment sur la loi.</li><li>La justice est indépendante du pouvoir politique.</li><li>Laurent Fabius (président du CC) : on peut toujours changer l'état du droit, mais en respectant l'État de droit.</li></ul></div><div class="duo-vs">≠</div><div class="duo-c duo-d"><div class="duo-t">La critique</div><ul><li>La loi doit être souveraine (légicentrisme).</li><li>La volonté supposée du peuple prévaut sur la règle de droit.</li><li>Logique qui mène vers l'État de police.</li></ul></div></div>
+<h2>Populisme et illibéralisme</h2>
+<div class="enc"><div class="enc-titre">Populisme</div><p>Attitude consistant à se référer à la démocratie et à la volonté du peuple (si possible attestée par des élections) pour faire prévaloir des objectifs politiques, quels qu'ils soient, sur la règle de droit. Résultat : politique > droit, et la démocratie est instrumentalisée contre le droit. Ces logiques, autrefois réservées à quelques partis, irriguent aujourd'hui la plupart des discours.</p></div>
+<div class="enc"><div class="enc-titre">Illibéralisme</div><p>« Culture politique qui disqualifie en son principe la vision libérale » (Pierre Rosanvallon). Depuis les années 1990, le terme désigne les régimes qui combinent l'élection libre et l'absence d'institutions du libéralisme constitutionnel. La majorité issue des urnes n'est limitée ni par la séparation des pouvoirs, ni par une règle supérieure : concentration des pouvoirs, minorités soumises, la loi du plus fort.</p></div>
 <div class="minis">
-<div class="mini"><b>Liberté</b><p>${A("art. 4")} tout ce qui ne nuit pas à autrui ; bornes fixées par la loi.</p></div>
-<div class="mini"><b>Propriété</b><p>${A("art. 17")} inviolable et sacrée, sauf nécessité publique + juste et préalable indemnité.</p></div>
-<div class="mini"><b>Sûreté</b><p>${A("art. 7")} pas d'arrestation hors des cas prévus par la loi.</p></div>
+<div class="mini"><b>Illibéralisme revendiqué</b><p>Orbán, en Hongrie.</p></div>
+<div class="mini"><b>Illibéralisme assumé</b><p>Trump, aux États-Unis.</p></div>
+<div class="mini"><b>Illibéralisme « rampant »</b><p>Il ne dit pas son nom : des infléchissements successifs de l'État de droit, y compris en France.</p></div>
+</div>
+<h2>Les alertes</h2>
+<p>Des auteurs, juristes, syndicats de professionnels du droit, chefs de juridictions, autorités administratives indépendantes (CNCDH) et organisations internationales alertent. L'ENM a même baptisé sa promotion 2025 « État de droit ».</p>
+<ul>
+<li><b>2018 :</b> lors de la perquisition des locaux de LFI, Jean-Luc Mélenchon déclare « La République, c'est moi », comme s'il était au-dessus de la règle de droit.</li>
+<li><b>Novembre 2023, l'expulsion d'un ressortissant ouzbek :</b> la CEDH avait demandé de ne pas l'expulser (risque pour sa vie et risque de torture). Le CE juge que ne pas respecter la mesure de la CEDH est une atteinte grave et manifestement illégale à une liberté fondamentale. Gérald Darmanin l'expulse quand même : « Qu'importe les décisions des uns et des autres. »</li>
+<li><b>Loi immigration (janvier 2024) :</b> votée alors que le ministre la reconnaissait lui-même « peu constitutionnelle ». Fabius met en garde contre la perte des principes de l'État de droit.</li>
+</ul>
+<p>Le populisme s'appuie souvent sur la désinformation (réseaux sociaux, concentration des médias) et sur une négation ou une instrumentalisation de l'État de droit. Ces pressions peuvent décourager les juges de s'engager pleinement dans la défense des droits.</p>
+<h2>Les alertes de 2026</h2>
+<p>Le 2 septembre 2026, Richard Ferrand, président du CC, lance un nouvel appel : un baromètre montre une poussée des aspirations autoritaires, un tiers des personnes pensant qu'un autre régime serait plus efficace. Deux lois de l'été inquiètent :</p>
+<div class="minis">
+<div class="mini"><b>Loi « Philippine » (27 juillet 2026)</b><p>Sécurité, rétention administrative, prévention des attentats, avec une « injonction psychiatrique antiterroriste ».</p></div>
+<div class="mini"><b>Loi RIPOST (18 août 2026)</b><p>Réponses immédiates aux troubles à l'ordre public ; elle reprend des dispositions déjà censurées par le CC.</p></div>
+</div>
+<div class="enc enc-retenir"><div class="enc-titre">À retenir</div><p>Produire toujours plus de lois ne règle pas les problèmes. Ferrand : on n'étouffe pas l'État de droit par la force, il suffit de l'empêcher de respirer. Il faut le « repopulariser » : ce ne sont pas seulement les juges qui peuvent réparer le lien entre les citoyens et la démocratie.</p></div>
+`},
+
+/* ================= TITRE I ================= */
+{id:"t1c1", g:"Titre I · La construction des DLF", n:"Chapitre 1", titre:"L'affirmation des droits et libertés", resume:"Remarques préalables, déclarations britanniques et universalistes, DDHC, État légal de la 3e République.", html:`
+<h2>Remarques préalables</h2>
+<div class="minis">
+<div class="mini"><b>Un droit transversal</b><p>Il touche toutes les disciplines, car les DLF ont une portée erga omnes, avec des effets <b>verticaux</b> (individu face à l'État) et <b>horizontaux</b> (entre personnes privées). Il suit le mouvement de fondamentalisation du droit depuis 1950.</p></div>
+<div class="mini"><b>Un droit évolutif</b><p>Certaines libertés revendiquées ne sont pas reconnues (sexe neutre), d'autres sont menacées : réunion, expression, manifestation, traitements inhumains (${A("CEDH 30 janv. 2020 JMB c. France")}), vie privée (vidéoprotection, drones).</p></div>
+<div class="mini"><b>Un droit vivant</b><p>Il faut étudier ce que disent les règles, mais aussi leur application, leur interprétation, leur effectivité et leur « sens politique ».</p></div>
+</div>
+<p>« L'adversaire d'une vraie liberté est un désir excessif de sécurité » (La Fontaine, <i>Le Loup et le Chien</i>).</p>
+<h2>Une notion sans définition</h2>
+<p>Il n'existe <mark>aucune définition ni liste</mark> des DLF en droit positif français. On parlait de « libertés publiques » ; le terme « libertés fondamentales » vient de l'Allemagne (Constitution de 1849), introduit en France par Michel Fromont. Les textes utilisent d'autres mots : « droits de l'homme » (DDHC, Préambule), « libertés publiques » (art. 34 C), « droits et libertés » (art. 61-1 C).</p>
+<p>Le CC emploie l'expression pour la première fois en 1984 (libre communication des pensées, art. 11 DDHC), puis en 1990. Le législateur l'utilise davantage : art. 415 C. civ. (protection des majeurs) et ${A("art. L. 521-2 CJA")} (référé-liberté), sans jamais la définir.</p>
+<div class="enc enc-rappel"><div class="enc-titre">Exemple : le droit au logement</div><p>Liberté fondamentale pour le législateur (1989) et la Cour de cassation (2003), mais simple <b>objectif de valeur constitutionnelle</b> pour le CC (impossible à invoquer en QPC), et pas une liberté fondamentale du référé-liberté pour le CE (sauf personne sans abri en détresse médicale, psychique ou sociale).</p></div>
+<div class="enc enc-retenir"><div class="enc-titre">Définition sommaire</div><p>Les DLF sont les droits et libertés qui, <b>essentiels</b> à l'État de droit (valeur-socle), ont une valeur <b>prééminente</b> dans notre système juridique : ils ont vocation à prévaloir sur toute autre norme, y compris la loi (valeur supra-législative).</p></div>
+<h2>Section 1 · L'opposition à l'absolutisme</h2>
+<p>Jacques Mourgeon : « les droits de l'homme n'ont pas d'histoire », il est impossible de trouver leur point zéro. Ils sont le fruit d'une longue lutte contre l'absolutisme.</p>
+<h3>§1. L'impulsion des déclarations britanniques</h3>
+<p>Magna Carta (1215), Petition of Rights (1628), Habeas Corpus Act (1679), Bill of Rights (1689). Ces textes affirment les droits du <b>sujet britannique</b>, limitent l'absolutisme et fondent la monarchie parlementaire. Ils sont réalistes, procéduraux, sans vocation universelle. John Locke les relit à travers le droit naturel : ces droits préexistent et sont la raison d'être de l'organisation politique.</p>
+<h3>§2. A) Les déclarations américaines</h3>
+<p>Déclaration d'indépendance du 4 juillet 1776 : « tous les hommes sont égaux, ils sont dotés par le Créateur de certains droits inaliénables […] la vie, la liberté et la recherche du bonheur ». Fondée sur le droit naturel, universelle, mais de valeur seulement politique. Elle inspire les déclarations des États et les 10 premiers amendements de 1791. ${A("Cour suprême 1803 Marbury v. Madison")} : chaque juge peut contrôler la constitutionnalité de la loi. La France refuse ce contrôle (${A("Cass. 1825 Martin")}).</p>
+<h3>§2. B) La DDHC de 1789 : son assise jusnaturaliste</h3>
+<p>Un préambule et 17 articles : les droits de <b>1re génération</b> (civils et politiques), droits de l'homme et droits du citoyen.</p>
+<ol class="chaine">
+<li><b>Aristote</b><span>Les hommes préexistent à la Cité : les « biens fondamentaux » (vie, liberté, bonheur, justice) ne dépendent pas du législateur.</span></li>
+<li><b>Saint Thomas d'Aquin</b><span>L'homme a une valeur transcendante (créé à l'image de Dieu) ; un droit antérieur et supérieur limite le pouvoir séculier.</span></li>
+<li><b>Grotius (XVIIe)</b><span>Il laïcise le droit naturel : jusnaturalisme moderne. Le droit positif n'est valide que s'il respecte les droits naturels.</span></li>
+<li><b>La DDHC</b><span>Elle « expose » ces droits naturels, « afin que cette déclaration, constamment présente à tous les membres du corps social, leur rappelle sans cesse leurs droits et leurs devoirs ».</span></li>
+</ol>
+<p>${A("art. 2")} : « Le but de toute association politique est la conservation des droits naturels et imprescriptibles de l'homme. Ces droits sont la liberté, la propriété, la sûreté, et la résistance à l'oppression. »</p>
+<div class="minis">
+<div class="mini"><b>Liberté (art. 4)</b><p>« Pouvoir faire tout ce qui ne nuit pas à autrui » ; les bornes « ne peuvent être déterminées que par la loi ». Déclinaisons : opinion (art. 10), communication des pensées (art. 11).</p></div>
+<div class="mini"><b>Propriété (art. 17)</b><p>« Droit inviolable et sacré » : privation seulement pour nécessité publique légalement constatée, avec une juste et préalable indemnité.</p></div>
+<div class="mini"><b>Sûreté (art. 7)</b><p>Pas d'accusation ni de détention hors des cas prévus par la loi ; mais tout citoyen saisi en vertu de la loi « doit obéir à l'instant ».</p></div>
 <div class="mini"><b>Résistance à l'oppression</b><p>Jamais définie : présentée comme une évidence.</p></div>
 </div>
-<p>Ce sont les 4 droits naturels de l'${A("art. 2")}. L'égalité (art. 1er) n'est <mark>pas</mark> un droit naturel.</p>
-<div class="duo"><div class="duo-c duo-g"><div class="duo-t">Pas du droit (majoritaire)</div><ul><li>Esmein, Carré de Malberg : une « déclaration de principes ».</li><li>Bentham : les droits naturels sont « virtuels ».</li></ul></div><div class="duo-vs">≠</div><div class="duo-c duo-d"><div class="duo-t">Supra-constitutionnelle</div><ul><li>Duguit : elle s'adresse à l'État.</li><li>Hauriou. Thèses minoritaires.</li></ul></div></div>
-<p>Le CE ne la cite comme du droit qu'à partir de ${A("CE 1960 Société Eky")}.</p>
-<h2>Les libertés publiques de la 3e République</h2>
-<div class="duo"><div class="duo-c duo-g"><div class="duo-t">Contre l'exécutif : ça marche</div><ul><li>Construction du JA : ${A("CE 1889 Cadot")}</li><li>Contrôle des mesures de police : ${A("CE 1933 Benjamin")}</li><li>PGD : ${A("CE 1945 Aramu")}</li></ul></div><div class="duo-vs">≠</div><div class="duo-c duo-d"><div class="duo-t">Contre la loi : rien</div><ul><li>Légicentrisme, loi-écran : ${A("Cass. 1833 Paulin")} ${A("CE 1936 Arrighi")}</li><li>Le législateur crée les libertés et peut les défaire.</li></ul></div></div>
-<h2>La décision du 16 juillet 1971</h2>
-<ol class="chaine">
-<li><b>Le préfet refuse le récépissé (1970)</b><span>Association « Amis de la cause du peuple » (Simone de Beauvoir).</span></li>
-<li><b>Le TA de Paris annule</b><span>Sur la base de ${A("CE 1956 Amicale des Annamites")} : la liberté d'association est un PFRLR.</span></li>
-<li><b>Loi Marcellin du 30 juin 1971</b><span>Elle instaure une autorisation préalable.</span></li>
-<li><b>Alain Poher saisit le CC</b><span>Le président du Sénat conteste la loi.</span></li>
-<li><b>CC, 16 juillet 1971 : censure</b><span>« Vu la Constitution et notamment son Préambule » : 1er contrôle au fond de la loi.</span></li>
-</ol>
-<div class="enc enc-retenir"><div class="enc-titre">Apports</div><p>Le Préambule entre dans le bloc de constitutionnalité, et le CC devient gardien des libertés, ce qui lui vaut la critique du « gouvernement des juges ».</p></div>
-<h2>Le bloc de constitutionnalité</h2>
+<p><b>L'égalité (art. 1er)</b> : « Les hommes naissent et demeurent libres et égaux en droits. » Elle n'est <mark>pas un droit naturel</mark>, d'où une portée relative (elle ne s'appliquait pas aux femmes, par exemple). Déclinaisons : égalité devant la loi et la justice (art. 6), égale admissibilité aux emplois publics, égalité devant l'impôt (art. 13).</p>
+<p>Limite : une déclaration ne suffit pas, car pour être effectif, un droit doit être sanctionné par le droit positif. Rousseau : le « droit naturel doit être relayé par le droit positif ».</p>
+<h3>La portée de la DDHC</h3>
+<p>Concurrencée par d'autres textes (déclarations de 1793 et 1795, préambule de 1848), elle n'est pas un texte politique majeur avant le XXe siècle et reste exclue de la légalité jusqu'à ${A("CE 1960 Société Eky")}, qui la cite pour la première fois. Pourquoi ? Elle relève d'un processus déclaratoire, et ses dispositions sont générales et abstraites.</p>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">Contre sa valeur juridique</div><ul><li><b>Bentham :</b> le jusnaturalisme condamne les droits à la virtualité. Utilitarisme : un droit n'existe que s'il est organisé par la règle de droit.</li><li><b>Esmein :</b> « purement et simplement des déclarations de principes ».</li><li><b>Carré de Malberg :</b> elle ne formule pas de règles applicables par un juge.</li><li>Théorie majoritaire sous la 3e République : <b>valeur philosophique</b>.</li></ul></div><div class="duo-vs">≠</div><div class="duo-c duo-d"><div class="duo-t">Pour une valeur supérieure</div><ul><li><b>Duguit (positivisme sociologique) :</b> le droit naît de la réalité sociale ; les déclarations « s'adressent non aux individus mais à l'État », valeur supra-constitutionnelle.</li><li><b>Hauriou :</b> elles contiennent « des principes constitutionnels supérieurs à la constitution écrite ».</li><li>Thèses très minoritaires.</li></ul></div></div>
+<h2>Section 2 · L'État légal de la 3e République</h2>
+<p>La 3e République ne reconnaît pas juridiquement la DDHC mais s'en inspire. Elle construit un État de droit <b>formel</b> fondé sur la centralité de la loi (d'où « État légal ») : le législateur est le moteur et le créateur des libertés publiques. Une liberté « publique » est une liberté garantie par la loi, véritable règle de droit (conception positiviste).</p>
+<h3>§1. A) La prééminence de la loi</h3>
+<p>Les grandes lois : loi Ferry du 16 juin 1881 (gratuité du primaire), loi du 29 juillet 1881 (presse), loi Waldeck-Rousseau du 1er juillet 1901 (association), loi du 9 décembre 1905 (liberté religieuse). C'est le <b>légicentrisme</b> :</p>
 <div class="minis">
-<div class="mini"><b>DDHC 1789</b><p>1re génération. ${A("CC 1973 Taxation d'office")}</p></div>
-<div class="mini"><b>Préambule 1946</b><p>PFRLR + droits de 2e génération. ${A("CC 1975 IVG")}</p></div>
-<div class="mini"><b>Charte de l'environnement</b><p>3e génération. ${A("CC 2008 OGM")}</p></div>
-<div class="mini"><b>PVC</b><p>Principes dégagés par le CC lui-même (vie privée, dignité, fraternité…).</p></div>
+<div class="mini"><b>Infaillibilité de la loi</b><p>Aucun contrôle : pas de juge constitutionnel, juges ordinaires incompétents (loi-écran). ${A("Cass. 1833 Paulin")} ${A("CE 1936 Arrighi")}</p></div>
+<div class="mini"><b>Universalité de la loi</b><p>Pas de domaine réservé : le pouvoir réglementaire est entièrement subordonné à la loi.</p></div>
 </div>
-<h3>Les PFRLR : 5 critères</h3>
-<ol class="chaine">
-<li><b>Une loi</b><span>Le principe doit avoir été consacré par une loi…</span></li>
-<li><b>Républicaine</b><span>…adoptée sous un régime républicain…</span></li>
-<li><b>Avant 1946</b><span>…avant l'entrée en vigueur du Préambule de 1946…</span></li>
-<li><b>Appliqué de façon constante</b><span>…sans les « éclipses » de Vichy…</span></li>
-<li><b>Domaine essentiel</b><span>…et touchant à la vie de la Nation (CC 1988, loi d'amnistie).</span></li>
-</ol>
-<p>Les 11 PFRLR : association (1971), droits de la défense (1976), liberté individuelle (1977), liberté de l'enseignement (1977), liberté de conscience (1977), indépendance de la juridiction administrative (1980), compétence propre du JA (1987), indépendance des enseignants-chercheurs (1984), juge judiciaire gardien de la propriété immobilière (1989), justice pénale des mineurs (2002), droit local d'Alsace-Moselle (2011).</p>
-<h3>Les 9 principes à valeur constitutionnelle</h3>
-<div class="tableau"><table><thead><tr><th>Principe</th><th>Décision</th></tr></thead><tbody>
-<tr><td>Respect de la vie privée</td><td>1977 Fouille des véhicules</td></tr>
-<tr><td>Continuité du service public</td><td>1979</td></tr>
-<tr><td>Liberté d'entreprendre</td><td>1982 Nationalisations</td></tr>
-<tr><td>Non-rétroactivité de la loi répressive</td><td>1989</td></tr>
-<tr><td>Protection de la santé publique</td><td>1991 Loi Évin</td></tr>
-<tr><td>Mariage et vie familiale normale</td><td>1993 Maîtrise de l'immigration</td></tr>
-<tr><td>Dignité de la personne humaine</td><td>1994 Bioéthique</td></tr>
-<tr><td>Liberté contractuelle</td><td>1994</td></tr>
-<tr><td>Fraternité</td><td>QPC 2018 Cédric H.</td></tr>
-</tbody></table></div>
-<div class="enc enc-rappel"><div class="enc-titre">Piège</div><p>PVC ≠ OVC (objectif de valeur constitutionnelle). Le droit au logement est un OVC : il ne peut pas fonder une QPC.</p></div>
-<h2>Les générations de droits</h2>
-<div class="minis">
-<div class="mini"><b>1re : civils et politiques</b><p>Se protéger contre l'État. DDHC, PIDCP, CESDH.</p></div>
-<div class="mini"><b>2e : économiques et sociaux</b><p>« L'homme situé ». Préambule 1946, PIDESC.</p></div>
-<div class="mini"><b>3e : solidarité</b><p>Environnement, bioéthique, données personnelles.</p></div>
-<div class="mini"><b>4e : personnes vulnérables</b><p>Enfants, personnes âgées, handicap. Charte des droits fondamentaux de l'UE.</p></div>
-</div>
-<div class="duo"><div class="duo-c duo-g"><div class="duo-t">Droits-libertés</div><ul><li>Ils protègent contre les ingérences de l'État.</li><li>Ex. droit de grève ${A("CE 1950 Dehaene")}</li></ul></div><div class="duo-vs">≠</div><div class="duo-c duo-d"><div class="duo-t">Droits-créances</div><ul><li>Ils exigent une action de l'État (service public).</li><li>Pas d'effet direct : ${A("Soc. 21 sept. 2017")} (droit à l'emploi)</li></ul></div></div>
-<h3>La Charte de l'environnement</h3>
-<p>Un droit (environnement équilibré, art. 1), des devoirs (art. 2 et 4) et des principes : prévention (3), précaution (5), conciliation (6), information et participation (7). Valeur constitutionnelle de toute la Charte (CC 2005, 2008) ; ${A("CE 2008 Cne d'Annecy")}. Au départ, une opposabilité limitée, puis un affermissement : droit constitutionnel protégé (2020, confirmé en 2025 par la loi Duplomb), liberté fondamentale du référé-liberté ${A("CE 20 sept. 2022")}, générations futures ${A("CC 12 août 2022")}.</p>
-<h2>L'internationalisation : 3 niveaux</h2>
-<div class="minis">
-<div class="mini"><b>ONU</b><p>DUDH 1948 : sans valeur juridique. Pactes de New York 1966 (PIDCP, PIDESC), ratifiés en 1981. Contrôle par des comités, pas par des juges.</p></div>
-<div class="mini"><b>Conseil de l'Europe</b><p>46 États. CESDH (Rome, 1950), ratifiée par la France en 1974. Une vraie juridiction : la Cour EDH (Strasbourg).</p></div>
-<div class="mini"><b>Union européenne</b><p>PGD ${A("CJCE 1970")}, Charte des droits fondamentaux (2000), même valeur que les traités depuis Lisbonne. Adhésion à la CESDH bloquée (avis 2/13).</p></div>
-</div>
-<div class="enc enc-rappel"><div class="enc-titre">Piège</div><p>Conseil de l'Europe ≠ Union européenne. CESDH = la convention, CEDH = la Cour.</p></div>
-<p>Deux particularités : l'effet direct, acquis pour les droits civils et politiques mais refusé pour les droits-créances du PIDESC (${A("CE 1999 Rouquette et Lipietz")}) ; et l'absence de réserve de réciprocité (art. 55), car c'est un droit « objectif » (${A("CC 1998 CPI")}). Place dans la hiérarchie des normes : supra-législative, infra-constitutionnelle (${A("CE 1989 Nicolo")}, ${A("CE 1990 CNAFC")}).</p>
+<p>Les libertés publiques sont donc surtout des garanties offertes aux citoyens <b>contre le pouvoir exécutif</b> et l'administration.</p>
+<h3>§1. B) Le développement de la légalité</h3>
+<p>Loi du 24 mai 1872 : justice déléguée au CE. ${A("CE 1889 Cadot")} : fin du ministre-juge, tous les actes administratifs peuvent faire l'objet d'un recours pour excès de pouvoir. Le contrôle se développe : détournement de pouvoir (${A("CE 1875 Pariset")}), qualification juridique des faits (${A("CE 1914 Gomel")}), exactitude matérielle des faits (${A("CE 1916 Camino")}), liberté du commerce et de l'industrie (${A("CE 1901 Casanova")}, ${A("CE 1930 Chambre syndicale de Nevers")}), contrôle des mesures de police (${A("CE 1902 Néris-les-Bains")}, ${A("CE 1905 Tomaso Grecco")}, ${A("CE 1933 Benjamin")}). Puis les PGD, consacrés par ${A("CE 1945 Aramu")} : liberté du commerce et de l'industrie, égalité, liberté individuelle, droits de la défense. Ils compensent l'exclusion de la DDHC.</p>
+<h3>§2. La fragilité des libertés publiques</h3>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">A) Une protection relative</div><ul><li>Les libertés dépendent entièrement du législateur.</li><li>Surtout civiles et politiques : le libéralisme oublie l'« homme social » (travail, famille).</li><li>Premières lois sociales : travail de nuit des enfants (1892), assistance médicale (1893), accidents du travail (1898), vieillards (1905).</li></ul></div><div class="duo-vs">+</div><div class="duo-c duo-d"><div class="duo-t">B) Une protection limitée</div><ul><li>Rien ne protège les libertés <b>contre le législateur</b> lui-même.</li><li>Aucun contrôle de constitutionnalité ou de conventionnalité.</li><li>Voir Vichy.</li></ul></div></div>
+<div class="enc enc-retenir"><div class="enc-titre">Transition</div><p>Il faut soustraire les droits à l'entière maîtrise du législateur : c'est l'origine de la <b>fondamentalisation</b>.</p></div>
 `},
-{id:"t2", n:"Titre II", titre:"Les éléments caractéristiques des DLF", resume:"Fondamentalité, dignité, classifications, manifestation, titulaires et débiteurs.", html:`
-<h2>Liberté, droit, faculté</h2>
+{id:"t1c2s1", g:"Titre I · La construction des DLF", n:"Chapitre 2 · Section 1", titre:"La constitutionnalisation des droits et libertés", resume:"Avant 1971, la décision de 1971, le contenu du bloc : texte, DDHC, PFRLR, Préambule 1946, Charte de l'environnement, PVC.", html:`
+<div class="enc enc-rappel"><div class="enc-titre">La fondamentalisation</div><p>C'est le processus de diffusion des droits et libertés dans toutes les branches du droit, né des atrocités de la Seconde Guerre mondiale et de l'échec du légicentrisme. Deux mouvements parallèles : la <b>constitutionnalisation</b> (cette page) et l'<b>internationalisation</b> (page suivante).</p></div>
+<p>La Constitution de 1958 ne contient presque pas de droits dans son texte. Cette extériorité formelle (les droits sont dans le Préambule) a longtemps été vue comme une extériorité matérielle : placés hors de la Constitution, ils n'auraient pas sa valeur. Tout bascule avec ${A("CC 16 juill. 1971 Liberté d'association")} : naissance du <b>bloc de constitutionnalité</b> (Louis Favoreu), parfois qualifiée de « coup d'État du droit ».</p>
+<h2>§1. A) La situation avant 1971</h2>
+<p>Question posée sous la 4e et au début de la 5e République : le Préambule contient-il des règles de droit ? Avec quelle valeur ? La doctrine est partagée, la jurisprudence tranche :</p>
 <ol class="chaine">
-<li><b>Faculté</b><span>Un pouvoir de choix qui existe hors du droit et n'est pas protégé (ex. le suicide).</span></li>
-<li><b>Liberté juridique</b><span>Une sphère d'autonomie protégée par le droit : les « libertés-barrières » (Rivero).</span></li>
-<li><b>Droits subjectifs</b><span>Toute liberté débouche sur des droits subjectifs, mais tous les droits ne viennent pas d'une liberté (ex. la santé).</span></li>
+<li><b>TGI Seine, 22 janv. 1947, Dame B.</b><span>Il annule un testament qui interdisait à l'héritier d'épouser une personne juive, sur la base de l'al. 1 du Préambule de 1946. Décision très audacieuse.</span></li>
+<li><b>CE ass., 7 juill. 1950, Dehaene</b><span>Valeur normative de l'al. 7 (droit de grève) au profit des agents publics, revirement de ${A("CE 1909 Winkell")}.</span></li>
+<li><b>CE ass., 11 juill. 1956, Amicale des Annamites de Paris</b><span>Premier PFRLR reconnu : la liberté d'association.</span></li>
+<li><b>CE sect., 12 févr. 1960, Société Eky</b><span>Le Préambule renvoie à la DDHC, qui a donc valeur constitutionnelle.</span></li>
 </ol>
-<p>Les DLF ont un effet <b>vertical</b> (individu face à l'État) et <b>horizontal</b> (entre particuliers), d'où leur portée erga omnes.</p>
-<h2>Les 3 approches de la fondamentalité</h2>
+<p><b>Limites :</b> le juge ordinaire reste incompétent pour contrôler la constitutionnalité de la loi, directement (${A("CE 1962 Rubin de Servens")}) ou indirectement (${A("Paulin 1833")}, ${A("Arrighi 1936")}, ${A("CE 1954 Fédération des conseils de parents d'élèves")}) ; et il refuse d'appliquer les dispositions trop imprécises.</p>
+<p>En 1958, le CC est créé (art. 61) : contrôle obligatoire des lois organiques, facultatif des lois ordinaires. Mais il ne contrôle que le texte de la Constitution, pas le Préambule. Il est le « chien de garde de l'exécutif » (Michel Debré), un « canon braqué sur le Parlement » (Eisenmann). En 1969, il vise des PGD, mais avec une valeur infra-législative (${A("CC 1969 Protection des sites")}) ; en 1970, il vise le Préambule sans en tirer de conséquence.</p>
+<h2>§1. B) L'apport de la décision du 16 juillet 1971</h2>
+<ol class="chaine">
+<li><b>La loi de 1901</b><span>Elle affirme la liberté d'association sans contrôle a priori : une simple déclaration en préfecture donne la capacité juridique (elle n'est même pas nécessaire pour exister).</span></li>
+<li><b>1970 : « Les Amis de la cause du peuple »</b><span>Des intellectuels (Simone de Beauvoir) déclarent l'association ; le préfet refuse le récépissé (reconstitution d'un mouvement dissous ?).</span></li>
+<li><b>Le TA de Paris annule le refus</b><span>Sur le fondement de ${A("CE 1956 Amicale des Annamites")}.</span></li>
+<li><b>Loi Marcellin du 30 juin 1971</b><span>Le ministre de l'Intérieur fait voter un régime d'<b>autorisation préalable</b> par l'administration.</span></li>
+<li><b>1er juillet 1971 : Alain Poher saisit le CC</b><span>Le président du Sénat estime la loi contraire à la liberté d'association.</span></li>
+<li><b>CC, 16 juillet 1971 : censure</b><span>« Vu la Constitution et notamment son Préambule […] au nombre des principes fondamentaux reconnus par les lois de la République […] il y a lieu de ranger le principe de la liberté d'association » : les associations se constituent librement, sous la seule réserve d'une déclaration préalable.</span></li>
+</ol>
+<div class="enc enc-retenir"><div class="enc-titre">Portée de 1971</div><ul><li>Premier <b>contrôle au fond</b> de la loi.</li><li>Le corpus constitutionnel s'étend au-delà du texte : le Préambule passe du bloc de légalité au bloc de constitutionnalité.</li><li>Le caractère fondamental des textes de 1789 et 1946 est juridiquement acquis : ${A("CC 1973 Taxation d'office")} (DDHC), ${A("CC 1975 IVG")} (Préambule 1946).</li><li>Les libertés sont mises à l'abri (relatif) du législateur ; le CC, gardien de la Constitution, devient gardien des libertés, un « constituant secondaire ».</li></ul></div>
+<p>Nouveau rôle confirmé par ${A("CC 1982 Blocage des prix")} (une loi qui empiète sur le domaine réglementaire n'est pas de ce seul fait inconstitutionnelle) et par la révision de 2008. Le CC passe de « chien de garde de l'exécutif » (1958) à gardien de la Constitution et des libertés.</p>
+<h2>§2. A) Le texte de la Constitution</h2>
+<div class="tableau"><table><thead><tr><th>Article</th><th>Droit ou mécanisme</th></tr></thead><tbody>
+<tr><td>Art. 1er</td><td>Égalité devant la loi, laïcité, respect de toutes les croyances</td></tr>
+<tr><td>Art. 3</td><td>Droit de vote, suffrage universel</td></tr>
+<tr><td>Art. 4</td><td>Liberté des partis politiques</td></tr>
+<tr><td>Art. 34</td><td>Pluralisme des médias, propriété ; <b>réserve de loi</b> : « la loi fixe les règles concernant… »</td></tr>
+<tr><td>Art. 53-1</td><td>Droit d'asile</td></tr>
+<tr><td>Art. 61 et 61-1</td><td>Contrôle de constitutionnalité a priori et a posteriori (QPC)</td></tr>
+<tr><td>Art. 64</td><td>Indépendance de l'autorité judiciaire</td></tr>
+<tr><td>Art. 66</td><td>Sûreté ; l'autorité judiciaire, gardienne de la liberté individuelle</td></tr>
+<tr><td>Art. 66-1</td><td>Interdiction de la peine de mort</td></tr>
+<tr><td>Art. 71-1</td><td>Le Défenseur des droits veille au respect des droits par les administrations</td></tr>
+</tbody></table></div>
+<p>L'essentiel des droits se trouve dans le <b>Préambule</b> : valeur juridique (${A("CE 1960 Société Eky")}) puis constitutionnelle (${A("CC 1971")}). Il renvoie à la DDHC, au Préambule de 1946 et à la Charte de l'environnement.</p>
+<h2>§2. B) 1) La DDHC</h2>
+<p>${A("CC 27 déc. 1973 Taxation d'office")} : première décision fondée sur la DDHC (principe d'égalité). Elle pose les droits de 1re génération, d'inspiration libérale.</p>
+<h2>§2. B) 2) Le Préambule de 1946</h2>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">Il confirme le passé</div><ul><li>Al. 1 : il « réaffirme solennellement » la DDHC et les PFRLR (sans les lister).</li><li>Droits de 1re génération.</li></ul></div><div class="duo-vs">+</div><div class="duo-c duo-d"><div class="duo-t">Il organise l'avenir</div><ul><li>Les principes « particulièrement nécessaires à notre temps » (al. 3 à 18).</li><li>Droits de 2e génération.</li></ul></div></div>
+<h3>a) Les PFRLR</h3>
+<p>Consacrés par le CE (1956) puis le CC (1971). C'est la catégorie la plus imprécise, donc la plus critiquée. Pour y répondre, le CC fixe des critères (${A("CC 1988 Loi d'amnistie")}) :</p>
+<ol class="chaine">
+<li><b>Une loi</b><span>Le principe doit être consacré par une loi parlementaire…</span></li>
+<li><b>Républicaine</b><span>…adoptée sous la République…</span></li>
+<li><b>Avant 1946</b><span>…avant l'entrée en vigueur du Préambule (donc surtout les lois de la 3e République)…</span></li>
+<li><b>Constante</b><span>…appliquée de façon continue (sans les « éclipses » de Vichy)…</span></li>
+<li><b>Essentielle</b><span>…et touchant un domaine essentiel de la vie de la Nation (principe général, non contingent).</span></li>
+</ol>
+<div class="tableau"><table><thead><tr><th>Les 11 PFRLR</th><th>Décision</th></tr></thead><tbody>
+<tr><td>Liberté d'association</td><td>71-44 DC, 16 juill. 1971</td></tr>
+<tr><td>Droits de la défense</td><td>2 déc. 1976 (aujourd'hui rattachés à l'art. 16 DDHC)</td></tr>
+<tr><td>Liberté individuelle</td><td>76-75 DC, 12 janv. 1977, Fouille des véhicules</td></tr>
+<tr><td>Liberté de l'enseignement</td><td>77-87 DC, 23 nov. 1977</td></tr>
+<tr><td>Liberté de conscience</td><td>Même décision</td></tr>
+<tr><td>Indépendance de la juridiction administrative</td><td>80-119 DC, 22 juill. 1980</td></tr>
+<tr><td>Compétence propre de la juridiction administrative</td><td>86-224 DC, 23 janv. 1987</td></tr>
+<tr><td>Indépendance des enseignants-chercheurs</td><td>20 janv. 1984</td></tr>
+<tr><td>Juge judiciaire gardien de la propriété immobilière</td><td>89-256 DC, 25 juill. 1989</td></tr>
+<tr><td>Justice pénale des mineurs</td><td>2002-461 DC, 29 août 2002</td></tr>
+<tr><td>Droit local d'Alsace-Moselle</td><td>QPC 5 août 2011, Somodia</td></tr>
+</tbody></table></div>
+<p>Les juridictions suprêmes en consacrent aussi : liberté du travail (${A("Soc. 1996 Martinez")}), interdiction d'extrader dans un but politique (${A("CE ass. 1996 Koné")}), laïcité (${A("CE 2001 SNES")}).</p>
+<h3>b) Les principes particulièrement nécessaires à notre temps</h3>
+<p>Droits de 2e génération, à forte connotation économique et sociale, reconnus par ${A("CE 1950 Dehaene")} (grève) et ${A("CC 1975 IVG")}. Deux types :</p>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">Droits-libertés</div><ul><li>Ils protègent contre les ingérences de la puissance publique.</li><li>Ex. liberté syndicale, droit de grève.</li></ul></div><div class="duo-vs">≠</div><div class="duo-c duo-d"><div class="duo-t">Droits-créances</div><ul><li>L'État a une « dette » : ils supposent une action positive.</li><li>Ex. droit à l'emploi, à la protection de la santé.</li><li><mark>Pas d'effet direct</mark> devant le juge ordinaire : ${A("Soc. 21 sept. 2017")} (« le droit à l'emploi n'est pas une liberté fondamentale, mais un droit-créance »).</li></ul></div></div>
+<p>L'équilibre entre deux droits constitutionnels relève du législateur, sous le contrôle du CC.</p>
+<h3>c) La Charte de l'environnement</h3>
+<p>Loi constitutionnelle du 1er mars 2005 : un préambule et 10 articles, droits de <b>3e génération</b> (solidarité).</p>
 <div class="minis">
-<div class="mini"><b>Formelle (Favoreu)</b><p>Fondamental = valeur supra-législative. Avantage : critère clair. Limites : le juge ne la suit pas toujours, et on perd le « sens explicatif » (Picard).</p></div>
-<div class="mini"><b>Matérielle (jusnaturalisme)</b><p>Fondamental = ce qui protège l'être humain et sa dignité. Avantage : approche humaniste. Limites : contenu incertain, perméable à la morale.</p></div>
-<div class="mini"><b>Fonctionnelle (Picard)</b><p>Fondamental = ce qui prévaut effectivement parce qu'il protège les valeurs-socles de la société. Dominante en doctrine. Limite : elle mêle DLF et ordre public.</p></div>
+<div class="mini"><b>Un droit</b><p>Vivre dans un environnement équilibré et respectueux de la santé (art. 1).</p></div>
+<div class="mini"><b>Des devoirs</b><p>Préserver et améliorer l'environnement (art. 2) ; réparer les dommages causés (art. 4).</p></div>
+<div class="mini"><b>Des principes</b><p>Prévention (art. 3), précaution (art. 5), conciliation avec le développement (art. 6), information et participation (art. 7).</p></div>
 </div>
-<h2>La dignité</h2>
-<div class="duo"><div class="duo-c duo-g"><div class="duo-t">Autonomiste</div><ul><li>Descartes, Locke.</li><li>La dignité vient de la raison : respecter la dignité, c'est respecter les choix de la personne.</li></ul></div><div class="duo-vs">≠</div><div class="duo-c duo-d"><div class="duo-t">Ontologique</div><ul><li>Kant.</li><li>La dignité peut s'opposer à la volonté de la personne : on ne traite pas un humain comme une chose.</li></ul></div></div>
-<p>Conception ontologique : ${A("CE 1995 Morsang-sur-Orge")} ${A("CE 15 juill. 2026 Z Machine")}. Pas d'atteinte retenue dans ${A("CE 2017 Les Effronté-e-s")}.</p>
-<h2>Les classifications</h2>
-<div class="enc enc-rappel"><div class="enc-titre">Piège majeur</div><p>« <mark>Les</mark> libertés individuelles » (celles qu'on exerce seul) ≠ « <mark>la</mark> liberté individuelle » de l'art. 66 C (ne pas être détenu arbitrairement).</p></div>
-<p>Selon le contenu : libertés physiques (corps), intellectuelles (esprit), relationnelles (association, réunion).</p>
-<h3>Jellinek : le rôle de l'État</h3>
-<div class="minis">
-<div class="mini"><b>Statut négatif</b><p>L'État s'abstient : libertés-barrières.</p></div>
-<div class="mini"><b>Statut positif</b><p>L'État agit : droits-créances.</p></div>
-<div class="mini"><b>Statut actif</b><p>On participe : droit de vote.</p></div>
-</div>
-<p>Cette typologie est remise en cause : les obligations positives tirées de la CEDH, les droits-garanties qu'on ne peut pas classer, et l'oubli de l'effet horizontal.</p>
-<h3>Le degré de protection (droit international)</h3>
+<ul>
+<li><b>Valeur constitutionnelle :</b> ${A("CC 28 avr. 2005")}, confirmé par ${A("CC 19 juin 2008 OGM")} ; ${A("CE 2006 Eau et Rivières de Bretagne")}, ${A("CE ass. 3 oct. 2008 Cne d'Annecy")} (première annulation d'un décret).</li>
+<li><b>Mais une opposabilité limitée :</b> pour le CC, hors art. 1 à 4 et 7, ce sont surtout des objectifs ; pour le CE, pas d'effet direct des dispositions imprécises ou qui renvoient à la loi (seulement contre un acte réglementaire, et sous réserve de la loi-écran).</li>
+<li><b>Un affermissement récent :</b> pleine application des art. 5 et 7 ; droit de l'art. 1 protégé depuis ${A("CC 10 déc. 2020")}, confirmé par ${A("CC 7 août 2025 Loi Duplomb")} ; liberté fondamentale du référé-liberté ${A("CE 20 sept. 2022 n°451291")} (il faut un intérêt personnel : conditions de vie gravement affectées).</li>
+<li><b>Les générations futures :</b> ${A("CC 12 août 2022 Pouvoir d'achat")}, exigence de préserver leur capacité à satisfaire leurs besoins (ce n'est pas une liberté fondamentale à part entière).</li>
+</ul>
+<h2>§2. C) Les principes jurisprudentiels (PVC)</h2>
+<p>Les seuls vrais « principes » créés par le CC, par extrapolation des textes. Méthode : en 1977, il tire de l'art. 4 DDHC le droit au respect de la vie privée ; en 1994, de la phrase liminaire du Préambule de 1946 la dignité ; en 2018, de l'art. 2 C (« Liberté, Égalité, Fraternité ») la fraternité, qui fonde « la liberté d'aider autrui, dans un but humanitaire, sans considération de la régularité de son séjour ».</p>
+<div class="tableau"><table><thead><tr><th>Les 9 PVC</th><th>Décision</th></tr></thead><tbody>
+<tr><td>Respect de la vie privée</td><td>12 janv. 1977, Fouille des véhicules</td></tr>
+<tr><td>Continuité du service public</td><td>25 juill. 1979</td></tr>
+<tr><td>Liberté d'entreprendre</td><td>16 janv. 1982, Nationalisations</td></tr>
+<tr><td>Non-rétroactivité de la loi répressive</td><td>29 déc. 1989</td></tr>
+<tr><td>Protection de la santé publique</td><td>8 janv. 1991, Loi Évin</td></tr>
+<tr><td>Mariage et vie familiale normale</td><td>13 août 1993, Maîtrise de l'immigration</td></tr>
+<tr><td>Dignité de la personne humaine</td><td>27 juill. 1994, Bioéthique</td></tr>
+<tr><td>Liberté contractuelle</td><td>3 août 1994</td></tr>
+<tr><td>Fraternité</td><td>QPC 6 juill. 2018, Cédric H.</td></tr>
+</tbody></table></div>
+<div class="enc enc-rappel"><div class="enc-titre">Piège</div><p>PVC ≠ OVC (objectif de valeur constitutionnelle). Le CC reste prudent : seulement 9 PVC depuis les années 1970.</p></div>
+<div class="enc enc-retenir"><div class="enc-titre">Bilan</div><p>Premier mouvement de la fondamentalisation : le législateur garde, au titre de l'art. 34, le monopole de la mise en œuvre des DLF, mais il ne peut plus les « mettre en cause », c'est-à-dire les vider de leur substance.</p></div>
+`},
+{id:"t1c2s2", g:"Titre I · La construction des DLF", n:"Chapitre 2 · Section 2", titre:"L'internationalisation des droits et libertés", resume:"Insertion dans l'ordre interne, DUDH, Pactes de New York, CESDH, Conseil de l'Europe, Union européenne.", html:`
+<p>La diffusion des droits humains commence au XIXe siècle sur le plan humanitaire (Croix-Rouge), mais elle se développe surtout après les deux guerres mondiales, avec la Charte des Nations unies (San Francisco, 1945) : « proclamer à nouveau notre foi dans les droits fondamentaux de l'homme, dans la dignité et la valeur de la personne humaine ».</p>
+<h2>§1. L'intégration du droit international des droits de l'homme (DIDH)</h2>
+<div class="enc enc-rappel"><div class="enc-titre">Rappels de droit administratif</div><p>Valeur supra-législative des traités (art. 55 C), contrôle de constitutionnalité des traités (art. 54), contrôle de conventionnalité des lois : ${A("Cass. 1975 Jacques Vabre")}, ${A("CE 1989 Nicolo")}.</p></div>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">1. Effet direct</div><ul><li>Les textes sont « self-executing » : invocables sans loi de transposition.</li><li>Acquis pour les droits civils et politiques.</li><li>Refusé pour les droits-créances : ${A("CE 1999 Rouquette et Lipietz")} (sécurité sociale, PIDESC), ${A("CE 2005 Collectif contre l'handiphobie")} (art. 12 PIDESC, santé).</li></ul></div><div class="duo-vs">+</div><div class="duo-c duo-d"><div class="duo-t">2. Pas de réserve de réciprocité</div><ul><li>L'art. 55 C (« sous réserve de son application par l'autre partie ») ne joue pas.</li><li>Convention de Vienne 1969, art. 60 §5.</li><li>${A("CEDH 1978 Irlande c. RU")} : obligations « objectives ».</li><li>${A("CC 22 janv. 1998 CPI")} : la réserve « n'a pas lieu à s'appliquer ».</li></ul></div></div>
+<p>Le DIDH, bien que conventionnel, relève du <b>droit objectif</b> : ses règles s'imposent aux États erga omnes. (Une stipulation renvoie à une clause contractuelle ; une disposition, au droit objectif unilatéral.)</p>
+<h2>§2. A) La DUDH, un projet</h2>
+<p>Adoptée le 10 décembre 1948 par l'Assemblée générale de l'ONU, réunie à Paris. Rédigée par une commission présidée par Eleanor Roosevelt, avec René Cassin pour plume principale (prix Nobel de la paix 1968, premier président de la CEDH).</p>
+<ul>
+<li><b>Contenu :</b> 30 articles, droits de 1re génération et de 2e génération (« l'homme situé »). C'est le seul texte mondial qui réunit les deux : le social, le civil et le politique sont liés.</li>
+<li><b>Des droits universels</b>, attachés à la <b>personne humaine</b>, pas au citoyen ni à une nationalité. Inspiration jusnaturaliste, avec des traces de pragmatisme britannique.</li>
+<li><b>Valeur juridique nulle</b>, mais grande portée diplomatique : c'est une résolution, pas un traité. ${A("Soc. 22 janv. 1998")} : elle « n'est pas créatrice de droits susceptibles d'être directement invoqués ».</li>
+<li><b>Vocation à devenir du droit :</b> elle annonce « 2 pactes contraignants ».</li>
+</ul>
+<h2>§2. B) Les conventions des Nations unies</h2>
+<p>18 conventions sur les droits humains, dont les deux Pactes de New York du 16 décembre 1966 (en vigueur en 1976, ratifiés par la France en 1981 : loi du 25 juin 1980, décret du 29 janvier 1981), avec une valeur supra-législative.</p>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">PIDCP (droits civils et politiques)</div><ul><li>175 États ; il consacre la dignité inhérente à la personne.</li><li><b>7 droits indérogeables :</b> vie (art. 6), torture (7), esclavage (8), prison pour dette (11), non-rétroactivité pénale (15), personnalité juridique (16), pensée-conscience-religion (18).</li><li>Effet direct : ${A("CE ass. 1990 CNAFC")}.</li><li>Contrôle : Comité des droits de l'homme, sur rapports (6e rapport de la France en 2024), recommandations non contraignantes.</li><li>2e protocole (1989, peine de mort) : le CC le juge contraire à la souveraineté (art. 54) → révision du 23 février 2007, art. 66-1 → ratification en 2007.</li></ul></div><div class="duo-vs">≠</div><div class="duo-c duo-d"><div class="duo-t">PIDESC (droits économiques et sociaux)</div><ul><li>173 États, moins ratifié (jugé « trop socialiste »).</li><li>Droits-créances, à construire.</li><li>Art. 2 §1 : réalisation « progressive » → obligations de moyens, d'où le refus d'effet direct.</li><li>Contrôle : Comité des droits économiques, sociaux et culturels, sur rapports.</li></ul></div></div>
+<p><b>Conventions catégorielles</b> (16) : torture (10 déc. 1984), droits de l'enfant (CIDE, 20 nov. 1989), discriminations contre les femmes (18 déc. 1979)…</p>
+<h2>§3. Le droit européen des droits de l'homme</h2>
+<p>Trois systèmes régionaux, chacun avec une organisation, une charte et un organe : Conseil de l'Europe (CESDH), Organisation des États américains (Convention américaine), Union africaine (Charte africaine).</p>
+<div class="enc enc-rappel"><div class="enc-titre">Piège</div><p>Conseil de l'Europe ≠ Union européenne. CESDH = la Convention ; CEDH = la Cour (Strasbourg).</p></div>
+<h3>A) La protection PAR le Conseil de l'Europe</h3>
+<p>Traité de Londres du 5 mai 1949 : « sauvegarder et promouvoir les idéaux et les principes qui sont le patrimoine commun » (droits humains, démocratie, État de droit). 46 États depuis la sortie de la Russie (2022), 226 conventions.</p>
+<p><b>La CESDH</b> : signée à Rome le 4 novembre 1950, 16 protocoles. Depuis 1993, la ratifier est obligatoire pour adhérer ; la France ne l'a ratifiée qu'en 1974. Elle ne protège que des droits <b>civils et politiques</b>, essentiels mais peu nombreux, et pour la plupart dérogeables.</p>
 <div class="grille">
-<div></div><div class="h">Indérogeable (même en crise)</div><div class="h">Dérogeable (art. 15 CESDH)</div>
-<div class="h">Absolu</div><div class="c rose"><b>Intangibles</b> : torture (art. 3), esclavage (art. 4 §1)</div><div class="c gris">Aucun exemple</div>
-<div class="h">Relatif</div><div class="c jaune"><b>Droit à la vie</b> (art. 2)</div><div class="c bleu"><b>Vie privée</b> (art. 8)</div>
+<div></div><div class="h">Indérogeables</div><div class="h">Dont absolus (intangibles)</div>
+<div class="h">CESDH</div><div class="c jaune">Vie (art. 2), torture (art. 3), esclavage (art. 4 §1), légalité des délits et des peines (art. 7), non bis in idem (protocole 7) ; on peut y ajouter l'interdiction de la peine de mort</div><div class="c rose">Torture et traitements inhumains ou dégradants (art. 3), esclavage (art. 4 §1)</div>
 </div>
-<p>En droit constitutionnel, la théorie des libertés de 1er et 2nd rang (effet cliquet) n'a jamais été vraiment adoptée. Le CC se limite souvent à la disproportion manifeste, sauf pour la liberté individuelle, l'expression et la vie privée, où il applique un vrai triple test.</p>
-<h2>La liberté de manifester</h2>
-<p>Elle découle de la liberté d'expression (art. 11 DDHC, CC 1995) et de l'art. 11 CESDH. Seul le juge pénal peut interdire individuellement de manifester (CC 2019).</p>
-<ol class="chaine">
-<li><b>Déclaration préalable</b><span>En mairie ou en préfecture : récépissé (art. L. 211-1 CSI, décret-loi de 1935).</span></li>
-<li><b>Évaluation du risque</b><span>Interdiction seulement si nécessaire, adaptée et proportionnée, en dernier recours ${A("CE 4 déc. 2023 LDH")}.</span></li>
-<li><b>Attroupement</b><span>Dispersion après 2 sommations, ou sans sommation en cas de violences (art. 431-3 CP, L. 211-9 CSI).</span></li>
-</ol>
-<p>Ne pas déclarer une manifestation n'est pas une infraction pour le participant (${A("CE 2021 CGT-FO")}), mais participer à une manifestation interdite l'est. Les menaces : régime innommé d'autorisation (${A("CE 2014 NPA")}), interpellations préventives, drones, publication tardive des arrêtés, « violences urbaines » (${A("CE 17 sept. 2025 SNJ-CGT")}), numéro RIO (${A("CE 2023 LDH")}).</p>
-<h2>Titulaires et débiteurs</h2>
-<div class="duo"><div class="duo-c duo-g"><div class="duo-t">Titulaires</div><ul><li>Les personnes humaines, de la naissance à la mort. L'enfant à naître n'en est pas : ${A("CEDH 2004 Vo c. France")}</li><li>Les personnes morales (pas les libertés corporelles) : ${A("CEDH 2002 Colas")}</li><li>Les personnes publiques en France : ${A("CE 2001 Venelles")}, mais pas devant la CEDH</li><li>Exclus : animaux, nature, IA</li></ul></div><div class="duo-vs">↔</div><div class="duo-c duo-d"><div class="duo-t">Débiteurs</div><ul><li>En droit international : l'État seul, même pour des faits de particuliers (${A("Siliadin c. France 2005")})</li><li>Le législateur (art. 34, incompétence négative)</li><li>L'administration : abstention + obligation d'agir (${A("CE 2017 Calais")})</li><li>Les particuliers</li></ul></div></div>
+<p><b>Portée :</b> en vigueur le 3 septembre 1953, valeur supra-législative et infra-constitutionnelle (${A("CE 1990 CNAFC")}, ${A("CC 2004 Traité constitutionnel")}). Le protocole 16 (en vigueur en France le 1er août 2018) permet au CE, à la Cour de cassation et au CC de demander un avis à la CEDH.</p>
+<ul>
+<li><b>Interprétation dynamique :</b> ${A("CEDH 9 oct. 1979 Airey c. Irlande")}, des droits « non pas théoriques ou illusoires, mais concrets et effectifs ». Un État peut même être condamné pour complicité (Pologne et prisons de la CIA).</li>
+<li><b>Obligations positives :</b> l'État répond aussi des violations entre particuliers (violences domestiques) s'il n'a pas protégé.</li>
+<li><b>Subsidiarité :</b> les États agissent en premier ; il faut épuiser les recours internes ; contentieux subjectif, sans pouvoir d'annulation.</li>
+</ul>
+<p><b>Autres conventions</b>, sans la Cour : Charte sociale européenne (Turin 1961, Strasbourg 1996, Comité européen des droits sociaux), prévention de la torture (1987, CPT), Oviedo (1997, biomédecine), Istanbul (2011, violences faites aux femmes, GREVIO).</p>
+<h3>B) La protection DANS l'Union européenne</h3>
+<p>Protéger les libertés n'est pas sa vocation première. Maastricht (1992) : les droits garantis par la CESDH font partie du droit de l'UE comme PGD. Lisbonne (2007), art. 2 TUE : le respect des droits de l'homme est un fondement de l'UE ; art. 6 TUE : Charte de même valeur que les traités, et adhésion à la CESDH prévue.</p>
+<div class="minis">
+<div class="mini"><b>1) Les PGD</b><p>Nés de la « guerre » avec la Cour constitutionnelle allemande (Solange I, 29 mai 1974). ${A("CJCE 1970 Internationale Handelsgesellschaft")} ; sources : traditions constitutionnelles communes (${A("CJCE 1974 Nold")}) et CESDH (${A("CJCE 1975 Rutili")}). Valeur des traités (art. 6.3 TUE, ${A("CJCE 2008 Kadi")}) ; supra-législative en France (${A("CE 2001 SNIP")}).</p></div>
+<div class="mini"><b>2) La Charte (CDFUE)</b><p>Conseil européen de Nice, 7 décembre 2000, 54 articles et 4 générations de droits. Longtemps sans force (${A("CE 2005 Deprez et Baillard")}), elle a la valeur des traités depuis Lisbonne (${A("CE 2011 Union nationale des footballeurs pro")}), mais seulement dans le champ du droit de l'UE.</p></div>
+<div class="mini"><b>3) L'adhésion à la CESDH</b><p>But : un contrôle extérieur de l'UE par la Cour EDH. Bloquée par ${A("CJUE avis 2/13, 18 déc. 2014")}. Négociations reprises en 2019-2020, nouvelle demande d'avis (JOUE 26 janvier 2026), avis pas encore rendu.</p></div>
+</div>
+<div class="enc enc-retenir"><div class="enc-titre">Bilan</div><p>Second mouvement de la fondamentalisation : depuis Nicolo, le législateur est effectivement soumis aux droits fondamentaux, qu'il peut mettre en œuvre mais plus remettre en cause. Cohen : pour la première fois, l'homme détient des droits opposables « surtout aux États souverains ». René Cassin : « protéger tout l'homme et protéger les droits de tous les hommes ».</p></div>
 `},
-{id:"t3", n:"Titre III", titre:"La mise en œuvre des libertés", resume:"Réserve de loi, police, régimes répressif et préventif, obligations positives, crise.", html:`
-<h2>La loi encadre, le règlement applique</h2>
+/* ================= TITRE II ================= */
+{id:"t2c1", g:"Titre II · Les éléments caractéristiques", n:"Chapitre 1", titre:"L'incertitude de la définition des DLF", resume:"Liberté, droit subjectif, faculté ; les approches formelle, matérielle et fonctionnelle ; la dignité.", html:`
+<p>La doctrine parle d'une « valise fourre-tout » (G. Cornu). On définit d'abord les DLF de façon <b>négative</b> : ce ne sont ni les droits de l'homme du jusnaturalisme, ni les libertés publiques du légicentrisme. La difficulté ne vient pas de « droits et libertés » mais de l'adjectif « fondamental ».</p>
+<h2>Section 1 · La notion de « droits et libertés »</h2>
+<h3>§1. Les « libertés »</h3>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">A) Définition commune</div><ul><li>Un pouvoir de choix tiré de la capacité de s'autodéterminer, sans être contraint ni empêché.</li><li>Elle existe en dehors du droit.</li></ul></div><div class="duo-vs">≠</div><div class="duo-c duo-d"><div class="duo-t">B) Définition juridique</div><ul><li>Un pouvoir d'autodétermination <b>reconnu, organisé et protégé</b> par le droit objectif.</li><li>Elle débouche toujours sur des droits subjectifs.</li></ul></div></div>
+<p>Toute liberté débouche sur des droits subjectifs, mais tous les droits subjectifs ne viennent pas d'une liberté. Une liberté non protégée par le droit (ex. le suicide) n'est qu'une <b>faculté</b>.</p>
 <ol class="chaine">
-<li><b>Art. 34 : réserve de loi</b><span>Seul le législateur fixe le régime d'une liberté, et il doit le faire complètement (sinon : incompétence négative).</span></li>
-<li><b>Le règlement ne crée pas de régime</b><span>${A("CE 1951 Daudignac")} ${A("CE 2021 CGT-FO")}. Seule délégation possible : les ordonnances de l'art. 38 (${A("CC 2020 Force 5")}).</span></li>
-<li><b>Une compétence subordonnée</b><span>À la Constitution (${A("CE 2019 Paris-Clichy")}) et aux traités (${A("CE 2007 Gardedieu")}).</span></li>
+<li><b>Une sphère d'autonomie</b><span>La liberté s'exerce d'abord vis-à-vis de soi-même : décider de faire ou de ne pas faire.</span></li>
+<li><b>Un « bouclier »</b><span>La règle de droit protège cette sphère contre les ingérences extérieures.</span></li>
+<li><b>Des obligations négatives pour les tiers</b><span>Obligations de ne pas faire : les « libertés-barrières » (J. Rivero).</span></li>
 </ol>
-<div class="tableau"><table><thead><tr><th>Niveau</th><th>Autorité</th><th>Pouvoir</th></tr></thead><tbody>
-<tr><td>National</td><td>Premier ministre (art. 21)</td><td>Applique les lois ; police générale ${A("CE 1919 Labonne")}</td></tr>
-<tr><td>Déconcentré</td><td>Préfet</td><td>Police générale + polices spéciales, au nom de l'État</td></tr>
-<tr><td>Décentralisé</td><td>Maire</td><td>Police générale + polices spéciales, au nom de la commune</td></tr>
+<h3>§2. Les « droits » : les droits subjectifs</h3>
+<p>Des prérogatives conférées aux individus par le droit objectif, qui protègent la personne sans être un pouvoir d'autodétermination. Ils concernent immédiatement la relation avec autrui (ex. ne pas subir de traitements inhumains). Un ensemble diversifié :</p>
+<div class="minis">
+<div class="mini"><b>Portée : obligations négatives</b><p>S'abstenir, envers les pouvoirs publics (effet vertical) et les particuliers (effet horizontal). Ex. vie privée, intégrité physique.</p></div>
+<div class="mini"><b>Portée : obligations positives</b><p>Agir : les droits-créances, qui supposent un service public. Ex. protection de la santé.</p></div>
+<div class="mini"><b>Contenu : droits substantiels</b><p>Des droits de fond : dignité, interdiction de la torture, de l'esclavage, de la peine de mort.</p></div>
+<div class="mini"><b>Contenu : droits processuels</b><p>Les « droits-garanties » : droit au recours, au juge, droits de la défense.</p></div>
+</div>
+<h2>Section 2 · La dimension « fondamentale »</h2>
+<p>Trois approches doctrinales (pas de question précise à l'examen, mais des références utiles).</p>
+<h3>§1. L'approche formelle (Favoreu)</h3>
+<p>Elle s'intéresse à la <b>valeur</b> de la norme. Née de l'école positiviste après 1945, pour distinguer les libertés fondamentales des libertés publiques. Raisonnement : les libertés fondamentales s'imposent au législateur ; or le droit constitutionnel et le droit international priment sur la loi ; donc les libertés fondamentales sont celles consacrées par ces normes. <mark>Fondamentalité = valeur supra-législative.</mark></p>
+<p>Selon Favoreu, les DLF sont protégés contre l'exécutif <b>et</b> le législateur, garantis par la Constitution et les traités, et défendus par les juges ordinaires, constitutionnels et internationaux.</p>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">Avantages</div><ul><li>Sépare le droit de la morale.</li><li>Délimitation efficace.</li><li>Fait apparaître les traits des DLF : permanence, prééminence, opposabilité erga omnes.</li><li>Domine en doctrine (et au CRFPA).</li></ul></div><div class="duo-vs">≠</div><div class="duo-c duo-d"><div class="duo-t">Inconvénients</div><ul><li>Purement doctrinale : le juge ne la suit pas toujours (droit au logement).</li><li>« Perte du sens explicatif » (E. Picard) : en regardant le rang et non le contenu, des droits éloignés de l'humain deviennent fondamentaux (libre administration des collectivités). Risque de retomber dans l'application mécanique du droit.</li></ul></div></div>
+<h3>§2. L'approche matérielle</h3>
+<p>Doctrine minoritaire, jusnaturaliste. Majeure : est fondamental ce qui est essentiel. Mineure : est essentiel ce qui protège l'être humain et sa dignité. Conclusion : les DLF sont les droits de la personne humaine.</p>
+<p><b>Avantage :</b> elle écarte les droits éloignés de l'humain (approche humaniste). <b>Inconvénients :</b> elle ne correspond pas au droit positif, et son contenu est incertain, perméable aux morales, religions et contextes.</p>
+<h3>L'exemple de la dignité</h3>
+<p>Le support des droits humains : sans dignité, pas d'humanité. Elle n'accède à la fondamentalité formelle qu'en 1994 (${A("CC 1994 Bioéthique")}). Elle impose de traiter tout être humain avec la considération due à sa qualité humaine : c'est la summa divisio personnes / choses, contre la <b>réification</b>.</p>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">Conception autonomiste</div><ul><li>Descartes, Locke : l'homme tire sa dignité de la raison.</li><li>Dignité = capacité d'autodétermination.</li><li>Respecter la dignité, c'est respecter la liberté : chacun fait ce qu'il veut.</li></ul></div><div class="duo-vs">≠</div><div class="duo-c duo-d"><div class="duo-t">Conception ontologique</div><ul><li>Kant : la dignité tient à la nature humaine.</li><li>Détachée du libre arbitre, elle est supérieure à la liberté.</li><li>Elle peut s'opposer à la volonté de la personne : refus de la réification, valeur sociale abstraite.</li></ul></div></div>
+<p>Les deux coexistent et justifient des solutions contraires (GPA, peine de mort, euthanasie, prostitution).</p>
+<ul>
+<li>${A("CE 15 juill. 2026 Société Z Machine")} : fermeture administrative d'un établissement de « gang bang » dans un immeuble résidentiel. Le TA avait suspendu l'arrêté (les femmes fixaient les conditions et pouvaient tout arrêter). Le CE censure : le juge devait rechercher si les activités, « par le traitement qu'il est proposé de réserver aux femmes », portent atteinte à la dignité, même avec une mise en scène consentie et sans rémunération. Conception ontologique.</li>
+<li>${A("CE 2017 Les Effronté-e-s")} : silhouettes de femmes exposées par la commune de Dannemarie. Elles peuvent paraître « inutilement provocatrices », mais ne portent pas atteinte à la dignité. Solution contraire, qui montre l'incertitude.</li>
+</ul>
+<h3>§3. L'approche fonctionnelle (E. Picard)</h3>
+<p>Dominante en doctrine. Picard s'inscrit dans le « droit vivant » (réalisme juridique). Majeure : est fondamental ce qui prévaut effectivement sur toute autre considération. Mineure : les valeurs-socles de la société ont vocation à toujours prévaloir. Conclusion : sont fondamentaux les droits qui protègent ces valeurs-socles.</p>
+<p>Il s'appuie sur Jhering (les droits subjectifs sont des intérêts juridiquement protégés) : un droit classique protège l'intérêt de son titulaire, un droit fondamental protège aussi un <b>intérêt essentiel de la société</b>. Ex. la liberté d'expression (pluralisme démocratique), la propriété (ordre économique libéral), la santé (sécurité collective). Jean-Marc Sauvé adopte cette conception. ${A("CEDH 1976 Kjeldsen")} : la Convention sauvegarde « les idéaux et valeurs d'une société démocratique ».</p>
+<p>Cette fonction sociale justifie la prééminence des DLF même sans texte supra-législatif (la torture n'est pas dans le bloc de constitutionnalité), et leur donne une double dimension, subjective et objective : vie et santé (${A("CE ord. 22 mars 2020 Jeunes médecins")}), dignité composante de l'ordre public (${A("CE 1995 Morsang-sur-Orge")}), traitements inhumains et obligation de police (${A("CE 2017 Cne de Calais")}).</p>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">Avantages</div><ul><li>Elle explique les caractères des DLF : inaliénabilité, imprescriptibilité, opposabilité erga omnes, vocation à la prééminence.</li><li>Elle leur donne un sens explicatif tout en restant délimitable.</li></ul></div><div class="duo-vs">≠</div><div class="duo-c duo-d"><div class="duo-t">Inconvénients</div><ul><li>Elle mêle DLF et ordre public, alors que la police restreint les libertés.</li><li>Objectivation des droits, dangereuse : des politiques sécuritaires au nom des droits (interdire le saut à l'élastique pour protéger l'intégrité).</li></ul></div></div>
+`},
+{id:"t2c2", g:"Titre II · Les éléments caractéristiques", n:"Chapitre 2", titre:"La diversité des classifications", resume:"Classifications matérielles, typologie de Jellinek, droits dérogeables ou absolus, contrôle du CC.", html:`
+<p>On peut classer par générations (voir Titre I). Le cours retient deux autres méthodes.</p>
+<h2>Section 1 · Les classifications matérielles</h2>
+<p>Les plus utilisées par la doctrine, mais toujours critiquées.</p>
+<h3>§1. Libertés individuelles et libertés collectives</h3>
+<p>La distinction la plus employée, y compris par les juges, et pourtant la plus ambiguë. Deux critères possibles :</p>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">Critère du titulaire</div><ul><li>Collectives = celles des groupes.</li><li>Problème : le droit français ne reconnaît pas les groupes (la famille n'est pas une personne juridique, ni les Bretons).</li></ul></div><div class="duo-vs">≠</div><div class="duo-c duo-d"><div class="duo-t">Critère de l'exercice (G. Morange)</div><ul><li>Individuelles : on peut les exercer seul (propriété, aller et venir).</li><li>Collectives : seulement à plusieurs (grève, manifestation, syndicat).</li><li>C'est le critère des juges.</li></ul></div></div>
+<div class="enc enc-rappel"><div class="enc-titre">Deux problèmes</div><p>1. Une liberté collective a une dimension individuelle négative : la liberté d'association, c'est aussi celle de ne pas s'associer.</p><p>2. Le risque de confusion entre « <mark>les</mark> libertés individuelles » (exercées seul) et « <mark>la</mark> liberté individuelle » de l'art. 66 C, qui fait du juge judiciaire son gardien : c'est la liberté de ne pas être enfermé (contre les arrestations et détentions arbitraires).</p></div>
+<h3>§2. Libertés physiques, intellectuelles, relationnelles</h3>
+<p>Une classification qui met de l'ordre sans effet juridique, fondée sur les trois aspects de l'homme :</p>
+<div class="minis">
+<div class="mini"><b>Physiques</b><p>Liées au corps : interdiction de la torture, intégrité physique.</p></div>
+<div class="mini"><b>Intellectuelles</b><p>Liées à l'esprit : pensée, expression, religion.</p></div>
+<div class="mini"><b>Relationnelles</b><p>Supposent des relations : association, réunion.</p></div>
+</div>
+<h2>Section 2 · Les classifications statutaires</h2>
+<h3>§1. Le rôle attribué à l'État : Georg Jellinek</h3>
+<p>Typologie de la fin du XIXe siècle, devenue classique, fondée sur le rôle des autorités publiques pour garantir les droits. Elle a des conséquences sur le régime juridique.</p>
+<div class="minis">
+<div class="mini"><b>Statut négatif</b><p>Se préserver d'une ingérence de l'État : « libertés-barrières », « droits-libertés », « droits-attributs ». L'État doit s'abstenir.</p></div>
+<div class="mini"><b>Statut positif</b><p>Exiger que l'État agisse : droits-créances, par l'organisation de services publics.</p></div>
+<div class="mini"><b>Statut actif</b><p>Participer à l'exercice du pouvoir : droit de vote, autodétermination des peuples.</p></div>
+</div>
+<p><b>Une typologie remise en cause :</b></p>
+<ul>
+<li>Sous l'influence de la CEDH, les <b>obligations positives</b> touchent aussi les droits de statut négatif : le droit à la vie, c'est ne pas tuer et protéger la vie (l'abstention de l'État peut violer l'art. 2) ; la vie privée, c'est ne pas mettre sur écoute et permettre à chacun de développer sa personnalité.</li>
+<li>Les <b>droits-garanties</b> ne rentrent dans aucune case : droit à un recours effectif, droit à l'égalité. Ils imposent des mesures à l'État sans être des droits-créances.</li>
+<li>Elle se limite à la dimension <b>verticale</b> et ignore l'effet horizontal.</li>
+</ul>
+<h3>§2. Le degré de protection</h3>
+<p>Tous les droits ont la même valeur, mais pas le même régime. Typologie venue du droit international.</p>
+<h3>A) En droit international et européen</h3>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">1) Dérogeables ≠ indérogeables</div><ul><li><b>Principe :</b> les droits sont dérogeables en circonstances exceptionnelles. ${A("art. 15 §1 CESDH")} : « En cas de guerre ou d'autre danger public menaçant la vie de la nation… »</li><li><b>Exception :</b> les droits indérogeables, jamais suspendus. Ex. art. 2, 3, 4 et 7 CESDH.</li></ul></div><div class="duo-vs">+</div><div class="duo-c duo-d"><div class="duo-t">2) Relatifs ≠ absolus</div><ul><li><b>Relatifs</b> (le plus souvent) : le texte prévoit des ingérences possibles.</li><li><b>Absolus</b> : aucune nuance, aucune restriction possible.</li></ul></div></div>
+<div class="grille">
+<div></div><div class="h">Indérogeable</div><div class="h">Dérogeable</div>
+<div class="h">Absolu</div><div class="c rose"><b>Intangibles</b> : torture et traitements inhumains (art. 3), esclavage (art. 4 §1). Les 2 seuls de la CESDH.</div><div class="c gris">Aucun exemple</div>
+<div class="h">Relatif</div><div class="c jaune"><b>Droit à la vie</b> (art. 2) : la mort infligée par un recours à la force absolument nécessaire peut être légitime.</div><div class="c bleu"><b>Vie privée</b> (art. 8) : ingérence si prévue par la loi et nécessaire. Le travail forcé (art. 4) est aussi relatif.</div>
+</div>
+<h3>B) En droit constitutionnel</h3>
+<p>Le droit français ne reprend pas cette distinction, mais la doctrine a cru en voir une dans la jurisprudence du CC :</p>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">Libertés de 1er rang</div><ul><li>Aucune régression possible : « effet cliquet » (anti-retour).</li><li>Ex. ${A("CC 1971")} : on ne peut pas passer de la déclaration à l'autorisation préalable.</li></ul></div><div class="duo-vs">≠</div><div class="duo-c duo-d"><div class="duo-t">Libertés de 2nd rang</div><ul><li>Régression possible pour un motif légitime (ordre public), sans les vider de leur substance.</li><li>${A("CC 1975 IVG")} : le CC n'a pas un pouvoir d'appréciation identique à celui du Parlement.</li></ul></div></div>
+<p>Le CC n'a jamais validé cette théorie : il ne parvient pas à classer les libertés. <b>Jurisprudence actuelle :</b> la loi peut réglementer une liberté pour la rendre plus effective ou la concilier avec d'autres principes (surtout l'ordre public).</p>
+<ul>
+<li><b>Principe :</b> le CC s'autolimite. Il vérifie le but poursuivi et ne sanctionne que la <b>disproportion manifeste</b>. Ex. ${A("CC 16 juill. 1996 Répression du terrorisme")} : qualifier de terrorisme l'aide aux étrangers en situation irrégulière est une disproportion manifeste.</li>
+<li><b>Exception :</b> un vrai triple test de proportionnalité (nécessaire, adaptée, proportionnée), rarement : liberté individuelle, liberté d'expression et de communication, vie privée (données personnelles, surveillance).</li>
+</ul>
+`},
+{id:"manif", g:"Titre II · Les éléments caractéristiques", n:"Chapitre dérogatoire", titre:"L'expression collective des idées et la liberté de manifester", resume:"Fondements, déclaration préalable, interdiction, attroupement, régime innommé, menaces et maintien de l'ordre.", html:`
+<h2>Une liberté dérivée de la liberté d'expression</h2>
+<p>Le droit à l'expression collective des idées est un droit dérivé de la liberté d'expression (${A("art. 11 DDHC")}), reconnu par le CC le ${A("18 janv. 1995 Loi d'orientation et de sécurité")}. Roseline Letteron : un « sous-produit de la liberté d'expression ». Il regroupe plusieurs libertés collectives, dont la liberté de réunion et la liberté de manifestation.</p>
+<div class="minis">
+<div class="mini"><b>Ses sources</b><p>Les grandes lois de la 3e République, constitutionnalisées tardivement ; l'${A("art. 11 CESDH")} (réunion).</p></div>
+<div class="mini"><b>Une liberté fondamentale</b><p>Pour le juge judiciaire (${A("CA Toulouse 28 juin 2004")}) et le juge administratif (${A("CE 5 janv. 2007 Solidarité des Français")}).</p></div>
+<div class="mini"><b>Attachée à la personne</b><p>Elle ne dépend ni de la nationalité, ni de la situation administrative, ni de l'âge.</p></div>
+</div>
+<p>${A("CC 2019 Loi anti-casseurs")} : le CC censure l'interdiction administrative individuelle de manifester que le préfet pouvait prendre contre une personne soupçonnée d'intention malveillante. <mark>Seul le juge pénal peut prononcer une interdiction individuelle de manifester.</mark></p>
+<p>C'est l'une des libertés les plus importantes : elle permet des réunions pacifiques sur la voie publique et l'expression d'opinions divergentes de la majorité. Certains la rattachent au droit de résistance à l'oppression. À la fois liberté substantielle et droit-garantie du pluralisme : c'est pourquoi elle est très protégée et très menacée.</p>
+<h2>§1. Une liberté protégée</h2>
+<h3>A) Une situation ambiguë</h3>
+<p>Aucun texte interne ne la garantit expressément. La seule disposition législative est l'${A("art. 431-1 CP")}, qui réprime l'entrave à la liberté de manifester.</p>
+<div class="enc"><div class="enc-titre">Définition jurisprudentielle</div><p>Un rassemblement de personnes sur la voie publique pour exprimer une opinion, une volonté commune ou un sentiment collectif. On ne distingue pas cortège (mobile) et rassemblement (immobile). ${A("Crim. 9 févr. 2016")} : une banderole ou un drapeau, même statiques, constituent une manifestation. ${A("CE 5 janv. 2007")} : une distribution d'aide humanitaire sur la voie publique aussi.</p></div>
+<p><b>Pourquoi ce silence ?</b> Les révolutionnaires craignaient les réunions sur la voie publique. Manifester n'était qu'une tolérance (non-application de l'art. 6 de la loi du 30 juin 1881).</p>
+<ol class="chaine">
+<li><b>Décret-loi du 23 octobre 1935</b><span>« Les réunions sur la voie publique sont et demeurent interdites […]. Sont soumis à l'obligation d'une déclaration préalable, tous cortèges, défilés et rassemblements de personnes. » Principe : pas de manifestation ; exception : manifestation déclarée.</span></li>
+<li><b>Aujourd'hui : un exercice immédiat</b><span>La liberté ne dépend pas d'une autorisation. ${A("CE 2021 CGT-FO")} : le Premier ministre ne peut pas soumettre les manifestations à autorisation sans loi. Participer à un rassemblement non déclaré n'est donc pas une infraction.</span></li>
+<li><b>Ce qui reste réprimé</b><span>Participer à une manifestation <b>interdite</b> (${A("R. 644-4 CP")}).</span></li>
+</ol>
+<h3>B) Le régime juridique de la manifestation</h3>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">Manifestation</div><ul><li>Exercice d'une liberté.</li><li>Soumise à déclaration préalable.</li></ul></div><div class="duo-vs">≠</div><div class="duo-c duo-d"><div class="duo-t">Attroupement</div><ul><li>${A("art. 431-3 CP")} : « tout rassemblement de personnes sur la voie publique ou dans un lieu public susceptible de troubler l'ordre public ».</li><li>Peut être dissipé par la force après deux sommations restées sans effet (${A("art. L. 211-9 CSI")}).</li></ul></div></div>
+<p>Exemple : la marche républicaine après Charlie Hebdo n'était pas déclarée.</p>
+<p>${A("art. 431-9 CP")} : 6 mois d'emprisonnement et 7 500 € d'amende pour celui qui <b>organise</b> une manifestation non déclarée, une manifestation interdite, ou qui fait une déclaration incomplète ou inexacte de nature à tromper.</p>
+<h3>C) Le régime de la déclaration préalable</h3>
+<p>Il vise à assurer le bon usage de la liberté, du point de vue des idées exprimées (${A("CE 2015 AGRIF")}, ${A("CE 4 déc. 2023 LDH")} : une mesure de police peut prévenir des infractions pénales suffisamment certaines et imminentes, même sans trouble matériel) et des conditions de leur expression. Il répond à une <b>obligation positive</b> : ${A("CEDH 24 juill. 2012 Fáber c. Hongrie")}, les États doivent assurer le déroulement pacifique des manifestations.</p>
+<p><b>Champ :</b> tout, sauf les « sorties conformes aux usages locaux » (carnaval…) (${A("art. L. 211-1 CSI")}). Même alors, ${A("CE 1931 Abbé Cretin")} : l'autorité peut réglementer ou interdire en cas de risque de troubles graves.</p>
+<ol class="chaine">
+<li><b>La déclaration</b><span>En mairie, ou en préfecture dans les communes à police d'État : organisateurs, date, but, itinéraire. Récépissé obligatoire.</span></li>
+<li><b>L'évaluation du trouble</b><span>L'autorité de police évalue le risque à partir de la déclaration.</span></li>
+<li><b>Une éventuelle interdiction</b><span>Totale (militants anti-IVG près des hôpitaux : ${A("Crim. 3 avr. 2001")}) ou partielle : certaines rues (${A("CE 1966 Legastelois")}), jusqu'à une certaine heure.</span></li>
+</ol>
+<div class="minis">
+<div class="mini"><b>Nécessité</b><p>Une appréciation concrète et circonstanciée : pas d'interdiction préventive de principe. ${A("CE 18 oct. 2023 Comité Action Palestine")} : malgré le télégramme du ministre, seul le préfet apprécie localement.</p></div>
+<div class="mini"><b>Adaptation et proportionnalité</b><p>${A("CE 4 déc. 2023 LDH")} : l'interdiction n'est possible qu'en dernier recours. Le TA de Bordeaux refuse la liberté fondamentale de manifester nu à vélo.</p></div>
+<div class="mini"><b>Les drones</b><p>${A("TA Rennes ord. 10 sept. 2025 Préfet du Morbihan")} : arrêté de captation d'images de 7 h à 23 h, sans circonstance précise ni zones désignées, suspendu.</p></div>
+</div>
+<p>Ces exigences valent pour toutes les mesures de police qui restreignent la liberté de manifester. Une partie des arrêtés anti-rassemblement de septembre et octobre 2026 a ainsi été suspendue.</p>
+<h3>D) Le régime innommé d'autorisation : une première menace</h3>
+<p>Un phénomène « a-juridique », né des pratiques et de la « littérature grise » de l'administration : des négociations préalables entre organisateurs et autorités.</p>
+<ul>
+<li>${A("CE 2014 NPA")} : validation implicite, car « il appartient aux organisateurs d'apporter des garanties suffisantes » ; la déclaration se transforme en autorisation.</li>
+<li>Inscrites dans le Schéma national du maintien de l'ordre (SNMO, 2020-2021), le « continuum de sécurité ».</li>
+<li>Tolérées par la CEDH tant que l'organisateur reste libre de manifester (${A("CEDH 3 sept. 2026 Gilets jaunes c. France")}).</li>
+</ul>
+<h2>§2. Une liberté menacée</h2>
+<p>Deux phénomènes qui s'alimentent :</p>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">L'intolérance aux revendications</div><ul><li>Les manifestations sont vues comme une opposition au pouvoir, plus comme une ouverture du dialogue (gilets jaunes, loi travail, retraites).</li><li>Phénomène de <b>« silenciation »</b>.</li></ul></div><div class="duo-vs">+</div><div class="duo-c duo-d"><div class="duo-t">La crispation et les violences</div><ul><li>Une réponse de « riposte », sans s'interroger sur les causes.</li><li>Une <b>« brutalisation du maintien de l'ordre »</b>.</li></ul></div></div>
+<h3>Le développement de l'arsenal de prévention</h3>
+<div class="minis">
+<div class="mini"><b>Volet répressif</b><p>Des infractions « obstacles » qui répriment sur la supposition d'un délit, et des interpellations préventives fondées sur le « constat » des policiers.</p></div>
+<div class="mini"><b>Volet préventif</b><p>Une palette de police élargie : interdictions, contrôles d'identité, fouilles, drones, interdiction des masques ou des protections (lunettes de piscine contre les gaz). Manifestations lycéennes de 2026.</p></div>
+</div>
+<ul>
+<li><b>Arrêtés « anti-casserolades » (2023)</b>, pris au visa des lois antiterroristes : ${A("TA Orléans ord. 25 avr. 2023")} ; ${A("TA Montpellier 4 févr. 2025 ADELICO")} : pour restreindre l'aller et venir par un périmètre de sécurité, le risque terroriste doit être établi.</li>
+<li><b>Interdictions de séjour de militants :</b> ${A("TA Paris ord. 17 mai 2016")}, usage de la loi de 1955 contre des antifascistes (loi travail) : atteinte grave et manifestement illégale à l'aller et venir et à la liberté de manifester.</li>
+<li><b>Manifestations pour la population palestinienne :</b> à Nice (octobre à décembre 2023), une douzaine d'arrêtés d'interdiction, tous suspendus : leur « caractère systématique » est incompatible avec la liberté de manifester. La police peut confisquer les objets dangereux, pas les pancartes.</li>
+</ul>
+<h3>La judiciarisation du maintien de l'ordre</h3>
+<p>${A("art. 222-14-2 CP")} (loi de 2010) : participer sciemment à un groupement, même temporaire, en vue de préparer des violences ou des dégradations. En 2018, tous les lycéens d'un lycée ont été interpellés et gardés à genoux pendant des heures. Ces « techniques de bâillon » présentent le manifestant comme un délinquant potentiel et nourrissent la défiance. Le 8 octobre 2026 : 6 547 interpellations en 5 jours de mobilisation lycéenne (dont 85 % de mineurs), contre 12 000 en un mois pour les gilets jaunes. Les préfets ont même écrit aux parents, alors que ce n'est pas leur rôle (séparation des pouvoirs).</p>
+<h3>Le durcissement de la doctrine et le recours à la force</h3>
+<p>Le recours à la force contre un attroupement est un fait justificatif (autorisation de la loi, ${A("art. 122-4 CP")}). Conditions (${A("art. L. 211-9 CSI")}) :</p>
+<ol class="chaine">
+<li><b>Deux sommations restées sans effet</b><span>Le cas normal.</span></li>
+<li><b>Ou directement, sans sommation</b><span>Si des violences ou voies de fait sont exercées contre les forces de l'ordre, ou si elles ne peuvent défendre autrement le terrain qu'elles occupent.</span></li>
+<li><b>Toujours une force nécessaire et proportionnée</b><span>Et les journalistes ont le droit de rester sur place.</span></li>
+</ol>
+<p><b>Le problème :</b> la qualification d'« attroupement » se fait sur le terrain, sans définition précise, à la discrétion de la police. Elle englobe les manifestations non déclarées, celles qui dégénèrent, et même celles qui débordent simplement du cadre déclaré. Les « nasses » (encerclement) favorisent ces situations.</p>
+<p><b>SNVU puis GOVU :</b> le Schéma national des violences urbaines (adopté pour « Bloquons tout », 10 septembre 2025), devenu Guide opérationnel, définit la violence urbaine comme tout acte violent commis « à force ouverte » contre des biens, des personnes ou des symboles de l'État par un groupe « généralement jeune ». Il change le régime : pas de sommation. ${A("CE ord. 17 sept. 2025 SNJ-CGT")} : le guide n'ajoute rien au droit existant, et la mention des « groupes jeunes » est factuelle. Le 28 septembre 2026, Laurent Nuñez qualifie les blocages de lycées de « violences urbaines » : « L'usage proportionné de la force ne doit jamais inhiber l'action. »</p>
+<div class="enc"><div class="enc-titre">La responsabilité de l'État (${A("CE 31 mai 2024 M. B. A.")})</div><p><b>Principe :</b> faute lourde. <b>Exception :</b> engins exceptionnellement dangereux, avec faute simple pour les personnes visées et responsabilité sans faute pour les tiers. Mais une définition restrictive : pour le CE, seules les armes à feu ; certaines CAA y incluent le LBD (Nantes) ou des grenades lacrymogènes (Toulouse).</p></div>
+<h3>Maintien de l'ordre et liberté de la presse</h3>
+<ul>
+<li>Les boucliers lumineux empêchent de filmer. Or chacun peut filmer la police : ${A("art. 15 DDHC")} (« la société a le droit de demander compte à tout agent public de son administration »), fondement des observatoires encouragés par le Défenseur des droits.</li>
+<li>${A("CE ass. 11 oct. 2023 LDH et Syndicat de la magistrature")} : injonction de faire respecter le port effectif du numéro d'identification (RIO) sous 12 mois. Toujours rien un an plus tard ; nouvelle injonction le 29 avril 2026, à exécuter avant fin 2026.</li>
+<li>${A("CE 29 déc. 2023 LDH")} : annulation du SNMO en tant qu'il excluait les observateurs indépendants de la protection accordée aux journalistes.</li>
+<li>${A("CE ord. 17 sept. 2025 SNJ-CGT")} : abrogation de la phrase du SNVU qui écartait le statut des journalistes en cas de violences urbaines.</li>
+</ul>
+<h3>Évolutions et inquiétudes</h3>
+<p>Proposition de loi « casseurs-payeurs » (responsabilité collective, presque une présomption de culpabilité) ; proposition de présomption de légitime défense pour les forces de l'ordre (adoptée par l'Assemblée le 7 juillet 2026). Le Comité des droits de l'homme de l'ONU et le Haut-Commissariat (9 octobre) s'inquiètent d'un recours disproportionné à la force ; la CNCDH appelle au dialogue avec les jeunes.</p>
+<div class="enc enc-retenir"><div class="enc-titre">À retenir</div><p>${A("art. 11 DDHC")} : « La libre communication des pensées et des opinions est un des droits les plus précieux de l'homme. » Restreindre la manifestation, c'est entraver l'un des droits les plus importants.</p></div>
+`},
+{id:"t2c3", g:"Titre II · Les éléments caractéristiques", n:"Chapitre 3", titre:"La pluralité des acteurs des DLF", resume:"Titulaires (personnes humaines, personnes morales, exclus) et débiteurs (État, législateur, administration, particuliers).", html:`
+<h2>Section 1 · Les titulaires</h2>
+<h3>§1. Les personnes humaines</h3>
+<p>X. Dupré de Boulois : « la titularité des DLF est attachée à la qualité de personne humaine ». La notion apparaît en 1994 avec les lois bioéthiques (art. 16 et s. C. civ.).</p>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">Personne juridique</div><ul><li>Personnes physiques et morales.</li></ul></div><div class="duo-vs">⊃</div><div class="duo-c duo-d"><div class="duo-t">Personne humaine</div><ul><li>Un être humain doté de la personnalité juridique.</li><li>Seulement une partie des personnes juridiques.</li></ul></div></div>
+<p>${A("art. 16 PIDCP")} : « Chacun a droit à la reconnaissance en tous lieux de sa personnalité juridique. » Hannah Arendt : « la destruction de la personnalité juridique est le premier pas qui mène à la domination totale ». Mais l'art. 16 C. civ. distingue la <b>personne</b> (primauté) et l'<b>être humain</b> (respecté « dès le commencement de sa vie »).</p>
+<ol class="chaine">
+<li><b>La personnalité juridique s'acquiert à la naissance</b><span>Avant, l'être humain n'est pas sujet de droit : ${A("Cass. ass. plén. 29 juin 2001")}, pas d'homicide involontaire de l'enfant à naître.</span></li>
+<li><b>Validé par la CEDH</b><span>${A("CEDH 8 juill. 2004 Vo c. France")} : Mme Vo, enceinte de 6 mois, perd son enfant à la suite d'une erreur de patiente. Faute de consensus européen sur le début de la vie, la question relève de la marge d'appréciation des États : pas de violation de l'art. 2.</span></li>
+<li><b>Conséquences</b><span>Légalisation de l'IVG, organisation de l'assistance médicale à la procréation, recherche sur l'embryon.</span></li>
+<li><b>La mort fait disparaître la personnalité</b><span>D'où le prélèvement d'organes et le don du corps à la science.</span></li>
+</ol>
+<p><b>Titularité ≠ exercice :</b> le législateur peut faire varier l'exercice selon la capacité, la nationalité ou la citoyenneté (vote, circulation), sous le contrôle du principe d'égalité (différence en lien avec l'objet, non manifestement disproportionnée). ${A("CC 20 nov. 2003")} : est inconstitutionnel le signalement de l'étranger en situation irrégulière qui veut se marier.</p>
+<h3>§2. A) Les personnes morales</h3>
+<p><b>Principe :</b> elles sont titulaires de DLF, car dotées de la personnalité juridique (logique de l'approche formelle). <b>Limite :</b> pas les libertés corporelles, mais surtout les libertés économiques (propriété, entreprendre, commerce et industrie) et intellectuelles (réunion, syndicat, grève). La tendance est à l'extension :</p>
+<div class="minis">
+<div class="mini"><b>1. Pour elles-mêmes</b><p>Domicile : ${A("CEDH 2002 Société Colas Est")}. Vie privée et secret des affaires : ${A("CEDH 2007 Ekimdjiev")}, ${A("CJCE 2008 Varec")}.</p></div>
+<div class="mini"><b>2. Pour autrui, selon leur objet</b><p>Un syndicat défend les salariés contre le travail forcé et pour leur liberté religieuse : ${A("CE 2005 CFTC")}.</p></div>
+<div class="mini"><b>3. Pour autrui, selon leurs obligations</b><p>Une société peut saisir le juge du référé-liberté pour protéger la vie de ses salariés et clients : ${A("CE sect. 16 nov. 2011 Ville de Paris et PariSeine")}.</p></div>
+</div>
+<h3>Les personnes publiques</h3>
+<p>Historiquement, les droits se sont construits <b>contre</b> elles. Mais elles sont sujets de droit :</p>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">En droit français : titulaires</div><ul><li>${A("CC 1986 Privatisations")} : la propriété protège « à titre égal » celle de l'État.</li><li>${A("CE 2001 Cne de Venelles")} : la libre administration des collectivités est une liberté fondamentale.</li><li>Jurisprudence instable : procès équitable oui (${A("CE 1994 Département de l'Indre")}), respect des biens non (${A("CE 2007 Département des Landes")}).</li></ul></div><div class="duo-vs">≠</div><div class="duo-c duo-d"><div class="duo-t">En droit international : seulement débitrices</div><ul><li>${A("art. 34 CESDH")} : le recours individuel est réservé aux personnes physiques, personnes morales de droit privé et ONG.</li></ul></div></div>
+<h3>§2. B) Les entités sans personnalité juridique : exclues</h3>
+<div class="minis">
+<div class="mini"><b>Les animaux</b><p>Théorie antispéciste (orang-outan libéré en Argentine, « personne non humaine »). En France, débats de 2014 ; la loi de 2015 les maintient dans le régime des biens, « êtres vivants doués de sensibilité ».</p></div>
+<div class="mini"><b>L'environnement</b><p>Les biens communs restent des choses. Théorie des droits de la nature (C. Stone, Disneyland), reconnue en Espagne. Proposition de loi au Sénat (février 2025) sur les droits de la Seine. Critique : on dilue le lien avec les droits humains.</p></div>
+<div class="mini"><b>Les intelligences artificielles</b><p>Le but serait plutôt un régime de responsabilité ad hoc. Le Parlement européen y invite en 2017 ; tollé, le règlement ne le reprend pas.</p></div>
+</div>
+<h2>Section 2 · Les débiteurs</h2>
+<h3>§1. En droit international : l'État</h3>
+<p>« L'État, tout l'État, mais seulement l'État. » C'est toujours sa responsabilité qui est engagée, quelle que soit l'origine de la violation, s'il n'a pas pris les mesures nécessaires (obligation de moyens) :</p>
+<ul>
+<li>${A("CEDH 1982 Campbell et Cosans c. RU")} : châtiments corporels dans des écoles privées.</li>
+<li>${A("CEDH 26 juill. 2005 Siliadin c. France")} : esclavage domestique par des particuliers (art. 4).</li>
+<li>${A("CEDH 2007 Kontrova c. Slovaquie")} : violences conjugales ayant causé la mort de deux enfants (art. 2).</li>
+</ul>
+<h3>§2. A) En droit interne : les pouvoirs publics</h3>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">1) Le législateur</div><ul><li>Art. 34 : <b>réserve de loi</b>, compétence obligatoire.</li><li>Le CC censure les atteintes directes et l'<b>incompétence négative</b> (règles insuffisantes).</li><li>Responsabilité de l'État législateur : ${A("CE ass. 2019 Paris-Clichy")}.</li><li>Mais <mark>aucun recours en carence</mark> : on ne peut pas forcer le législateur à agir.</li></ul></div><div class="duo-vs">+</div><div class="duo-c duo-d"><div class="duo-t">2) Les autorités administratives</div><ul><li>Atteintes illégales si non justifiées par l'ordre public (contrôle de proportionnalité).</li><li>Obligation d'agir : le refus ou la carence est une faute.</li><li>Le référé-liberté contre la carence : ${A("CE 2017 Cne de Calais")}.</li></ul></div></div>
+<div class="enc"><div class="enc-titre">${A("QPC 28 mai 2024 M. Mohamed K.")}</div><p>Le CESEDA ne garantissait pas le droit de s'alimenter pendant la retenue pour vérification du séjour. Incompétence négative : la dignité exige ce droit. Abrogation différée au 1er juin 2025… mais le législateur n'agit qu'au 11 août 2025, et la disposition disparaît sans recours possible entre-temps.</p></div>
+<div class="enc"><div class="enc-titre">${A("TA Nice ord. 26 juin 2023")}</div><p>Une librairie affiche des slogans de soutien à une femme accusant Gérald Darmanin ; les services du ministre font retirer les affiches. La police administrative maintient l'ordre public, elle ne protège pas l'honneur d'une personne : illégalité fautive, référé-provision accordé.</p></div>
+<h3>§2. B) Les personnes privées</h3>
+<p>L'effet horizontal : des obligations négatives (${A("art. 4 DDHC")}, ne pas porter atteinte aux droits d'autrui) et, de plus en plus, des obligations positives fixées par la loi : emploi des personnes handicapées, obligation de sécurité des employeurs, ${A("art. 434-3 CP")} (dénoncer les mauvais traitements ou atteintes sexuelles).</p>
+`},
+/* ================= TITRE III ================= */
+{id:"t3c1", g:"Titre III · La mise en œuvre", n:"Chapitre 1", titre:"Les normes de mise en œuvre", resume:"La loi (réserve de loi, art. 38, source secondaire, subordination) et le règlement (national, préfet, maire).", html:`
+<div class="enc enc-rappel"><div class="enc-titre">Mettre en œuvre une liberté</div><p>C'est prendre les mesures nécessaires à son effectivité : la <b>protéger</b> contre les dangers qui la menacent, et éviter que son exercice ne <b>dégénère en abus</b>. Les lois ont souvent cette double intention : elles définissent le régime des DLF.</p></div>
+<h2>Section 1 · La loi</h2>
+<h3>§1. La réserve de loi</h3>
+<p>${A("art. 34 C")} : « la loi fixe les règles concernant […] les garanties fondamentales accordées aux citoyens pour l'exercice des libertés publiques ». La loi a le <b>monopole</b> de la définition des régimes de liberté : seul le législateur peut agir, et il doit agir complètement. Ce monopole se justifie par les qualités de la loi : expression de la volonté générale, adoptée par une procédure démocratique.</p>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">1. Le règlement est privé de compétence</div><ul><li>${A("CE 1951 Daudignac")} : il ne peut pas créer de régime de liberté.</li><li>${A("CE 2021 CGT-FO")} : seul le législateur peut habiliter le pouvoir réglementaire à modifier un régime.</li></ul></div><div class="duo-vs">+</div><div class="duo-c duo-d"><div class="duo-t">2. Le législateur doit aller au bout</div><ul><li>Règles claires, précises, complètes.</li><li>Sinon : <b>incompétence négative</b>, contraire à l'art. 34.</li><li>Cela empêche les délégations implicites à l'exécutif.</li></ul></div></div>
+<p><b>Seule délégation possible : les ordonnances (art. 38).</b> Une ordonnance qui touche un DLF est de nature législative une fois le délai d'habilitation expiré : ${A("CC QPC 28 mai 2020 Force 5")} et ${A("CC QPC 3 juill. 2020 Sofiane A.")}, elle peut alors faire l'objet d'une QPC.</p>
+<h3>La loi, source secondaire des DLF</h3>
+<ul>
+<li>Les juges ordinaires s'appuient plus volontiers sur une loi que sur la Constitution ou un traité.</li>
+<li>La loi affirme des droits « dérivés » des principes constitutionnels : primauté de la personne, intégrité de l'espèce humaine, non-patrimonialité du corps humain découlent de la dignité. Le droit de consentir ou de refuser des soins, d'origine législative, est devenu une liberté fondamentale.</li>
+</ul>
+<h3>§2. Une compétence subordonnée</h3>
+<p>Le législateur n'est plus le créateur des libertés. Sa compétence est doublement subordonnée :</p>
+<div class="minis">
+<div class="mini"><b>Aux normes constitutionnelles</b><p>Contrôle a priori et a posteriori, et responsabilité de l'État pour une loi inconstitutionnelle : ${A("CE ass. 24 déc. 2019 Société Paris-Clichy")}.</p></div>
+<div class="mini"><b>Aux conventions internationales</b><p>Contrôle de conventionnalité par les juges ordinaires (${A("CE 1989 Nicolo")}), et responsabilité de l'État pour une loi inconventionnelle : ${A("CE 2007 Gardedieu")}.</p></div>
+</div>
+<div class="enc enc-retenir"><div class="enc-titre">À retenir</div><p>La loi met en œuvre les DLF mais ne peut en aucun cas les mettre en cause.</p></div>
+<h2>Section 2 · La réglementation</h2>
+<p>Le règlement ne définit jamais un régime de liberté. Il intervient soit pour <b>appliquer la loi</b>, soit en marge de la loi, pour des motifs impérieux d'ordre public, par des mesures de <b>police générale</b> ponctuelles et limitées.</p>
+<h3>§1. A) La réglementation nationale : appliquer la loi</h3>
+<p>Art. 21 et 13 C. Appliquer la loi est une <b>obligation</b>, pas une faculté. Seule exception : une loi contraire à une convention internationale ou au droit de l'UE (${A("CE 24 févr. 1999 Association des patients de la médecine anthroposophique")}), avec un simple rapport de compatibilité. En aucun cas l'autorité ne peut modifier le régime de la liberté (${A("CE 15 janv. 2021 CGT-FO")}).</p>
+<h3>§1. B) La police générale</h3>
+<p>Reconnue par ${A("CE 1919 Labonne")} au chef de l'État, elle appartient aujourd'hui au Premier ministre (art. 21 C). Exemple : le confinement de 2020 (décret du 16 mars), pris au titre des pouvoirs propres (${A("CE 2020 Syndicat Jeunes médecins")}), critiqué parce qu'il interdisait de sortir ; la loi du 23 mars 2020 (état d'urgence sanitaire) prend le relais.</p>
+<div class="minis">
+<div class="mini"><b>Étendue</b><p>Pas soumise au partage loi / règlement : elle peut intervenir dans toutes les matières.</p></div>
+<div class="mini"><b>Obligation d'agir</b><p>Le refus ou la carence de police est illégal et fautif : ${A("CE ass. 1993 Sang contaminé")}, et peut justifier un référé-liberté (${A("CE 2011 PariSeine")}).</p></div>
+<div class="mini"><b>Responsabilité</b><p>Faute simple, ou faute lourde pour les activités difficiles (renseignement, maintien de l'ordre).</p></div>
+<div class="mini"><b>Contrôle maximum</b><p>Triple test : nécessaire, adaptée, proportionnée (${A("CE 1933 Benjamin")}, ${A("CE 2011")}, ${A("CE 2015 AGRIF")}). La mesure doit être abrogée quand le trouble disparaît.</p></div>
+</div>
+<h3>§2. La réglementation locale</h3>
+<p>Des pouvoirs secondaires, subordonnés aux règles nationales, justifiés par les circonstances locales.</p>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">A) Autorités déconcentrées</div><ul><li>Surtout le <b>préfet</b> de département.</li><li>Police générale + nombreuses polices spéciales.</li><li>Agit « au nom et pour le compte de l'État ».</li></ul></div><div class="duo-vs">≠</div><div class="duo-c duo-d"><div class="duo-t">B) Autorités décentralisées</div><ul><li>Le <b>maire</b>, seule autorité décentralisée avec la police générale, en plus des polices spéciales.</li><li>Agit « au nom et pour le compte de la commune ».</li></ul></div></div>
+<p>Dans tous les cas, les mesures doivent être nécessaires, adaptées et proportionnées aux nécessités locales, sauf atteinte à la dignité, qui justifie une mesure même sans circonstance locale (${A("CE 1995 Cne de Morsang-sur-Orge")}).</p>
+`},
+{id:"t3c2s1", g:"Titre III · La mise en œuvre", n:"Chapitre 2 · Section 1", titre:"Les aménagements en temps ordinaire", resume:"Concrétiser (droits-créances, obligations positives) et encadrer (régimes répressif et préventifs, conditions).", html:`
+<p>Les régimes de mise en œuvre sont définis par la loi. On distingue les régimes des « temps ordinaires » et ceux des situations de crise (section suivante).</p>
+<h2>§1. La concrétisation des droits et libertés</h2>
+<p>Les DLF ne sont pas seulement à protéger contre l'État : ils sont aussi à <b>promouvoir</b>, par des obligations positives. L'idée naît avec les droits-créances après 1945, puis dépasse ce cadre sous l'influence de la CEDH.</p>
+<h3>A) La réalisation des droits-créances</h3>
+<p>Des droits de statut positif : une « dette » de la collectivité, qui n'existe vraiment que si l'État agit. Le PIDESC fixe des objectifs aux États. En droit interne : ${A("CC 30 mars 2006 Loi pour l'égalité des chances")}, il incombe au législateur d'assurer le droit pour chacun d'obtenir un emploi. Ce sont des <mark>obligations de moyens</mark>, pas de résultat.</p>
+<h3>B) Le dépassement par les obligations positives</h3>
+<p>La CEDH ignore le clivage droits-libertés / droits-créances : elle exige l'effectivité de <b>tous</b> les droits. D'où un triptyque :</p>
+<div class="minis">
+<div class="mini"><b>Respecter</b><p>S'abstenir de toute atteinte non nécessaire, inadaptée ou disproportionnée.</p></div>
+<div class="mini"><b>Protéger</b><p>Garantir la liberté contre les atteintes des tiers.</p></div>
+<div class="mini"><b>Promouvoir</b><p>Prendre toutes les mesures pour son plein épanouissement.</p></div>
+</div>
+<h3>1) En droit européen des droits de l'homme</h3>
+<p>${A("CEDH 9 oct. 1979 Airey c. Irlande")} : des droits « concrets et effectifs ». Mme Airey ne pouvait pas payer la procédure pour quitter un mari violent : un droit théorique ne suffit pas.</p>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">Obligations matérielles</div><ul><li>Ex. soigner un détenu.</li><li>Examen concret des moyens mis en œuvre.</li></ul></div><div class="duo-vs">+</div><div class="duo-c duo-d"><div class="duo-t">Obligations normatives</div><ul><li>Créer le cadre juridique : loi du 8 avril 2021 sur la dignité en détention, après la CEDH.</li><li>Prévoir un arsenal suffisant pour protéger les droits entre particuliers.</li></ul></div></div>
+<p>La <b>règle des 3P</b> : <mark>prévenir</mark> les violations, <mark>protéger</mark> les victimes, <mark>punir</mark> les coupables. Effets : obligation d'enquête indépendante et impartiale, et inflation pénale. ${A("CEDH 26 mars 1985 X et Y c. Pays-Bas")} et ${A("CEDH 2005 Siliadin c. France")} : condamnation pour législation pénale insuffisante.</p>
+<h3>2) En droit interne</h3>
+<p>Le droit allemand connaît une théorie des « effets positifs » des droits fondamentaux. En France, il est difficile d'imposer des obligations de faire au <b>législateur</b> : le CC sanctionne l'incompétence négative et pose des principes proches d'injonctions (${A("CC 4 déc. 2003 Droit d'asile")} : assurer « en toutes circonstances » les garanties du droit d'asile), mais il n'existe pas de recours en carence, et les juges ordinaires ne peuvent rien enjoindre au législateur.</p>
+<p>Les obligations positives pèsent donc surtout sur l'<b>administration</b> :</p>
+<ol class="chaine">
+<li><b>La responsabilité pour carence fautive</b><span>Ex. la pénurie de masques pendant la crise sanitaire.</span></li>
+<li><b>Le REP avec injonction (loi de 1995)</b><span>${A("CE ass. 11 oct. 2023 LDH et Syndicat de la magistrature")} (RIO) : si le refus d'agir est illégal, le juge enjoint de prendre les mesures nécessaires.</span></li>
+<li><b>Le référé-liberté contre la carence</b><span>Depuis ${A("CE 2011 PariSeine")}. ${A("CE 2012 OIP")} (détenus) ; ${A("CE 31 juill. 2017 Cne de Calais")} : la police générale, garante de la dignité, doit empêcher les traitements inhumains ; le juge prescrit les mesures utiles sous 48 heures. Réitéré en 2020 (Jeunes médecins).</span></li>
+</ol>
+<h2>§2. L'encadrement des libertés</h2>
+<p>Marcel Waline : « La liberté absolue, sans aucune répression de cette liberté, est une chimère. » L'${A("art. 4 DDHC")} suppose que l'État fixe les bornes. Monopole du législateur (art. 4 DDHC, art. 34 C), sous réserve des interventions ponctuelles de la police générale.</p>
+<h3>A) Les techniques d'encadrement</h3>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">Principe : régime répressif</div><ul><li>Principe de liberté.</li></ul></div><div class="duo-vs">≠</div><div class="duo-c duo-d"><div class="duo-t">Exception : régimes préventifs</div><ul><li>Principe de restriction, seulement si la loi le prévoit.</li></ul></div></div>
+<h3>1) Le régime répressif</h3>
+<p>Le droit commun, le plus favorable : la liberté est la règle, la restriction de police l'exception (conclusions Corneille sur ${A("CE 1917 Baldy")}). Tout ce qui n'est pas interdit est permis.</p>
+<ol class="chaine">
+<li><b>La loi fixe les bornes</b><span>Par des fautes pénales ou civiles. Ex. la loi de 1881 définit les abus de la liberté d'expression.</span></li>
+<li><b>La police intervient si nécessaire</b><span>En cas de risque concret pour l'ordre public, par des mesures nécessaires, adaptées et proportionnées. Ex. interdire un spectacle pour risque de troubles (${A("CE 1933 Benjamin")}), pour immoralité locale (${A("CE 1959 Les Films Lutetia")}), pour atteinte à la dignité (${A("CE 2015 AGRIF")}).</span></li>
+</ol>
+<p>La police n'est pas chargée d'empêcher toutes les infractions, ni de protéger des intérêts individuels (affaire de la librairie de Nice et de Darmanin : il fallait saisir le juge judiciaire). La portée du régime répressif varie selon : le nombre de limitations légales (pour l'expression : loi de 1881, loi du 1er juillet 1972 sur la provocation à la haine, loi Gayssot du 13 juillet 1990) et la définition plus ou moins large de l'ordre public (de Benjamin en 1933 à Dieudonné en 2014). Constat : une tendance sécuritaire.</p>
+<h3>2) Les régimes préventifs (seul le législateur)</h3>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">a) Autorisation préalable</div><ul><li>Une autorisation expresse est nécessaire (ex. le permis de conduire).</li><li>Individuelle, selon des critères légaux, à la demande de l'intéressé.</li><li>Décision conditionnelle, sans droit acquis.</li><li>Le régime le plus restrictif, donc rare.</li></ul></div><div class="duo-vs">≠</div><div class="duo-c duo-d"><div class="duo-t">b) Déclaration préalable</div><ul><li>Intermédiaire : il faut informer l'autorité, sans attendre d'autorisation.</li><li>L'administration n'intervient que si la déclaration révèle un risque.</li><li>Ex. la manifestation : ${A("CE 2023 Comité Action Palestine")}.</li></ul></div></div>
+<p>Actualité : ${A("CE 23 oct. 2026")}, les propos du Président de la République ne révèlent pas une instruction d'interdire toutes les manifestations : chaque préfet apprécie les risques de chaque manifestation.</p>
+<h3>B) Les conditions de l'encadrement</h3>
+<p>Selon la CEDH, l'ingérence doit viser un <b>but légitime</b> et être <b>nécessaire dans une société démocratique</b>.</p>
+<h3>1) Les motifs (le but légitime)</h3>
+<p>${A("art. 4 DDHC")} (« ne pas nuire à autrui ») et ${A("art. 5 DDHC")} (« la loi n'a le droit de défendre que les actions nuisibles à la société ») : protéger les droits d'autrui, prévenir les actions nuisibles. Le plus complexe est l'<b>ordre public</b>.</p>
+<ol class="chaine">
+<li><b>Hauriou</b><span>L'ordre public est matériel et extérieur : sécurité, salubrité, tranquillité publiques.</span></li>
+<li><b>Un enrichissement</b><span>Ordres publics spéciaux ; moralité publique ; dignité (${A("CE 1995 Morsang-sur-Orge")}) ; certains droits fondamentaux via le référé-liberté.</span></li>
+<li><b>Une dimension immatérielle</b><span>Les valeurs-socles de l'État de droit : une « éthique sociale minimale » (Hennette-Vauchez et Roman).</span></li>
+</ol>
+<p><b>Conséquences :</b> une dynamique sécuritaire (le préfet du Morbihan invoque un faux « droit fondamental à la sécurité ») ; et des restrictions même sans trouble matériel : ${A("CE ord. 2014 Société Les Productions de la Plume (Dieudonné)")}, interdiction préventive d'un spectacle haineux contraire à la dignité ; ${A("CE 2026 Z Machine")}, une valeur qui s'oppose à la réification même volontaire.</p>
+<h3>2) Les modalités de restriction</h3>
+<p><b>a) La nécessité :</b> ${A("CEDH 24 nov. 1986 Gillow c. RU")}, un « besoin social impérieux » et une mesure proportionnée au but. Mais en France, le JA se limite souvent à l'erreur manifeste (sauf liberté individuelle, vie privée, expression), et le CC s'autolimite (« il ne lui appartient pas de substituer sa propre appréciation à celle du législateur »). Pour la dignité, valeur absolue, pas d'exigence de proportionnalité. Les exigences varient selon les circonstances (covid, mouvement d'octobre 2026).</p>
+<p><b>b) L'égalité</b> (art. 1er C, DDHC) : elle n'est pas absolue. On peut traiter différemment des situations différentes (${A("CC 13 août 1993 Maîtrise de l'immigration")} : nationaux et étrangers) ou déroger pour l'intérêt général, si la différence est en rapport avec l'objet, non manifestement disproportionnée et non discriminatoire.</p>
+`},
+{id:"t3c2s2", g:"Titre III · La mise en œuvre", n:"Chapitre 2 · Section 2", titre:"Les aménagements en période de crise", resume:"Circonstances exceptionnelles, art. 15 CESDH, état de siège, art. 16, état d'urgence, normalisation de l'exception.", html:`
+<p>Montesquieu : « Il y a des cas où il faut mettre, pour un moment, un voile sur la liberté, comme l'on cache les statues des dieux. » En crise, le droit s'adapte au fait et les pouvoirs de police se dilatent.</p>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">1. Circonstances exceptionnelles</div><ul><li>Théorie jurisprudentielle : ${A("CE 1919 Dame Dol et Laurent")}.</li><li>Ex. 1er confinement (16 mars 2020), émeutes en Nouvelle-Calédonie (mai 2024).</li><li>Limite : contrôle seulement a posteriori ; on ne sait jamais à l'avance quelles mesures seront admises.</li></ul></div><div class="duo-vs">→</div><div class="duo-c duo-d"><div class="duo-t">2. Régimes d'exception écrits</div><ul><li>Ils définissent les circonstances qui les justifient.</li><li>Ils précisent les pouvoirs ouverts.</li><li>Plus prévisibles.</li></ul></div></div>
+<h2>Le cadre de l'art. 15 CESDH</h2>
+<p>« En cas de guerre ou en cas d'autre danger public menaçant la vie de la nation, toute Haute Partie contractante peut prendre des mesures dérogeant aux obligations prévues par la présente Convention. »</p>
+<ul>
+<li><b>Contrôle de la Cour :</b> ${A("CEDH 1961 Lawless c. Irlande")}, seulement dans ces deux cas. Une crise qui touche toute la population et menace la vie organisée de la communauté ; des mesures nécessaires et provisoires.</li>
+<li><b>Réserve française de 1974 :</b> les régimes d'exception existants sont censés correspondre à l'art. 15.</li>
+<li><b>Notification</b> au Secrétaire général du Conseil de l'Europe, sans véritable obligation : la France ne l'a pas fait en 2020.</li>
+<li><b>Jamais de dérogation</b> (art. 15 §2) aux art. 2 (sauf actes licites de guerre), 3, 4 §1 et 7.</li>
+</ul>
+<h2>§1. Les régimes constitutionnels</h2>
+<h3>A) L'état de siège</h3>
+<p>Créé en 1849, constitutionnalisé et maintenu en 1958. ${A("art. 36 C")} : décrété en conseil des ministres ; prorogation au-delà de 12 jours autorisée par le Parlement. Les conditions de fond sont dans le Code de la défense (art. L. 2121-1 et s.) : péril imminent résultant d'une guerre étrangère ou d'une insurrection armée. Régime jugé obsolète.</p>
+<p>Complété par l'<b>état d'alerte de sécurité nationale</b> (loi de programmation militaire du 16 août 2026), pour les crises « intermédiaires entre le temps de paix et le temps de guerre » : décret en CM, prorogation par la loi au bout de 2 mois, dérogations au droit commun (accès, commande publique, environnement). Ce n'est pas un régime de maintien de l'ordre.</p>
+<h3>B) Les pleins pouvoirs de l'art. 16</h3>
+<ol class="chaine">
+<li><b>Deux conditions cumulatives</b><span>Une menace grave et immédiate sur les institutions, l'indépendance de la Nation, l'intégrité du territoire ou les engagements internationaux ; et l'interruption du fonctionnement régulier des pouvoirs publics.</span></li>
+<li><b>Une décision du Président seul</b><span>Consultations du Premier ministre, des présidents des assemblées et du CC (avis simples), sans délibération en CM ni contreseing. C'est un acte de gouvernement : ${A("CE ass. 2 mars 1962 Rubin de Servens")}.</span></li>
+<li><b>Une concentration des pouvoirs</b><span>Le Parlement se réunit de plein droit mais sans pouvoir réel ; le Président exerce le pouvoir législatif sans contrôle. Ses actes réglementaires restent contrôlés, mais de façon allégée (${A("CE 1965 Gauthier")}).</span></li>
+<li><b>Une durée non précisée</b><span>Le CE refuse d'en contrôler la durée (Rubin de Servens). Depuis 2008 : saisine du CC après 30 jours, saisine d'office après 60 jours, sans mécanisme contraignant.</span></li>
+</ol>
+<p>Le but : « assurer aux pouvoirs publics constitutionnels, dans les moindres délais, les moyens d'accomplir leur mission ». C'est la disparition temporaire de la séparation des pouvoirs.</p>
+<h2>§2. Les régimes législatifs (art. 34)</h2>
+<h3>A) Pourquoi une légalité d'exception ?</h3>
+<p>La guerre d'Algérie révèle l'insuffisance du droit commun. Les lois définissent les circonstances et encadrent les pouvoirs : c'est la <b>prévisibilité</b> (que n'offre pas la théorie des circonstances exceptionnelles) et le <b>contrôle démocratique</b> du Parlement.</p>
+<div class="tableau"><table><thead><tr><th>Régime</th><th>Circonstances</th><th>Prorogation par la loi</th></tr></thead><tbody>
+<tr><td>État d'urgence (loi du 3 avril 1955)</td><td>Péril imminent résultant d'atteintes graves à l'ordre public, ou calamité publique</td><td>Après 12 jours</td></tr>
+<tr><td>État d'urgence sanitaire (loi du 23 mars 2020, abrogée)</td><td>Catastrophe sanitaire mettant en péril la santé de la population</td><td>Après 30 jours</td></tr>
+<tr><td>Alerte de sécurité nationale (loi du 16 août 2026)</td><td>Crise entre la paix et la guerre</td><td>Après 2 mois</td></tr>
 </tbody></table></div>
-<h2>Trois régimes, du plus libre au plus contrôlé</h2>
+<p><b>Conséquences :</b> pouvoirs exceptionnels de police ; restrictions aggravées de l'aller et venir, de la liberté individuelle, de l'association, de la manifestation, de la vie privée. Déclaré par décret en CM, l'état d'urgence est forcément provisoire : le but est de revenir au plus vite au droit normal.</p>
 <div class="minis">
-<div class="mini"><b>Répressif (principe)</b><p>La liberté est la règle ; on sanctionne après coup. ${A("CE 1917 Baldy")}</p></div>
-<div class="mini"><b>Déclaratif</b><p>On informe l'administration, sans attendre son accord. Ex. les manifestations.</p></div>
-<div class="mini"><b>Autorisation préalable</b><p>L'interdiction est la règle. C'est l'exception, et seule la loi peut l'instaurer. Ex. le permis de conduire.</p></div>
+<div class="mini"><b>Juge administratif</b><p>Il contrôle le décret déclarant l'état d'urgence (ce n'est pas un acte de gouvernement : ${A("CE Rolin")}) et toutes les mesures prises.</p></div>
+<div class="mini"><b>Conseil constitutionnel</b><p>Il contrôle les lois de prorogation, a priori ou par QPC.</p></div>
+<div class="mini"><b>Juge judiciaire</b><p>Si la loi le prévoit, par dérogation à la séparation des pouvoirs.</p></div>
 </div>
-<h3>Les conditions de toute restriction</h3>
+<h3>B) La normalisation des pouvoirs d'exception</h3>
+<p>Un mouvement entamé depuis 2017, critiqué par le CE lui-même.</p>
 <ol class="chaine">
-<li><b>Un but légitime</b><span>Les droits d'autrui, l'ordre public (art. 4 et 5 DDHC).</span></li>
-<li><b>Une mesure nécessaire</b><span>Nécessaire, adaptée et proportionnée ${A("CEDH 1986 Gillow")}.</span></li>
-<li><b>Le respect de l'égalité</b><span>Une différence de traitement n'est possible que si les situations sont différentes, ou pour un motif d'intérêt général.</span></li>
+<li><b>Désacralisation</b><span>Autrefois maniés avec prudence, ces régimes deviennent une réponse de première intention. Entre 2015 et 2017, la loi de 1955 est sans cesse élargie, sans saisine a priori du CC ; l'état d'urgence sanitaire est créé en 3 jours, puis des régimes intermédiaires (2020-2021).</span></li>
+<li><b>Banalisation</b><span>La société civile s'y habitue. Il est facile d'entrer dans l'exception, difficile d'en sortir : juridiquement (${A("CE 2005 Allouache")}, ${A("CE 2016 LDH")} : le Président a un large pouvoir d'appréciation pour y mettre fin) et politiquement (menaces durables, peur de l'attentat après la sortie : Nice, 2016).</span></li>
+<li><b>Incorporation dans le droit commun</b><span>Loi SILT du 30 octobre 2017, validée par le CC : les pouvoirs d'exception entrent dans le droit commun antiterroriste. Ils servent ensuite contre des manifestants : MICAS (${A("art. L. 228-1 CSI")}), interdictions de paraître lors de grands événements (${A("art. L. 226-2 CSI")}).</span></li>
 </ol>
-<p>L'ordre public s'élargit : sécurité, tranquillité, salubrité, puis moralité (${A("CE 1959 Lutetia")}), dignité (${A("CE 1995 Morsang-sur-Orge")}) et prévention d'infractions même sans trouble matériel (${A("CE 2014 Dieudonné")}).</p>
-<h2>Les obligations positives de l'État</h2>
+<div class="enc enc-rappel"><div class="enc-titre">Remarques finales</div><ul><li>Il existe des régimes d'exception <b>innommés</b> (JO de Paris) et des urgences « ordinaires » (péril imminent), qui échappent aux contrôles.</li><li>On peut cumuler plusieurs régimes : art. 16 et état d'urgence en 1961, après le putsch d'Alger.</li><li>On peut cumuler un régime d'exception et les circonstances exceptionnelles, l'« exceptionnel dans l'exceptionnel » : ${A("CE ord. 26 juill. 2021")} (passe sanitaire) ; ${A("CE ass. 1er avr. 2025 LDH et Quadrature du net")} (coupure de TikTok en Nouvelle-Calédonie, mesure que la loi de 1955 ne prévoyait pas).</li></ul></div>
+`},
+/* ================= TITRE IV ================= */
+{id:"t4c1", g:"Titre IV · La protection", n:"Chapitre 1", titre:"Les protections non juridictionnelles", resume:"Objection, alerte, désobéissance ; résistance à l'oppression, désobéissance civile.", html:`
+<h2>Le fondement : le droit à un recours effectif</h2>
+<p>${A("art. 16 DDHC")} (garantie des droits) et ${A("art. 13 CESDH")} : « toute personne dont les droits et libertés […] ont été violés, a droit à l'octroi d'un recours effectif devant une instance nationale ». Ce recours a :</p>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">Une fonction réparatrice</div><ul><li>Compenser l'atteinte, par une indemnisation.</li></ul></div><div class="duo-vs">+</div><div class="duo-c duo-d"><div class="duo-t">Une fonction préventive</div><ul><li>Faire cesser ou empêcher l'atteinte.</li><li>${A("CEDH 2020 JMB c. France")} et Cass. 2020 : sans recours préventif contre des conditions de détention indignes, le droit au recours effectif est violé.</li></ul></div></div>
+<p>Le recours ne se limite pas au juge. Il existe des protections administratives (Défenseur des droits, art. 71-1 C) et politiques (pétition parlementaire).</p>
+<h2>Section 1 · Les mécanismes individuels</h2>
+<h3>§1. L'objection</h3>
+<p>Des dispositifs législatifs rares qui permettent d'échapper à une obligation légale en invoquant sa <b>liberté de conscience</b> (convictions personnelles profondes) : objections ou clauses de conscience. Ex. la fin de vie (${A("art. L. 1111-12-12 CSP")} : médecins, infirmiers, pharmaciens).</p>
+<ul>
+<li>Il faut une <mark>loi</mark> qui la prévoit et l'organise (art. 34), sinon refuser d'exécuter l'obligation est une faute.</li>
+<li>La loi compense souvent par d'autres obligations : orienter la personne, ou servir autrement (${A("art. L. 116-1 Code du service national")} : service civil pour ceux qui refusent les armes).</li>
+<li>Elle devient une obligation pour le législateur si trois conditions sont réunies : une obligation légale qui heurte des convictions profondes, une obligation directe, impossible à éviter par des moyens légaux. D'où le statut d'objecteur militaire imposé par ${A("CEDH 7 juill. 2011 Bayatyan c. Arménie")}.</li>
+<li>Mais pas pour les maires et le mariage pour tous : ${A("QPC 18 oct. 2013")}. Ils agissent comme agents de l'État, doivent être neutres, et ne sont pas obligés de célébrer eux-mêmes.</li>
+</ul>
+<p>Domaines : service militaire, santé (IVG, stérilisation, recherche sur l'embryon, aide à mourir) et clause de conscience des journalistes (loi du 29 mars 1935) en cas de changement notable de l'orientation du journal, difficile à mettre en œuvre (JDD 2023 : non applicable ; affaire Grasset).</p>
+<h3>§2. L'alerte</h3>
+<p>Attirer l'attention des autorités sur un problème d'intérêt général mettant en jeu des DLF. Mécanisme traditionnel : la <b>pétition parlementaire</b>, héritée de la Révolution (utile dans l'affaire du sang contaminé), tombée en désuétude. Mécanismes modernes : signalement (parfois obligatoire), saisine du Défenseur des droits (qui succède en 2008 au Médiateur), médias et réseaux sociaux.</p>
+<p><b>Loi Sapin II du 9 décembre 2016 :</b> statut protecteur du lanceur d'alerte contre les procédures-bâillons et les sanctions, y compris pour les agents publics malgré le devoir de réserve. ${A("CE 16 oct. 2026 M. Y. K.")} : un policier qui dénonce des mauvais traitements et des propos racistes ne peut pas être sanctionné.</p>
+<h3>§3. La désobéissance</h3>
+<p>Des cas exceptionnels où un intérêt essentiel gravement menacé justifie de désobéir. <mark>Ce n'est pas une objection</mark> : elle repose sur des raisons <b>objectives</b>, face à un danger grave et circonstancié.</p>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">1. Pour soi (intérêt personnel)</div><ul><li><b>Droit de retrait :</b> danger grave et imminent pour sa vie ou sa santé (${A("CAA Versailles 7 juill. 2023")}, La Poste et covid). Le danger ne doit pas être inhérent au métier (soignants, militaires, police).</li><li><b>Dignité :</b> un détenu peut refuser un ordre manifestement contraire à sa dignité (${A("CE 20 mai 2011 Letona Biteri")}).</li></ul></div><div class="duo-vs">+</div><div class="duo-c duo-d"><div class="duo-t">2. Pour autrui (intérêt public)</div><ul><li>${A("art. 15 DDHC")}, exception à la loyauté (${A("CE 1944 Langneur")}).</li><li>${A("art. L. 121-10 CGFP")} et ${A("art. R. 434-5 CSI")} : l'agent obéit, « sauf dans le cas où l'ordre donné est <b>manifestement illégal</b> et de nature à <b>compromettre gravement un intérêt public</b> ».</li></ul></div></div>
+<p>Ce mécanisme ouvre un droit à la désobéissance et engage la <b>responsabilité personnelle</b> de l'agent qui exécute (pas de simple faute de service). Il dérive de la théorie des <b>« baïonnettes intelligentes »</b> : statut du tribunal de Nuremberg (art. 8), et ${A("art. 122-4 CP")} : pas de responsabilité pour un acte commandé par l'autorité légitime, « sauf si cet acte est manifestement illégal ». Ex. Maurice Papon, condamné par la cour d'assises de la Gironde (2 avril 1998) pour complicité de crimes contre l'humanité.</p>
+<p><b>Procédure :</b> l'agent signale l'illégalité manifeste ; si l'ordre est maintenu, il demande une confirmation écrite. Protection limitée : la confirmation écrite ne l'exonère pas, et désobéir à tort est aussi une faute.</p>
+<h2>Section 2 · Les mécanismes collectifs</h2>
+<h3>§1. Le droit (incertain) de résistance à l'oppression</h3>
+<p>${A("art. 2 DDHC")} : l'un des 4 droits naturels. Sa fonction, selon le préambule de la DDHC : permettre la révolte contre l'arbitraire (l'ignorance, l'oubli ou le mépris des droits). Rappelé par le préambule de la DUDH.</p>
+<h3>A) Une définition difficile</h3>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">Léon Duguit</div><ul><li>Oppression dès que l'État méconnaît la sûreté, ou l'art. 16 DDHC (garantie des droits, séparation des pouvoirs).</li><li>Tout État peut devenir oppressif.</li></ul></div><div class="duo-vs">≠</div><div class="duo-c duo-d"><div class="duo-t">Jean-Jacques Rousseau</div><ul><li>Une démocratie véritable ne peut pas opprimer : la loi est la volonté générale.</li><li>${A("art. 7 DDHC")} : le citoyen saisi en vertu de la loi « doit obéir à l'instant ».</li></ul></div></div>
+<p>Mais l'administration ne se contente plus d'appliquer la loi, et une loi démocratique n'est pas forcément respectueuse des droits. Duguit : « la loi n'est point, parce qu'elle est la loi, la vérité absolue ». Benjamin Constant : l'obéissance à la loi « n'est pas absolue, elle est relative ». D'où la distinction légalité / légitimité, à l'origine de la <b>désobéissance civile</b> : Thoreau (<i>La Désobéissance civile</i>, 1849, refus de l'impôt contre l'esclavage), Rawls (<i>Théorie de la justice</i>, 1971 : un acte public, illégal, décidé en conscience pour changer la loi). Exemples : le manifeste de 1971 des femmes ayant avorté, les faucheurs d'OGM, le canal Saint-Martin, les bonnets rouges, les gilets jaunes.</p>
+<p><b>Trois difficultés :</b> qui est légitime à juger une loi oppressive ? Quel degré d'oppression ? Quelle forme de résistance ?</p>
+<h3>B) Les modalités de résistance</h3>
 <div class="minis">
-<div class="mini"><b>Respecter</b><p>Ne pas porter d'atteinte injustifiée.</p></div>
-<div class="mini"><b>Protéger</b><p>Contre les atteintes des tiers.</p></div>
-<div class="mini"><b>Promouvoir</b><p>Favoriser le plein exercice.</p></div>
+<div class="mini"><b>Passive</b><p>Désobéir aux prescriptions jugées oppressives : la désobéissance civile.</p></div>
+<div class="mini"><b>Défensive</b><p>Repousser la violence par la violence, de l'occupation à l'atteinte aux biens, voire aux personnes.</p></div>
+<div class="mini"><b>Agressive</b><p>L'insurrection, pour détruire l'État tel qu'il fonctionne.</p></div>
 </div>
-<p>Source : ${A("CEDH 1979 Airey c. Irlande")}, des droits « concrets et effectifs ». Entre particuliers, la règle des 3P : <mark>prévenir, protéger, punir</mark>. En France, ces obligations pèsent surtout sur l'administration (carence, injonction, référé-liberté : ${A("CE 2011 PariSeine")}).</p>
-<h2>Les régimes de crise</h2>
-<div class="tableau"><table><thead><tr><th>Régime</th><th>Déclenchement</th><th>Prorogation</th><th>Contrôle</th></tr></thead><tbody>
-<tr><td>Circonstances exceptionnelles</td><td>Jurisprudence (Dame Dol et Laurent)</td><td>Aucune règle</td><td>Juge, a posteriori</td></tr>
-<tr><td>État de siège (art. 36)</td><td>Décret en conseil des ministres : guerre ou insurrection</td><td>Loi après 12 jours</td><td>Considéré comme obsolète</td></tr>
-<tr><td>Art. 16</td><td>Le Président seul</td><td>Saisine du CC à 30 jours, d'office à 60 jours</td><td>Acte de gouvernement ${A("Rubin de Servens 1962")}</td></tr>
-<tr><td>État d'urgence (1955)</td><td>Décret en CM : péril imminent ou calamité</td><td>Loi après 12 jours</td><td>Le CE contrôle le décret (${A("CE Rolin")})</td></tr>
-<tr><td>Urgence sanitaire (2020)</td><td>Catastrophe sanitaire</td><td>Loi après 30 jours</td><td>Abrogée</td></tr>
-<tr><td>Alerte de sécurité nationale (2026)</td><td>Crise entre la paix et la guerre</td><td>Loi après 2 mois</td><td>Pas un régime de maintien de l'ordre</td></tr>
+<p>Dans tous les cas, c'est une <b>infraction</b> (« l'exercice d'une liberté ne peut justifier la commission d'une infraction ») ; au-delà d'une certaine violence, c'est la rébellion (${A("art. 433-6 et 433-7 CP")}). L'état de nécessité (${A("art. 122-7 CP")}) est systématiquement refusé : ${A("Crim. 31 janv. 1996")} (commandos anti-IVG), ${A("Crim. 7 févr. 2007")} (faucheurs d'OGM).</p>
+<h3>§2. Le droit (discuté) à l'expression collective des idées</h3>
+<p>Droit dérivé de la liberté d'expression (voir le chapitre sur la manifestation). Depuis 2020, la Cour de cassation admet une <b>« excuse de désobéissance civile »</b> :</p>
+<ol class="chaine">
+<li><b>Crim. 26 févr. 2020 (Femen)</b><span>Exhibition sexuelle : la liberté d'expression et l'intérêt public peuvent justifier l'infraction.</span></li>
+<li><b>Crim. 22 sept. 2021 (décrocheurs de portraits)</b><span>L'état de nécessité climatique est refusé, mais le juge doit vérifier que la condamnation ne porte pas une atteinte disproportionnée à la liberté d'expression.</span></li>
+<li><b>Crim. 1er juin 2022 (militant antipub)</b><span>Contrôle de conventionnalité in concreto : la peine peut être réduite à proportion de l'objectif d'intérêt général. Validé par la CEDH (Ludes et autres c. France).</span></li>
+<li><b>Crim. 14 janv. 2026 (Dernière Rénovation)</b><span>Blocage de l'A6 : relaxe validée, en tenant compte du contexte, du lien avec la cause, de la gravité, des perturbations et des préjudices.</span></li>
+</ol>
+<div class="enc enc-retenir"><div class="enc-titre">À retenir</div><p>La Cour de cassation semble reconnaître un droit à la désobéissance civile, qui ne peut être restreint que dans certaines circonstances. Une jurisprudence favorable à la décriminalisation des désobéissances pacifiques, qui contraste avec la doctrine du maintien de l'ordre.</p></div>
+`},
+{id:"t4c2s1", g:"Titre IV · La protection", n:"Chapitre 2 · Section 1", titre:"Les juridictions nationales", resume:"JA et référé-liberté, voie de fait, liberté individuelle et JJ, Conseil constitutionnel, conventionnalité.", html:`
+<p>Les juristes préfèrent les protections juridictionnelles, fondées sur le <b>droit au juge</b> (art. 16 DDHC, art. 13 CESDH), reconnu par ${A("CE ord. 13 mars 2006 Bayrou")}.</p>
+<h2>§1. La protection contre l'administration</h2>
+<h3>A) 1) L'affirmation progressive du juge administratif</h3>
+<p>Juge de l'administration et de l'intérêt général, il souffrait d'un double défaut de réputation : <b>politique</b> (trop lié à l'administration) et <b>juridique</b> (pas d'injonction, pas de voie d'urgence). La situation change :</p>
+<ol class="chaine">
+<li><b>Indépendance garantie</b><span>${A("CC 23 janv. 1987 Conseil de la concurrence")} : une compétence constitutionnellement protégée.</span></li>
+<li><b>Loi du 8 février 1995</b><span>Le pouvoir d'injonction : ordonner à l'administration de respecter le droit.</span></li>
+<li><b>Loi du 30 juin 2000</b><span>Les référés d'urgence, le « moment fondateur » (J.-M. Sauvé).</span></li>
+</ol>
+<h3>2) Le référé-liberté (${A("art. L. 521-2 CJA")})</h3>
+<p>En vigueur le 1er janvier 2001 : le juge ordonne en urgence toute mesure nécessaire à la sauvegarde d'une liberté fondamentale à laquelle l'administration a porté une atteinte grave et manifestement illégale. Il n'existe pas d'équivalent strict contre les particuliers.</p>
+<h3>a) Les conditions</h3>
+<div class="minis">
+<div class="mini"><b>1. Une liberté fondamentale</b><p>Au sens du CJA, définie au cas par cas, sans méthode. Moins large que les libertés constitutionnelles (pas les droits-créances), plus large côté CESDH (traitements inhumains, vie). Puisée aussi dans la loi : refuser des soins (${A("CE 2002 Feuillatey")}), pas d'obstination déraisonnable (${A("CE 2014 Lambert")}). Environ 40 : environnement (${A("CE 20 sept. 2022")}), communication avocat-client (${A("CE ord. 14 juin 2024")}), vie, santé et recours effectif (${A("CE ord. 3 mars 2026")}).</p></div>
+<div class="mini"><b>2. Une atteinte grave et manifestement illégale</b><p>Une décision expresse ou implicite, un acte non décisoire, une action matérielle ou une carence. Une atteinte réelle (pas une simple gêne) et une illégalité flagrante.</p></div>
+<div class="mini"><b>3. L'urgence</b><p>Nécessité d'une intervention rapide (48 heures indicatives). Rejet si la mesure a épuisé ses effets, d'où la tendance de l'administration à publier tard.</p></div>
+</div>
+<h3>b) L'office du juge</h3>
+<p>Un juge de l'urgence et du <b>conservatoire</b> : il ne tranche pas le fond, il préserve les libertés.</p>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">Il peut</div><ul><li>Suspendre une décision, par dérogation au privilège du préalable (arrêtés anti-burkini, interdictions de manifester).</li><li>Prononcer des injonctions de faire ou de ne pas faire (${A("CE 2017 Cne de Calais")}, ${A("CE 22 déc. 2012 OIP")}).</li></ul></div><div class="duo-vs">≠</div><div class="duo-c duo-d"><div class="duo-t">Il ne peut pas</div><ul><li>Annuler ou réformer.</li><li>Réparer un préjudice.</li><li>Agir contre une décision qui a produit tous ses effets (couvre-feux, octobre 2026).</li><li>Ordonner ce qui dépasse les moyens (masques, covid) ou des mesures structurelles (travaux lourds : ${A("CE 2017 OIP")}).</li></ul></div></div>
+<h3>c) Les limites du juge administratif</h3>
+<p><b>Liées à son office :</b> il ne contrôle pas la loi et ne peut rien enjoindre au législateur ; il ne s'immisce pas dans la justice judiciaire ; il ne fixe pas les politiques publiques. ${A("CE ass. 11 oct. 2023 Amnesty International")} : la discrimination dans les contrôles d'identité est reconnue, mais le juge refuse d'enjoindre une refonte de cette politique.</p>
+<p><b>Liées à son autorité :</b> les « illégalismes administratifs ».</p>
+<ul>
+<li>Refus de suivre le raisonnement du juge : à Nice, le préfet maintient sa ligne malgré la suspension de ses arrêtés (« ma ligne de conduite ne bougera pas »).</li>
+<li>Refus d'exécuter : Darmanin en 2023, le RIO (nouvelle injonction en avril 2026), les conditions indignes en prison et en rétention. ${A("CE 21 oct. 2025 OIP")} : les injonctions du TA de Melun (2016-2017) ne sont exécutées qu'en 2020. Un délai excessif d'exécution engage la responsabilité de la personne publique, et une procédure d'exécution trop longue celle de l'État pour fonctionnement défectueux de la justice (jurisprudence ${A("CE 2002 Magiera")}).</li>
+<li>Techniques d'occultation : décisions informelles (orales, révélées par leur exécution), publication tardive des arrêtés de police (couvre-feux, drones, MICAS). ${A("TA Paris ord. 21 oct. 2026")} : publier un couvre-feu 3 à 6 heures avant est une atteinte grave ; il faut 12 heures. Mais ${A("CE 17 nov. 2026")} : imposer une organisation permanente des services excède l'office du juge du référé-liberté.</li>
+</ul>
+<h3>B) Les contrôles réservés au juge judiciaire</h3>
+<p>Deux principes : séparation des autorités administratives et judiciaires (loi des 16-24 août 1790) et indépendance de la justice judiciaire (art. 64 C). Le JA est compétent pour annuler ou réformer les décisions de puissance publique, sauf matières réservées par nature au JJ (${A("CC 1987 Conseil de la concurrence")}).</p>
+<h3>1) La voie de fait</h3>
+<p>${A("TC 8 avr. 1935 Action française")} : l'administration sort du droit pour porter une atteinte grave à une liberté fondamentale ou à la propriété, soit par une décision « manifestement insusceptible de se rattacher à un pouvoir de l'administration » (manque de droit), soit par une exécution forcée irrégulière (manque de procédure). L'administration se « dénature » : le JJ devient compétent. ${A("art. 136 al. 3 CPP")} : bloc de compétence du JJ pour réparer les atteintes à la liberté individuelle. René Chapus : la « folle du logis ».</p>
+<ol class="chaine">
+<li><b>Évolution 1 : ${A("CE ord. 2013 Cne de Chirongui")}</b><span>Le juge du référé-liberté peut faire cesser une atteinte grave, même si c'est une voie de fait. Faire cesser : JJ ou JA ; réparer : JJ seul.</span></li>
+<li><b>Évolution 2 : ${A("TC 2013 Bergoend c. ERDF Annecy")}</b><span>Voie de fait seulement en cas d'atteinte à la <b>liberté individuelle</b> (art. 66) ou d'<b>extinction</b> du droit de propriété.</span></li>
+<li><b>Exemples</b><span>Confiscation de papiers d'identité : voie de fait en 2001 (${A("TC 19 nov. 2001 Mlle Mohamed")}), simple illégalité en 2018 (${A("TC 2018")}). Droit à la vie : compétence du JA (${A("Cass. 2019 Lambert")}).</span></li>
+</ol>
+<h3>2) Le juge judiciaire et la liberté individuelle</h3>
+<p>${A("art. 66 C")} : « Nul ne peut être arbitrairement détenu. L'autorité judiciaire, gardienne de la liberté individuelle, assure le respect de ce principe. » Confirmé par l'${A("art. 136 al. 3 CPP")}.</p>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">Jusqu'en 1999 : sens large</div><ul><li>Sûreté, aller et venir, vie privée, domicile, vie…</li><li>D'où l'${A("art. 78-1 CPP")} : tout le contentieux des contrôles d'identité au JJ.</li></ul></div><div class="duo-vs">→</div><div class="duo-c duo-d"><div class="duo-t">Depuis ${A("CC 16 juin 1999")} : sens strict</div><ul><li>Seulement le droit de ne pas être détenu arbitrairement.</li><li>Mesure <b>privative</b> (art. 66) : enfermement total ou d'au moins 12 h par jour. Mesure <b>restrictive</b> : liberté personnelle (art. 4 DDHC).</li><li>${A("QPC 22 déc. 2015 Cédric D.")} (assignation à résidence), ${A("CC 11 mai 2020")} (quarantaine).</li></ul></div></div>
+<p>La liberté individuelle est l'une des rares où le CC exerce un plein contrôle de nécessité : l'atteinte doit être adaptée, nécessaire et proportionnée (${A("QPC 16 oct. 2025 M. Chakib G.")}, rétention administrative).</p>
+<p><b>Attributions du JJ :</b> privation décidée par le JJ (prison, détention provisoire, garde à vue) : JJ. Privation décidée par l'administration (rétention, soins psychiatriques, dégrisement) : JA, sauf loi contraire. Le CC impose le JJ pour toute <b>prolongation</b> ; pour la contestation, c'est au choix du législateur.</p>
+<div class="tableau"><table><thead><tr><th>Juge administratif</th><th>Juge judiciaire</th></tr></thead><tbody>
+<tr><td>Cellule de dégrisement (pas de prolongation)</td><td>Vérification d'identité ou du titre de séjour (depuis 1981)</td></tr>
+<tr><td>Maintien en zone d'attente (avant prolongation par le JJ)</td><td>Soins psychiatriques sous contrainte (2013)</td></tr>
+<tr><td></td><td>Rétention administrative des étrangers (2016)</td></tr>
+<tr><td></td><td>Isolement et quarantaine (2020)</td></tr>
 </tbody></table></div>
-<p>Art. 15 CESDH : on peut déroger en cas de guerre ou de danger public menaçant la vie de la nation (${A("CEDH 1961 Lawless")}), mais jamais aux art. 2, 3, 4 §1 et 7.</p>
-<ol class="chaine">
-<li><b>Désacralisation</b><span>On crée ou modifie un régime d'exception facilement (urgence sanitaire créée en 3 jours).</span></li>
-<li><b>Banalisation</b><span>La population s'habitue, et il devient difficile d'en sortir (2015-2017).</span></li>
-<li><b>Incorporation</b><span>Loi SILT du 30 octobre 2017 : les pouvoirs d'exception entrent dans le droit commun (MICAS).</span></li>
-</ol>
-`},
-{id:"t4", n:"Titre IV", titre:"La protection des libertés", resume:"Objection, alerte, désobéissance, référé-liberté, voie de fait, CC, CEDH.", html:`
-<h2>Se protéger sans juge</h2>
-<p>Fondement : ${A("art. 16 DDHC")} et ${A("art. 13 CESDH")} (droit à un recours effectif, réparateur et préventif).</p>
+<p>Depuis 2023, le JLD (débordé, car la France enferme de plus en plus) ne traite plus que les mesures judiciaires (garde à vue, détention provisoire).</p>
+<h2>§2. La protection contre le législateur</h2>
+<h3>A) Le Conseil constitutionnel</h3>
+<p>Une justice constitutionnelle concentrée dans un seul organe. G. Burdeau : le CC est « la révélation de la Ve République ».</p>
+<h3>1) L'affermissement du contrôle</h3>
+<ul>
+<li><b>Les révisions :</b> 29 octobre 1974 (saisine par 60 députés ou sénateurs) ; 2008 (QPC, art. 61-1 : contrôle a posteriori).</li>
+<li><b>Une jurisprudence audacieuse :</b> ${A("CC 1971")} ; ${A("CC 2020 Force 5")} ; moyens soulevés d'office ; « portes étroites » (contributions extérieures) officialisées.</li>
+<li><b>Prudente</b>, pour éviter le « gouvernement des juges » : OVC plutôt que droits (logement), contrôle limité à l'erreur manifeste, réserves d'interprétation (loi de 1993 sur les contrôles d'identité, conforme sous réserve de circonstances particulières, jamais appliquée).</li>
+<li><b>Équilibrée</b>, neutre : mariage homosexuel (${A("CC 2011 et 17 mai 2013")}) : une différence de situation permet une différence de traitement mais ne l'oblige jamais ; c'est au législateur de choisir.</li>
+</ul>
+<h3>2) Les angles morts</h3>
+<p>Le CC n'a que les compétences que lui donne la Constitution (${A("CC 6 nov. 1962")}, refus de contrôler la loi référendaire).</p>
 <div class="minis">
-<div class="mini"><b>Objection</b><p>Fondée sur des convictions personnelles, elle doit être prévue par une loi (clause de conscience). Obligatoire pour le service militaire (${A("CEDH 2011 Bayatyan")}), pas pour les maires (QPC 2013).</p></div>
-<div class="mini"><b>Alerte</b><p>Pétition, signalement, Défenseur des droits, médias. Statut de lanceur d'alerte : loi Sapin II (2016).</p></div>
-<div class="mini"><b>Désobéissance</b><p>Fondée sur des raisons objectives : un ordre <mark>manifestement illégal</mark> et qui compromet gravement un intérêt public (art. L. 121-10 CGFP, art. 122-4 CP).</p></div>
+<div class="mini"><b>a) L'objet des recours</b><p>Pas les lois référendaires ni constitutionnelles (tempéré par ${A("CC 2000 Hauchemaille")}), ni les règlements, actes de gouvernement, actes juridictionnels, ni une loi déjà jugée (sauf changement de circonstances).</p></div>
+<div class="mini"><b>b) La saisine</b><p>Pas d'auto-saisine. A priori : Président, PM, présidents des assemblées, 60 parlementaires. QPC : filtrée, soulevée seulement par une partie ; ce n'est pas un moyen d'ordre public.</p></div>
+<div class="mini"><b>c) La nature des recours</b><p>La QPC ne vise que les droits et libertés constitutionnels ; pas de recours en carence contre le silence du législateur.</p></div>
 </div>
-<div class="enc enc-rappel"><div class="enc-titre">Piège</div><p>Objection (convictions + loi) ≠ désobéissance (motif objectif). Exécuter un ordre manifestement illégal engage la responsabilité de l'agent, comme désobéir à tort.</p></div>
-<h3>La résistance à l'oppression</h3>
-<div class="duo"><div class="duo-c duo-g"><div class="duo-t">Duguit</div><ul><li>Il y a oppression dès que l'art. 16 DDHC est méconnu : tout État peut devenir oppressif.</li></ul></div><div class="duo-vs">≠</div><div class="duo-c duo-d"><div class="duo-t">Rousseau</div><ul><li>Une vraie démocratie ne peut pas opprimer (art. 7 DDHC : obéir à la loi).</li></ul></div></div>
-<p>Trois formes : passive (désobéissance civile : Thoreau, Rawls), défensive, agressive (insurrection). L'état de nécessité est refusé (${A("Crim. 2007 faucheurs")}), mais une « excuse de désobéissance civile » apparaît : ${A("Crim. 2020 Femen")}, ${A("Crim. 2022")}, puis la relaxe dans ${A("Crim. 14 janv. 2026 Dernière Rénovation")}.</p>
-<h2>Le référé-liberté (art. L. 521-2 CJA)</h2>
-<ol class="chaine">
-<li><b>Une liberté fondamentale</b><span>Au sens du CJA, définie au cas par cas (une quarantaine), sans les droits-créances.</span></li>
-<li><b>Une atteinte grave et manifestement illégale</b><span>Par une décision, une action ou une carence de l'administration.</span></li>
-<li><b>L'urgence</b><span>Le juge statue en 48 heures.</span></li>
-</ol>
-<div class="duo"><div class="duo-c duo-g"><div class="duo-t">Le juge peut</div><ul><li>Suspendre une décision</li><li>Enjoindre de faire ou de ne pas faire (${A("CE 2017 Calais")})</li><li>Faire cesser une voie de fait (${A("CE 2013 Chirongui")})</li></ul></div><div class="duo-vs">≠</div><div class="duo-c duo-d"><div class="duo-t">Il ne peut pas</div><ul><li>Annuler ni réparer</li><li>Ordonner des mesures structurelles</li><li>Fixer une politique publique (${A("CE 2023 Amnesty")})</li><li>Contrôler la loi</li></ul></div></div>
-<h2>Le juge judiciaire</h2>
-<p>Voie de fait (${A("TC 1935 Action française")}) : depuis ${A("TC 2013 Bergoend")}, elle n'existe qu'en cas d'atteinte à la liberté individuelle ou d'extinction du droit de propriété. Le juge judiciaire ou le juge du référé-liberté peuvent la faire cesser ; seul le juge judiciaire répare.</p>
-<p>Liberté individuelle (art. 66) : depuis CC 1999, c'est seulement le droit de ne pas être détenu arbitrairement (enfermement total ou d'au moins 12 h). Le juge judiciaire contrôle la rétention des étrangers, les soins psychiatriques sous contrainte et l'isolement sanitaire, et il doit « prendre le relais » pour toute prolongation.</p>
-<h2>Contrôler la loi</h2>
-<div class="duo"><div class="duo-c duo-g"><div class="duo-t">Conseil constitutionnel</div><ul><li>A priori (art. 61) et QPC (art. 61-1, 2008)</li><li>Une jurisprudence audacieuse, prudente et neutre</li><li>Angles morts : pas d'auto-saisine, pas de lois référendaires (${A("CC 1962")}), pas de recours en carence</li></ul></div><div class="duo-vs">+</div><div class="duo-c duo-d"><div class="duo-t">Juges ordinaires</div><ul><li>Contrôle de conventionnalité, par voie d'exception</li><li>In abstracto ou in concreto (${A("CE 2016 Gonzalez Gomez")})</li><li>La loi est écartée dans l'affaire mais reste en vigueur</li></ul></div></div>
-<h2>La Cour européenne des droits de l'homme</h2>
-<ol class="chaine">
-<li><b>Recours individuel (art. 34)</b><span>Personnes physiques, personnes morales de droit privé, ONG ; obligatoire depuis 1998.</span></li>
-<li><b>Épuiser les recours internes</b><span>Principe de subsidiarité, puis saisine dans les 4 mois.</span></li>
-<li><b>Mesures provisoires si risque irréparable</b><span>${A("Soering 1989")} ${A("Lambert 2014")}</span></li>
-</ol>
-<div class="duo"><div class="duo-c duo-g"><div class="duo-t">En théorie</div><ul><li>Constater une violation, accorder une satisfaction équitable</li><li>Pas d'annulation ni d'injonction</li><li>Effet inter partes</li></ul></div><div class="duo-vs">→</div><div class="duo-c duo-d"><div class="duo-t">En pratique</div><ul><li>Obligation de mettre le droit en conformité (${A("CE 2014 Vernes")})</li><li>Rappel des précédents (${A("Modinos 1993")})</li><li>Un « instrument vivant » ; ordre public européen (${A("Loizidou 1995")})</li><li>Marge nationale d'appréciation (${A("Vo 2004")}, ${A("Haas 2011")})</li></ul></div></div>
+<h3>B) Les juridictions ordinaires</h3>
+<p>Ni le JA ni le JJ ne contrôlent la loi par voie d'action. Mais ils contrôlent sa <b>conventionnalité par voie d'exception</b> (${A("Cass. 1975 Jacques Vabre")}, ${A("CE 1989 Nicolo")}) :</p>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">In abstracto</div><ul><li>Le contenu de la loi est-il contraire au traité ?</li></ul></div><div class="duo-vs">+</div><div class="duo-c duo-d"><div class="duo-t">In concreto</div><ul><li>Les effets de la loi dans l'affaire sont-ils contraires au traité ? (${A("CE ass. 2016 Gonzalez Gomez")})</li><li>C'est le raisonnement de la Cour de cassation sur la désobéissance civile.</li></ul></div></div>
+<p>Limites : simple compatibilité (pas conformité) ; la loi est écartée dans l'affaire mais reste en vigueur.</p>
 `},
-{id:"pieges", n:"Révision", titre:"Les pièges du vrai/faux", resume:"Les confusions qui coûtent des points, en un seul tableau.", html:`
+{id:"t4c2s2", g:"Titre IV · La protection", n:"Chapitre 2 · Section 2", titre:"La Cour européenne des droits de l'homme", resume:"Voies de recours, pouvoirs limités puis élargis, instrument vivant, ordre public européen, marge d'appréciation.", html:`
+<p>L'organe juridictionnel de la CESDH, et d'elle seule : sans doute la juridiction internationale la plus aboutie. Le protocole 11 (1998) la « juridictionnalise » : ses arrêts sont de véritables décisions de justice, et le recours individuel devient obligatoire pour tous les États.</p>
+<h2>§1. L'office de la Cour</h2>
+<h3>A) Les voies de recours</h3>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">Recours étatique (art. 33)</div><ul><li>Un État contre un autre (Ukraine c. Russie).</li><li>Peu utilisé, par peur des représailles.</li></ul></div><div class="duo-vs">≠</div><div class="duo-c duo-d"><div class="duo-t">Recours individuel (art. 34)</div><ul><li>Personne physique, personne morale de droit privé, ONG, victime d'une violation.</li><li>Recours <b>subjectif</b> : obtenir réparation, en nature ou par une « satisfaction équitable ».</li><li>Obligatoire depuis 1998 (avant, il fallait l'accord de l'État ; France : 1981).</li></ul></div></div>
+<ol class="chaine">
+<li><b>Épuiser les voies de recours internes</b><span>Principe de subsidiarité : utiliser d'abord tous les recours nationaux. Cela oblige les juges nationaux à appliquer la Convention.</span></li>
+<li><b>Saisir dans les 4 mois</b><span>À compter de la dernière décision interne.</span></li>
+<li><b>Mesures provisoires si besoin (art. 39 du règlement)</b><span>En cas de risque imminent d'atteinte irréparable (mort, torture, esclavage) : ${A("CEDH 7 juill. 1989 Soering c. RU")} (couloir de la mort), ${A("CEDH 24 juin 2014 Lambert c. France")}.</span></li>
+</ol>
+<h3>B) 1) Des pouvoirs théoriquement limités</h3>
+<p>Ses arrêts ont l'autorité de la chose jugée et la force obligatoire, mais la Cour n'est <b>pas une cour supérieure aux États</b>. Elle constate in concreto une violation et condamne à réparer : c'est un juge de la responsabilité.</p>
+<ul>
+<li>Effet <b>relatif</b> (inter partes), pas erga omnes.</li>
+<li>Aucun pouvoir d'annulation ni de réformation du droit national.</li>
+<li>Aucun pouvoir d'injonction.</li>
+</ul>
+<h3>B) 2) Des pouvoirs largement interprétés</h3>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">1. Au-delà du subjectif</div><ul><li>Art. 1 CESDH : les États doivent rendre leur droit compatible (${A("CEDH 2004 Maestri c. Italie")}).</li><li>${A("CE ass. 30 juill. 2014 Vernes")} : exécuter un arrêt, c'est réparer <b>et</b> faire disparaître la source de la violation.</li><li>${A("Crim. 20 août 2014 Mouvement raëlien")} : un arrêt de la CEDH est un changement de circonstances de droit qui permet une nouvelle QPC.</li><li>Mise en conformité « ultra legem » : après ${A("CEDH 2020 JMB c. France")}, ${A("Crim. 8 juill. 2020")} crée elle-même un recours préventif contre les conditions de détention indignes, avant la loi du 8 avril 2021.</li></ul></div><div class="duo-vs">+</div><div class="duo-c duo-d"><div class="duo-t">2. Au-delà de l'effet relatif</div><ul><li>Rappel des précédents, comme des arrêts de principe.</li><li>${A("CEDH 1993 Modinos c. Chypre")} : pénalisation de l'homosexualité, en reprenant ${A("Dudgeon 1981")}.</li><li>${A("Cass. ass. plén. 2011")} : les États doivent respecter les arrêts de la Cour sans attendre d'être condamnés.</li></ul></div></div>
+<h2>§2. L'apport de la jurisprudence</h2>
+<h3>A) L'enrichissement des droits protégés</h3>
+<p>${A("CEDH 25 avr. 1978 Tyrer")} : la Convention est « un instrument vivant à interpréter à la lumière des conditions de vie actuelles ».</p>
+<div class="minis">
+<div class="mini"><b>Une jurisprudence constructive</b><p>Les droits « par ricochet » tirés de l'art. 8 (vie privée) : intégrité physique et psychique, consentir ou refuser des soins, ne pas subir d'actes sexuels non consentis, identité (genre), relations, domicile, apparence.</p></div>
+<div class="mini"><b>Des requalifications</b><p>${A("CEDH 1999 Selmouni c. France")} : des violences en garde à vue, autrefois qualifiées de traitements inhumains, deviennent de la torture.</p></div>
+<div class="mini"><b>Des revirements</b><p>Art. 12 (mariage) : ${A("CEDH 1986 Rees c. RU")} exclut les couples dont un membre est transgenre ; ${A("CEDH 2002 Goodwin c. RU")} les admet.</p></div>
+</div>
+<h3>B) Un ordre public européen</h3>
+<p>${A("CEDH 1995 Loizidou c. Turquie")} : la CESDH est « l'instrument constitutionnel de l'ordre public européen ». Diffusion des droits (normalisation) et harmonisation des interprétations, sans abandon de souveraineté.</p>
+<p>Face aux critiques, la Cour garde une prudence : la <b>marge nationale d'appréciation</b> (subsidiarité), quand les États n'ont pas de communauté de vues ou que le droit est en transition.</p>
+<div class="duo"><div class="duo-c duo-g"><div class="duo-t">Logique modératrice</div><ul><li>${A("CEDH 2004 Vo c. France")} : début de la vie.</li><li>${A("CEDH 2010 A, B et C c. Irlande")} : pas de droit à l'avortement imposé.</li><li>Critiquée par les défenseurs des droits.</li></ul></div><div class="duo-vs">≠</div><div class="duo-c duo-d"><div class="duo-t">Logique créatrice (« ballon d'essai »)</div><ul><li>${A("CEDH 2011 Haas c. Suisse")} : le droit de décider quand et comment sa vie prend fin fait partie de l'art. 8, mais faute de consensus, les États restent libres de le reconnaître.</li><li>Pas d'effet direct, mais une inspiration : le dialogue des juges.</li></ul></div></div>
+`},
+/* ================= RÉVISION ================= */
+{id:"pieges", g:"Révision", n:"Révision", titre:"Les pièges du vrai/faux", resume:"Les confusions qui coûtent des points, et la méthode pour l'écrit.", html:`
 <h2>Ne pas confondre</h2>
 <div class="tableau"><table><thead><tr><th>Notion</th><th>Avec</th><th>La différence</th></tr></thead><tbody>
 <tr><td>Libertés publiques</td><td>Libertés fondamentales</td><td>Protégées par la loi / aussi contre la loi</td></tr>
+<tr><td>État de droit formel</td><td>État de droit substantiel</td><td>Soumis au droit / soumis à un droit fondé sur des valeurs</td></tr>
 <tr><td>« Les » libertés individuelles</td><td>« La » liberté individuelle</td><td>Exercées seul / ne pas être détenu (art. 66)</td></tr>
+<tr><td>Mesure privative de liberté</td><td>Mesure restrictive de liberté</td><td>Art. 66, juge judiciaire / liberté personnelle (art. 4 DDHC)</td></tr>
 <tr><td>PVC</td><td>OVC</td><td>Principe invocable / simple objectif (logement)</td></tr>
+<tr><td>PFRLR</td><td>PPNNT</td><td>Lois républicaines d'avant 1946 / principes listés par le Préambule (al. 3 à 18)</td></tr>
 <tr><td>Conseil de l'Europe</td><td>Union européenne</td><td>Strasbourg, 46 États / Luxembourg, 27 États</td></tr>
-<tr><td>CESDH</td><td>CEDH</td><td>La convention / la Cour</td></tr>
+<tr><td>CESDH</td><td>CEDH</td><td>La Convention / la Cour</td></tr>
 <tr><td>DUDH</td><td>Pactes de 1966</td><td>Sans valeur juridique / traités contraignants</td></tr>
 <tr><td>Droit relatif</td><td>Droit dérogeable</td><td>Restrictions en temps normal / suspension en crise</td></tr>
-<tr><td>Droits-libertés</td><td>Droits-créances</td><td>L'État s'abstient / l'État agit</td></tr>
+<tr><td>Droits-libertés</td><td>Droits-créances</td><td>L'État s'abstient / l'État agit (pas d'effet direct)</td></tr>
 <tr><td>Objection</td><td>Désobéissance</td><td>Convictions + loi / ordre manifestement illégal</td></tr>
 <tr><td>Manifestation</td><td>Attroupement</td><td>Liberté déclarée / dispersable par la force</td></tr>
-<tr><td>Déclaration préalable</td><td>Autorisation préalable</td><td>Informer / demander la permission</td></tr>
+<tr><td>Déclaration préalable</td><td>Autorisation préalable</td><td>Informer / demander la permission (loi seulement)</td></tr>
+<tr><td>Manifestation non déclarée</td><td>Manifestation interdite</td><td>Pas d'infraction pour le participant / infraction (R. 644-4 CP)</td></tr>
 <tr><td>Décret d'état d'urgence</td><td>Décision art. 16</td><td>Contrôlé par le CE / acte de gouvernement</td></tr>
 <tr><td>Référé-liberté</td><td>Juge du fond</td><td>Suspend, enjoint / annule, répare</td></tr>
+<tr><td>Contrôle in abstracto</td><td>Contrôle in concreto</td><td>Le texte de la loi / ses effets dans l'affaire</td></tr>
 </tbody></table></div>
-<div class="enc enc-retenir"><div class="enc-titre">Méthode pour l'examen</div><p>Écrit d'1h30 : questions sur un texte court, puis questions courtes ou vrai/faux. Définis chaque notion que tu utilises, même si la question ne le demande pas.</p></div>
+<div class="enc enc-retenir"><div class="enc-titre">L'examen</div><p>Écrit d'1h30, sur le sujet : des questions de compréhension ou d'analyse sur un texte court (loi, arrêt, doctrine), puis des questions courtes, directes ou vrai/faux. Respecte les consignes de forme, lis bien les questions, et <b>définis toujours les notions que tu utilises</b>, même si ce n'est pas demandé.</p></div>
 `},
-{id:"quiz", n:"Quiz", titre:"Vrai ou faux ?", resume:"14 affirmations pour s'entraîner, avec la correction.", quiz:[
-["La DUDH de 1948 peut être invoquée directement devant un juge français.",false,"Faux : c'est une résolution de l'Assemblée générale de l'ONU, sans valeur juridique (Soc. 1998)."],
+{id:"quiz", g:"Révision", n:"Quiz", titre:"Vrai ou faux ?", resume:"25 affirmations pour s'entraîner, avec la correction.", quiz:[
+["La DUDH de 1948 peut être invoquée directement devant un juge français.",false,"Faux : c'est une résolution de l'Assemblée générale de l'ONU, sans valeur juridique (Soc. 22 janv. 1998)."],
+["La DDHC a été citée comme du droit par le Conseil d'État dès la 3e République.",false,"Faux : pas avant CE 1960, Société Eky. Sous la 3e République, elle n'a qu'une valeur philosophique."],
+["L'égalité fait partie des droits naturels de l'art. 2 DDHC.",false,"Faux : les droits naturels sont la liberté, la propriété, la sûreté et la résistance à l'oppression. L'égalité est à l'art. 1er."],
 ["Depuis 1971, le Préambule de 1958 fait partie du bloc de constitutionnalité.",true,"Vrai : CC, 16 juillet 1971, Liberté d'association."],
+["Un PFRLR peut être tiré d'une loi adoptée sous Vichy.",false,"Faux : la loi doit être républicaine, antérieure à 1946, et appliquée de façon constante (CC 1988)."],
 ["Le droit au logement est un principe à valeur constitutionnelle.",false,"Faux : c'est un objectif de valeur constitutionnelle (OVC), qui ne peut pas fonder une QPC."],
+["La fraternité est un principe à valeur constitutionnelle.",true,"Vrai : QPC 6 juillet 2018, Cédric H. Elle fonde la liberté d'aider autrui dans un but humanitaire."],
+["Les droits-créances du PIDESC ont un effet direct devant le juge français.",false,"Faux : CE 1999, Rouquette et Lipietz. Ce sont des obligations de moyens à réaliser progressivement."],
+["La réserve de réciprocité de l'art. 55 C s'applique aux traités de droits de l'homme.",false,"Faux : ces traités créent des obligations objectives (CC 1998, CPI ; CEDH 1978, Irlande c. RU)."],
 ["L'interdiction de la torture est un droit intangible de la CESDH.",true,"Vrai : elle est absolue et indérogeable (art. 3)."],
-["Le droit au respect de la vie privée est un droit indérogeable.",false,"Faux : il est relatif et dérogeable (art. 8 et 15 CESDH)."],
-["Seul le législateur peut instaurer un régime d'autorisation préalable.",true,"Vrai : c'est la réserve de loi de l'art. 34 C."],
-["Participer à une manifestation non déclarée est une infraction pénale.",false,"Faux : CE 2021 CGT-FO. Participer à une manifestation interdite, en revanche, est une infraction."],
-["Le juge du référé-liberté peut annuler une décision administrative.",false,"Faux : il peut suspendre ou enjoindre, mais pas annuler."],
-["La décision de recourir à l'art. 16 est un acte de gouvernement.",true,"Vrai : CE 1962, Rubin de Servens."],
-["La liberté individuelle de l'art. 66 C désigne le droit de ne pas être détenu arbitrairement.",true,"Vrai : c'est le sens retenu depuis CC 1999."],
+["Le droit à la vie est un droit absolu dans la CESDH.",false,"Faux : il est indérogeable mais relatif, car la mort peut résulter d'un recours à la force absolument nécessaire."],
+["Le Conseil constitutionnel contrôle toujours la proportionnalité des lois avec un triple test.",false,"Faux : en principe, il ne sanctionne que la disproportion manifeste. Le triple test est réservé à quelques libertés."],
+["Le préfet peut interdire individuellement à une personne de manifester.",false,"Faux : CC 2019, loi anti-casseurs. Seul le juge pénal peut prononcer une interdiction individuelle."],
+["Participer à une manifestation non déclarée est une infraction pénale.",false,"Faux : CE 2021 CGT-FO. Participer à une manifestation interdite, en revanche, est une infraction (R. 644-4 CP)."],
+["Un attroupement peut être dispersé par la force sans sommation si les forces de l'ordre subissent des violences.",true,"Vrai : art. L. 211-9 CSI. Sinon, il faut deux sommations restées sans effet."],
+["L'enfant à naître est titulaire de droits fondamentaux en droit français.",false,"Faux : la personnalité juridique s'acquiert à la naissance (Cass. 2001 ; CEDH 2004, Vo c. France)."],
 ["Une commune peut saisir la Cour EDH d'un recours individuel.",false,"Faux : les personnes publiques sont seulement débitrices des droits de la Convention (art. 34)."],
-["En droit français, l'enfant à naître est titulaire de droits fondamentaux.",false,"Faux : la personnalité juridique s'acquiert à la naissance (CEDH 2004, Vo c. France)."],
-["Un arrêt de la Cour EDH peut annuler une loi française.",false,"Faux : la Cour constate une violation et peut indemniser, sans pouvoir d'annulation."],
-["Une objection de conscience doit être prévue par une loi.",true,"Vrai : il faut une loi qui l'autorise et l'organise."]
+["On peut saisir le Conseil constitutionnel d'un recours en carence du législateur.",false,"Faux : il n'existe pas de recours en carence. Le CC sanctionne seulement l'incompétence négative."],
+["Seul le législateur peut instaurer un régime d'autorisation préalable.",true,"Vrai : c'est la réserve de loi de l'art. 34 C (CE 1951 Daudignac)."],
+["La décision de recourir à l'art. 16 est un acte de gouvernement.",true,"Vrai : CE 1962, Rubin de Servens."],
+["Le décret qui déclare l'état d'urgence échappe au contrôle du juge.",false,"Faux : ce n'est pas un acte de gouvernement, le CE le contrôle (CE Rolin)."],
+["Une objection de conscience doit être prévue par une loi.",true,"Vrai : il faut une loi qui l'autorise et l'organise."],
+["Le juge du référé-liberté peut annuler une décision administrative.",false,"Faux : il peut suspendre ou enjoindre, mais pas annuler ni réparer."],
+["Depuis 2013, il n'y a voie de fait qu'en cas d'atteinte à la liberté individuelle ou d'extinction du droit de propriété.",true,"Vrai : TC 2013, Bergoend c. ERDF Annecy."],
+["Un arrêt de la Cour EDH peut annuler une loi française.",false,"Faux : la Cour constate une violation et peut indemniser, sans pouvoir d'annulation ni d'injonction."]
 ]}
 ];
-PAGES.forEach((p,i)=>{const k=COULEURS[i%COULEURS.length];p.c=k[0];p.d=k[1]});
+const GROUPES=[...new Set(PAGES.map(p=>p.g))];
+PAGES.forEach(p=>{const k=COULEURS[GROUPES.indexOf(p.g)%COULEURS.length];p.c=k[0];p.d=k[1]});
 
 const view=document.getElementById("view"), q=document.getElementById("q");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -518,14 +1077,14 @@ const txt=h=>h.replace(/<[^>]+>/g," ").replace(/\s+/g," ");
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 
 function accueil(){
-  const cartes=PAGES.map(p=>`<a class="carte${p.quiz?" blanc":""}" href="#${p.id}" style="--c:${p.c};--d:${p.d}"><span class="n">${p.n}</span><b>${p.titre}</b><span class="bas">${p.resume}</span></a>`).join("");
-  view.innerHTML=`<h1>Libertés fondamentales</h1><p class="sous">Licence 3 · cours, schémas et quiz. Écrit d'1h30 le 14 décembre.</p><div class="grid">${cartes}</div>`;
+  const blocs=GROUPES.map(g=>`<h2 class="titre2">${g}</h2><div class="grid">`+PAGES.filter(p=>p.g===g).map(p=>`<a class="carte${p.quiz?" blanc":""}" href="#${p.id}" style="--c:${p.c};--d:${p.d}"><span class="n">${p.n}</span><b>${p.titre}</b><span class="bas">${p.resume}</span></a>`).join("")+`</div>`).join("");
+  view.innerHTML=`<h1>Libertés fondamentales</h1><p class="sous">Licence 3 · tout le cours, dans l'ordre du plan, avec les arrêts et les articles. Écrit d'1h30 le 14 décembre.</p>${blocs}`;
 }
 
 function page(p){
   const i=PAGES.indexOf(p), av=PAGES[i-1], ap=PAGES[i+1];
   const suite=`<nav class="suite">${av?`<a href="#${av.id}"><small>Précédent</small><b>${av.titre}</b></a>`:"<span></span>"}${ap?`<a class="apres" href="#${ap.id}"><small>Suivant</small><b>${ap.titre}</b></a>`:""}</nav>`;
-  const tete=`<a class="retour" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Accueil</a><div class="page-cours" style="--c:${p.c}"><span class="etiq">${p.n}</span><h1>${p.titre}</h1><p class="sous">${p.resume}</p></div>`;
+  const tete=`<a class="retour" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Accueil</a><div class="page-cours" style="--c:${p.c}"><span class="etiq">${p.g===p.n?p.n:p.g.split(" · ")[0]+" · "+p.n}</span><h1>${p.titre}</h1><p class="sous">${p.resume}</p></div>`;
   if(p.quiz){view.innerHTML=tete+quiz(p)+suite;return lierQuiz(p)}
   view.innerHTML=tete+`<div class="lecture"><article class="cours">${p.html}</article><aside class="toc"><div class="toc-t">Dans ce cours</div><div class="toc-l"></div></aside></div>`+suite;
   const hs=[...view.querySelectorAll(".cours h2")], l=view.querySelector(".toc-l");
@@ -559,7 +1118,7 @@ function recherche(t){
   const m=norm(t.trim()); if(m.length<2)return route();
   const res=[];
   PAGES.forEach(p=>{
-    const blocs=p.quiz?p.quiz.map(x=>x[0]+" "+x[2]):p.html.split(/<h2>/).slice(1).map(s=>s);
+    const blocs=p.quiz?p.quiz.map(x=>x[0]+" "+x[2]):p.html.split(/<h2>/).map((b,k)=>k?b:p.titre+"</h2>"+b);
     blocs.forEach(b=>{const brut=txt("<h2>"+b), n=norm(brut), at=n.indexOf(m); if(at<0)return;
       const titre=p.quiz?"Quiz":txt(b.split("</h2>")[0]).trim(), s=Math.max(0,at-50);
       res.push({p,titre,ext:(s?"… ":"")+brut.slice(s,at+90).trim()+" …"})});
